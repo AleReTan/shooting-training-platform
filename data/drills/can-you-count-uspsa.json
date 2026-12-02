@@ -1,43 +1,79 @@
 {
   "schemaVersion": 1,
   "id": "can-you-count-uspsa",
-  "name": { "ru": "Кэн Ю Каунт (USPSA 06-03)", "en": "Can You Count (USPSA 06-03)" },
-  "discipline": ["carbine"],
+  "name": { "ru": "Can You Count (USPSA 06-03)" },
+  "discipline": ["carbine", "pistol-traumatic"],
   "source": {
     "origin": "USPSA",
     "kind": "uspsa-classifier",
     "url": "https://uspsa.org/resources/classifiers/06-03.pdf"
   },
-  "tags": ["reload", "reload-tactical", "accuracy", "speed"],
+  "tags": ["reload", "accuracy", "speed"],
   "difficulty": 2,
   "fireMode": ["live"],
   "rounds": 20,
-  "needsReview": true,
-  "distance": { "min": 10, "max": 10, "unit": "m" },
-  "targets": [{ "type": "ipsc-metric", "count": 4 }],
+  "distance": { "min": 1.8, "max": 3, "unit": "m" },
+  "targets": [{ "type": "ipsc-metric", "count": 4 }, { "type": "ipsc-no-shoot", "count": 2 }],
   "parTimes": [
-    { "level": "novice", "time": 32.0 },
-    { "level": "intermediate", "time": 26.0 },
-    { "level": "advanced", "time": 22.0 },
-    { "level": "master", "time": 18.0 }
+    { "level": "novice", "time": 32 },
+    { "level": "intermediate", "time": 26 },
+    { "level": "advanced", "time": 22 },
+    { "level": "master", "time": 18 }
   ],
-  "scoring": { "type": "par-time" },
+  "scoring": { "type": "hit-factor", "points": 100, "strings": 2 },
   "goal": {
-    "ru": "Дисциплина счёта патронов: ровно пять в цель и смена магазина между целями",
-    "en": "Ammo-count discipline: exactly five per target, reload between targets"
+    "ru": "Классифайер USPSA на 20 выстрелов: две серии по 10 — 5 выстрелов в одну мишень, обязательная перезарядка и 5 в соседнюю. Счёт — Virginia Count, максимум 100 очков. Авторы — Mark Ramsey и John Golson"
   },
   "setup": {
-    "ru": "Дистанция ~10 м — сверить по официальной диаграмме USPSA; T1/T4 развёрнуты на 45° от оси и ниже, штрафные снизу вровень с краем мишени, линия штрафной совпадает с линией зоны C. Старт: стрелок в боксе 3×3 фута, руки свободно опущены; для карабина (PCC) — приклад у пояса, ствол в сторону мишеней, предохранитель включён"
+    "ru": "Разметка: 4 мишени Metric\nT2 и T3 — пара у оси на 10 футах (3 м) от переднего края бокса A, внутренними краями в 1 футе (0,3 м) от оси, плечи на высоте 5 футов (1,5 м)\nT1 и T4 — на 6 футах (1,8 м), внутренними краями в 4 футах (1,2 м) от оси, плечи на высоте 4 фута (1,2 м), развернуты на 45° от оси\nна T1 и T4 спереди «ношот» — линии счёта наложены на линии зоны C мишени, низ «ношота» вровень с низом мишени\nбокс A 3×3 фута (0,9×0,9 м) на оси\nСтарт: стоя в боксе A лицом к мишеням, руки свободно опущены\nпистолет заряжен и в кобуре\nPCC — стоя в боксе A, приклад у пояса, ствол в сторону мишеней, заряженный карабин в двух руках, на предохранителе"
   },
   "steps": {
     "ru": [
-      "Серия 1: 5 выстрелов только в T1, обязательная перезарядка, 5 выстрелов только в T2",
-      "Серия 2: 5 выстрелов только в T3, обязательная перезарядка, 5 выстрелов только в T4",
-      "Засчитываются лучшие 5 пробоин с бумаги; пропуск перезарядки — штраф за каждый выстрел"
+      "Серия 1 · T1 + T2: по сигналу 5 выстрелов только в T1\nобязательная перезарядка\n5 выстрелов только в T2",
+      "Серия 2 · T3 + T4: 5 выстрелов только в T3\nобязательная перезарядка\n5 выстрелов только в T4",
+      "Мишени: все выстрелы — только из бокса A, в каждой серии своя пара мишеней\nпорядок мишеней в серии — на выбор стрелка\nперезарядка между мишенями обязательна, её пропуск — штраф за каждый выстрел",
+      "Счёт: Virginia Count — в зачёт лучшие 5 пробоин на бумажную мишень, максимум 100 очков\nлишний выстрел, лишнее попадание или процедурная ошибка — минус 10 очков за каждое\nхит-фактор — очки, делённые на общее время двух серий"
     ]
   },
-  "safety": { "ru": "Перезарядка только в боксе, ствол направлен в сторону мишеней" },
-  "equipment": ["карабин", "2 магазина на 10 патронов", "подсумок для магазинов"],
-  "variants": { "ru": ["Авторы — Марк Рэмзи и Джон Голсон; для тренировки серии можно гонять отдельно с паром на серию"] },
+  "safety": { "ru": "Все выстрелы из бокса A, ствол в сторону мишеней. При перезарядке палец вне спуска" },
+  "equipment": [
+    "пистолет или карабин под пистолетный патрон (PCC)",
+    "2 магазина (в каждом не меньше 5 патронов)",
+    "кобура и подсумок для магазинов"
+  ],
+  "variants": { "ru": ["Авторы — Mark Ramsey и John Golson"] },
+  "layout": {
+    "unit": "m",
+    "width": 8,
+    "depth": 4,
+    "realDepth": 4,
+    "positions": [{ "id": "P1", "x": 4, "y": 0.45, "label": { "ru": "старт · бокс A" } }],
+    "targets": [
+      { "id": "T1", "x": 2.6, "y": 2.7, "type": "ipsc-metric", "distance": 1.8 },
+      { "id": "NS1", "x": 2.6, "y": 2.7, "type": "ipsc-no-shoot", "distance": 1.8 },
+      { "id": "T2", "x": 3.5, "y": 4, "type": "ipsc-metric", "distance": 3 },
+      { "id": "T3", "x": 4.5, "y": 4, "type": "ipsc-metric", "distance": 3 },
+      { "id": "T4", "x": 5.4, "y": 2.7, "type": "ipsc-metric", "distance": 1.8 },
+      { "id": "NS4", "x": 5.4, "y": 2.7, "type": "ipsc-no-shoot", "distance": 1.8 }
+    ],
+    "sequence": [
+      { "action": "engage", "target": "T1", "shots": 5 },
+      { "action": "reload" },
+      { "action": "engage", "target": "T2", "shots": 5 },
+      { "action": "engage", "target": "T3", "shots": 5, "string": 2 },
+      { "action": "reload" },
+      { "action": "engage", "target": "T4", "shots": 5 }
+    ]
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://uspsa.org/resources/classifiers/06-03.pdf",
+        "credit": "USPSA",
+        "caption": "Схема из бланка",
+        "file": "media/uspsa/06-03-diag.webp"
+      }
+    ]
+  },
   "related": ["el-presidente-uspsa"]
 }
