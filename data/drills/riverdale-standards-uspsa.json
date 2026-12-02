@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "id": "riverdale-standards-uspsa",
-  "name": { "ru": "Ривердейл Стандарты (USPSA 03-07)", "en": "Riverdale Standards (USPSA 03-07)" },
-  "discipline": ["carbine"],
+  "name": { "ru": "Riverdale Standards (USPSA 03-07)" },
+  "discipline": ["carbine", "pistol-traumatic"],
   "source": {
     "origin": "USPSA",
     "kind": "uspsa-classifier",
@@ -12,33 +12,84 @@
   "difficulty": 4,
   "fireMode": ["live"],
   "rounds": 20,
-  "needsReview": true,
-  "distance": { "min": 10, "max": 10, "unit": "m" },
+  "distance": { "min": 6.1, "max": 9.1, "unit": "m" },
   "targets": [{ "type": "ipsc-metric", "count": 4 }],
   "parTimes": [
-    { "level": "novice", "time": 42.0 },
-    { "level": "intermediate", "time": 31.0 },
-    { "level": "advanced", "time": 25.0 },
-    { "level": "master", "time": 21.0 }
+    { "level": "novice", "time": 42 },
+    { "level": "intermediate", "time": 31 },
+    { "level": "advanced", "time": 25 },
+    { "level": "master", "time": 21 }
   ],
-  "scoring": { "type": "par-time" },
+  "scoring": { "type": "hit-factor", "points": 100, "strings": 3 },
   "goal": {
-    "ru": "Классический стандарт из трёх серий: две свободные с перезарядкой, серия с одного плеча и серия с другого",
-    "en": "Classic three-string standard: two freestyle with a reload, then strong-side and weak-side strings"
+    "ru": "Классифайер USPSA на 20 выстрелов в трёх сериях из бокса A: первая — дважды вольным стилем с перезарядкой, вторая — вольным стилем, перезарядка и снова только сильной рукой, третья — только слабой рукой. Счёт — Virginia Count, в зачёт лучшие 5 пробоин на мишень, максимум 100 очков. Автор — Джордж Джонс"
   },
   "setup": {
-    "ru": "Дистанция ~10 м — сверить по официальной диаграмме USPSA; T1 и T2 на 4,5 фута по плечам и в 6 дюймах друг от друга, T3 и T4 — на 4 фута; бокс A — 3×3 фута. Старт: стрелок в боксе A лицом в сторону мишеней, руки подняты выше плеч; для карабина — приклад у пояса, ствол в сторону мишеней, на предохранителе"
+    "ru": "Разметка: T1 и T2 — на осевой в 20 футах (6,1 м) от бокса A, края в 6 дюймах (0,15 м) друг от друга, высота плеч 4,5 фута (1,4 м)\nT3 и T4 — в 30 футах (9,1 м), внутренние края в 5 футах (1,5 м) от осевой, высота плеч 4 фута (1,2 м)\nбокс A 3×3 фута (0,9×0,9 м) на осевой\nСтарт: стоя в боксе A лицом к мишеням, руки выше плеч\nпистолет заряжен и в кобуре\nPCC — приклад у пояса, ствол в сторону мишеней, карабин в обеих руках, предохранитель включён"
   },
   "steps": {
     "ru": [
-      "Серия 1: по одному выстрелу в T1–T4 свободно, обязательная перезарядка, снова по одному в T1–T4 свободно",
-      "Серия 2: по одному в T1–T4 свободно, обязательная перезарядка, снова T1–T4 по одному — только с сильного плеча (для карабина — только с правого плеча)",
-      "Серия 3: T1–T4 по одному — только со слабого плеча (для карабина — только с левого плеча)",
-      "Засчитываются лучшие 5 пробоин с каждой мишени; лишний выстрел/лишнее попадание — по −10; время каждой серии фиксируется отдельно, итог — сумма трёх серий"
+      "Серия 1 · свободно, дважды: по сигналу по одному выстрелу в T1–T4 вольным стилем\nобязательная перезарядка\nснова по одному выстрелу в T1–T4 вольным стилем",
+      "Серия 2 · сильная рука: по одному выстрелу в T1–T4 вольным стилем\nобязательная перезарядка\nснова T1–T4 по одному — только сильной рукой без поддержки (PCC — только с сильного плеча)",
+      "Серия 3 · слабая рука: T1–T4 по одному выстрелу — только слабой рукой без поддержки (PCC — только со слабого плеча)",
+      "Мишени: все выстрелы — только из бокса A\nв зачёт лучшие 5 пробоин на мишень",
+      "Счёт: Virginia Count — максимум 100 очков, хит-фактор — очки, делённые на сумму времени трёх серий\nлишний выстрел, лишнее попадание или процедурная ошибка — минус 10 очков за каждое"
     ]
   },
-  "safety": { "ru": "Стрельба со слабого плеча — корпус разворачивать плавно, ствол в секторе мишеней" },
-  "equipment": ["карабин", "2 магазина на 8+ патронов", "подсумок для магазинов"],
-  "variants": { "ru": ["Автор — Джордж Джонс, правки US Design Team"] },
-  "related": ["baseball-standards-uspsa"]
+  "safety": {
+    "ru": "Стрельбу одной рукой выполнять с ровным разворотом корпуса, ствол в секторе мишеней. При перезарядке палец вне спуска"
+  },
+  "equipment": [
+    "пистолет или карабин под пистолетный патрон (PCC)",
+    "2 магазина (в каждом не меньше 8 патронов)",
+    "кобура и подсумок для магазинов"
+  ],
+  "variants": { "ru": ["Автор — Джордж Джонс (правки US Design Team)"] },
+  "layout": {
+    "unit": "m",
+    "width": 6,
+    "depth": 9.1,
+    "positions": [{ "id": "P1", "x": 3, "y": 0, "label": { "ru": "старт · бокс A" } }],
+    "targets": [
+      { "id": "T1", "x": 2.7, "y": 6.1, "type": "ipsc-metric", "distance": 6.1 },
+      { "id": "T2", "x": 3.3, "y": 6.1, "type": "ipsc-metric", "distance": 6.1 },
+      { "id": "T3", "x": 1.25, "y": 9.1, "type": "ipsc-metric", "distance": 9.1 },
+      { "id": "T4", "x": 4.75, "y": 9.1, "type": "ipsc-metric", "distance": 9.1 }
+    ],
+    "sequence": [
+      { "action": "engage", "target": "T1", "shots": 1 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "reload" },
+      { "action": "engage", "target": "T1", "shots": 1 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T1", "shots": 1, "string": 2 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "reload" },
+      { "action": "engage", "target": "T1", "shots": 1 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T1", "shots": 1, "string": 3 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 }
+    ]
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://uspsa.org/resources/classifiers/03-07.pdf",
+        "credit": "USPSA",
+        "caption": "Схема из бланка",
+        "file": "media/uspsa/03-07-diag.webp"
+      }
+    ]
+  },
+  "related": ["baseball-standards-uspsa", "on-the-move-uspsa"]
 }

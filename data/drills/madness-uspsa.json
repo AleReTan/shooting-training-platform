@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "id": "madness-uspsa",
-  "name": { "ru": "Мэднесс (USPSA 03-08)", "en": "Madness (USPSA 03-08)" },
-  "discipline": ["carbine"],
+  "name": { "ru": "Madness (USPSA 03-08)" },
+  "discipline": ["carbine", "pistol-traumatic"],
   "source": {
     "origin": "USPSA",
     "kind": "uspsa-classifier",
@@ -12,33 +12,83 @@
   "difficulty": 3,
   "fireMode": ["live"],
   "rounds": 14,
-  "needsReview": true,
-  "distance": { "min": 10, "max": 10, "unit": "m" },
-  "targets": [{ "type": "ipsc-metric", "count": 7 }],
+  "distance": { "min": 9.1, "max": 9.1, "unit": "m" },
+  "targets": [{ "type": "ipsc-metric", "count": 7 }, { "type": "ipsc-no-shoot", "count": 4 }],
   "parTimes": [
-    { "level": "novice", "time": 21.0 },
+    { "level": "novice", "time": 21 },
     { "level": "intermediate", "time": 16.5 },
     { "level": "advanced", "time": 13.5 },
     { "level": "master", "time": 10.5 }
   ],
-  "scoring": { "type": "par-time" },
+  "scoring": { "type": "hit-factor", "points": 70, "strings": 2 },
   "goal": {
-    "ru": "Плотная стенка из семи мишеней со штрафными между ними: проход с перезарядкой посередине",
-    "en": "A tight wall of seven targets with no-shoots between them: one pass, reload in the middle"
+    "ru": "Классифайер USPSA на 14 выстрелов: сплошная стенка из семи мишеней со «ношотами» между ними, по одному выстрелу в каждую, обязательная перезарядка и повтор. Счёт — Virginia Count, в зачёт лучшие 2 пробоины на мишень, максимум 70 очков. Автор — Энди Холлар"
   },
   "setup": {
-    "ru": "Дистанция ~10 м — сверить по официальной диаграмме USPSA; мишени на 5 футов по плечам, T4 — на центральной оси, T1 — в футе левее T2, T7 — в футе правее T6; штрафные между T2–T3, T3–T4, T4–T5, T5–T6 с точным совмещением перфорации с зонами A/C (см. setup notes PDF). Старт: стрелок в боксе 3×3 фута лицом к мишеням, запястья выше плеч; для карабина — приклад у пояса, ствол в сторону мишеней, на предохранителе"
+    "ru": "Разметка: 7 мишеней Metric в ряд на 30 футах (9,1 м), высота плеч 5 футов (1,5 м)\nT4 — на осевой, T1 — в футе (0,3 м) левее T2 и T7 — в футе (0,3 м) правее T6, между краями\n«ношоты» между мишенями: между T2 и T3 — перфорация по линиям C-зон T2 и T3, между T5 и T6 — по C-зонам T5 и T6, между T3 и T4 и между T4 и T5 — по A-зоне T4 и C-зонам T3 и T5\nбокс A 3×3 фута (0,9×0,9 м) на осевой\nСтарт: стоя в боксе A лицом к мишеням, запястья выше плеч\nпистолет заряжен и в кобуре\nPCC — приклад у пояса, ствол в сторону мишеней, карабин в обеих руках, предохранитель включён"
   },
   "steps": {
     "ru": [
-      "Серия 1: по одному выстрелу в каждую из T1–T7, порядок свободный",
-      "Обязательная перезарядка",
+      "Серия 1 · по одному в каждую: по сигналу по одному выстрелу в T1–T7, порядок любой\nобязательная перезарядка",
       "Серия 2: снова по одному выстрелу в T1–T7",
-      "Засчитываются лучшие 2 пробоины с каждой мишени; лишний выстрел/лишнее попадание — по −10, штрафная — −10; пропуск обязательной перезарядки — процедурный штраф за каждый выстрел"
+      "Мишени: не больше одного выстрела в каждую\nв зачёт лучшие 2 пробоины на мишень",
+      "Счёт: Virginia Count — максимум 70 очков, хит-фактор — очки, делённые на время\nлишний выстрел, лишнее попадание, попадание в «ношот» или процедурная ошибка — минус 10 очков за каждое\nпропуск обязательной перезарядки — по одной процедурной ошибке за каждый выстрел"
     ]
   },
-  "safety": { "ru": "Плотная стенка со штрафными между мишенями — следить, чтобы ствол и трасса не уходили на соседние карточки при переносах" },
-  "equipment": ["карабин", "2 магазина на 7+ патронов", "подсумок для магазинов"],
-  "variants": { "ru": ["Автор — Энди Холлар, правки US Design Team"] },
-  "related": ["can-you-count-uspsa"]
+  "safety": {
+    "ru": "Стенка плотная, со «ношотами» на линиях огня — перенос огня вести по мишеням, ствол не выносить за габариты стенки"
+  },
+  "equipment": [
+    "пистолет или карабин под пистолетный патрон (PCC)",
+    "2 магазина (в каждом не меньше 7 патронов)",
+    "кобура и подсумок для магазинов"
+  ],
+  "variants": { "ru": ["Автор — Энди Холлар (правки US Design Team)"] },
+  "layout": {
+    "unit": "m",
+    "width": 12,
+    "depth": 9.1,
+    "positions": [{ "id": "P1", "x": 6, "y": 0, "label": { "ru": "старт · бокс A" } }],
+    "targets": [
+      { "id": "T1", "x": 0.4, "y": 9.1, "type": "ipsc-metric", "distance": 9.1 },
+      { "id": "T2", "x": 1, "y": 9.1, "type": "ipsc-metric", "distance": 9.1 },
+      { "id": "T3", "x": 4.1, "y": 9.1, "type": "ipsc-metric", "distance": 9.1 },
+      { "id": "NS1", "x": 1, "y": 9.1, "type": "ipsc-no-shoot", "distance": 9.1 },
+      { "id": "T4", "x": 4.7, "y": 9.1, "type": "ipsc-metric", "distance": 9.1 },
+      { "id": "NS2", "x": 4.1, "y": 9.1, "type": "ipsc-no-shoot", "distance": 9.1 },
+      { "id": "T5", "x": 7.8, "y": 9.1, "type": "ipsc-metric", "distance": 9.1 },
+      { "id": "NS3", "x": 4.7, "y": 9.1, "type": "ipsc-no-shoot", "distance": 9.1 },
+      { "id": "T6", "x": 8.4, "y": 9.1, "type": "ipsc-metric", "distance": 9.1 },
+      { "id": "NS4", "x": 7.8, "y": 9.1, "type": "ipsc-no-shoot", "distance": 9.1 },
+      { "id": "T7", "x": 11.5, "y": 9.1, "type": "ipsc-metric", "distance": 9.1 }
+    ],
+    "sequence": [
+      { "action": "engage", "target": "T1", "shots": 1 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 },
+      { "action": "engage", "target": "T6", "shots": 1 },
+      { "action": "engage", "target": "T7", "shots": 1 },
+      { "action": "reload" },
+      { "action": "engage", "target": "T1", "shots": 1, "string": 2 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 },
+      { "action": "engage", "target": "T6", "shots": 1 },
+      { "action": "engage", "target": "T7", "shots": 1 }
+    ]
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://uspsa.org/resources/classifiers/03-08.pdf",
+        "credit": "USPSA",
+        "caption": "Схема из бланка",
+        "file": "media/uspsa/03-08-diag.webp"
+      }
+    ]
+  },
+  "related": ["six-chickens-uspsa", "can-you-count-uspsa"]
 }

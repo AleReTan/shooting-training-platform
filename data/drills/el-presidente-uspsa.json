@@ -2,50 +2,56 @@
   "schemaVersion": 1,
   "id": "el-presidente-uspsa",
   "name": { "ru": "Эль Президенте (USPSA 99-11)", "en": "El Presidente (USPSA 99-11)" },
-  "discipline": ["carbine"],
+  "discipline": ["carbine", "pistol-traumatic"],
   "source": {
     "origin": "USPSA",
     "kind": "uspsa-classifier",
-    "url": "https://uspsa.org/classifiers"
+    "url": "https://uspsa.org/resources/classifiers/99-11.pdf"
   },
-  "tags": ["transitions", "reload", "reload-emergency", "speed", "accuracy"],
+  "tags": ["transitions", "reload", "speed", "accuracy"],
   "difficulty": 3,
   "fireMode": ["live"],
   "rounds": 12,
-  "distance": { "min": 10, "max": 10, "unit": "m" },
+  "distance": { "min": 9.1, "max": 9.1, "unit": "m" },
   "targets": [{ "type": "ipsc-metric", "count": 3 }],
   "parTimes": [
-    { "level": "novice", "time": 18.0 },
-    { "level": "intermediate", "time": 14.0 },
-    { "level": "advanced", "time": 11.0 },
-    { "level": "master", "time": 9.0 }
+    { "level": "novice", "time": 18 },
+    { "level": "intermediate", "time": 14 },
+    { "level": "advanced", "time": 11 },
+    { "level": "master", "time": 9 }
   ],
-  "scoring": { "type": "par-time" },
+  "scoring": { "type": "hit-factor", "points": 60 },
   "goal": {
-    "ru": "Классика: перенос огня по трём целям с перезарядкой посредине",
-    "en": "Classic: transitions across three targets with a mid-string reload"
+    "ru": "Классифайер USPSA на 12 выстрелов: по сигналу разворот, по 2 выстрела в каждую из трёх мишеней, обязательная перезарядка и снова по 2 выстрела в каждую. Счёт — Virginia Count, в зачёт лучшие 4 пробоины на мишень, максимум 60 очков. Автор — Джефф Купер"
+  },
+  "setup": {
+    "ru": "Разметка: 3 мишени Metric в ряд на 30 футах (9,1 м), высота плеч 5 футов (1,5 м)\nT2 — на осевой, T1 и T3 — в 3 футах (0,9 м) от края до края от соседней мишени\nбокс A 3×3 фута (0,9×0,9 м) на осевой\nСтарт: стоя в боксе A спиной к мишеням, носки у задней линии бокса, запястья выше плеч\nпистолет заряжен и в кобуре\nPCC — стоя в боксе лицом к мишеням, приклад у пояса, ствол в сторону мишеней, карабин в обеих руках, предохранитель включён. Без разворота"
   },
   "steps": {
     "ru": [
-      "10 м, три мишени с интервалом ~2 м, стрелок спиной к мишеням, руки скрещены",
-      "По сигналу — разворот, по 2 выстрела в каждую мишень (6 выстрелов)",
-      "Аварийная перезарядка",
-      "Ещё по 2 выстрела в каждую мишень",
-      "Все пробоины — в зачётной зоне"
+      "По сигналу: разворот, пистолет из кобуры и по 2 выстрела в каждую из трёх мишеней (PCC — старт лицом к мишеням, без разворота)\nобязательная перезарядка\nснова по 2 выстрела в каждую мишень\nвсе выстрелы — из бокса A",
+      "Мишени: не больше 2 выстрелов в каждую\nв зачёт лучшие 4 пробоины на бумажной мишени",
+      "Счёт: Virginia Count — максимум 60 очков\nхит-фактор — очки, делённые на время\nлишний выстрел, лишнее попадание или процедурная ошибка — минус 10 очков за каждое\nпропуск обязательной перезарядки — по одной процедурной ошибке за каждый выстрел"
     ]
   },
-  "safety": { "ru": "Разворот выполняется с опущенным стволом, карабин направлен в безопасном направлении" },
-  "equipment": ["карабин", "2 магазина на 6+ патронов", "подсумок для магазинов"],
-  "variants": { "ru": ["Финальная серия — только в головную зону (оригинал Джеффа Купера)", "С 15 м для продвинутых"] },
+  "safety": {
+    "ru": "Разворот выполняется с оружием в кобуре, ствол извлекается уже лицом к мишеням. При перезарядке палец вне спуска, ствол остаётся в секторе мишеней"
+  },
+  "equipment": [
+    "пистолет или карабин под пистолетный патрон (PCC)",
+    "2 магазина (в каждом не меньше 6 патронов)",
+    "кобура и подсумок для магазинов"
+  ],
+  "variants": { "ru": ["Автор — Джефф Купер"] },
   "layout": {
     "unit": "m",
     "width": 10,
-    "depth": 15,
-    "positions": [{ "id": "P1", "x": 6, "y": 1, "label": { "ru": "старт, спиной к целям" } }],
+    "depth": 9.1,
+    "positions": [{ "id": "P1", "x": 5, "y": 0, "label": { "ru": "старт · бокс A" } }],
     "targets": [
-      { "id": "T1", "x": 4, "y": 10, "type": "ipsc-metric" },
-      { "id": "T2", "x": 6, "y": 10, "type": "ipsc-metric" },
-      { "id": "T3", "x": 8, "y": 10, "type": "ipsc-metric" }
+      { "id": "T1", "x": 3.2, "y": 9.1, "type": "ipsc-metric", "distance": 9.1 },
+      { "id": "T2", "x": 5, "y": 9.1, "type": "ipsc-metric", "distance": 9.1 },
+      { "id": "T3", "x": 6.8, "y": 9.1, "type": "ipsc-metric", "distance": 9.1 }
     ],
     "sequence": [
       { "action": "engage", "target": "T1", "shots": 2 },
@@ -57,5 +63,15 @@
       { "action": "engage", "target": "T3", "shots": 2 }
     ]
   },
-  "related": ["failure-2-plus-1", "multiple-threat-priority"]
+  "media": {
+    "images": [
+      {
+        "url": "https://uspsa.org/resources/classifiers/99-11.pdf",
+        "credit": "USPSA",
+        "caption": "Схема из бланка",
+        "file": "media/uspsa/99-11-diag.webp"
+      }
+    ]
+  },
+  "related": ["failure-2-plus-1", "multiple-threat-priority", "diamond-cutter-uspsa"]
 }
