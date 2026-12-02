@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "id": "go-to-prone-nods",
+  "name": {
+    "ru": "GO TO PRONE (переход в лёжа) | ПНВ",
+    "en": "GO TO PRONE | NODs"
+  },
+  "discipline": [
+    "carbine"
+  ],
+  "source": {
+    "origin": "CLIFF",
+    "kind": "classic",
+    "url": "https://t.me/beard_cliff"
+  },
+  "tags": [
+    "positions",
+    "standing",
+    "kneeling",
+    "prone",
+    "movement",
+    "movement-forward",
+    "reload",
+    "reload-tactical",
+    "nvg",
+    "accuracy"
+  ],
+  "difficulty": 2,
+  "fireMode": [
+    "live"
+  ],
+  "rounds": 28,
+  "distance": {
+    "min": 25,
+    "max": 50,
+    "unit": "m"
+  },
+  "targets": [
+    {
+      "type": "ipsc-metric",
+      "count": 1
+    }
+  ],
+  "scoring": {
+    "type": "hit-factor",
+    "points": 5,
+    "strings": 5
+  },
+  "goal": {
+    "ru": "Базовое позиционное упражнение для карабина под ПНВ: одна мишень на 50 м, пять серий — смена стрелковых положений (стоя, с колена, лёжа) в разном порядке, переход с 50 м на 25 м и две перезарядки с сохранением. Счёт — хит-фактор: очки ÷ время, максимум 140 очков. Автор — CLIFF",
+    "en": "Basic positional carbine drill under night vision: one target at 50 m, five strings — standing, kneeling and prone in varying order, a move from 50 m to 25 m and two retained-magazine reloads. Scored by hit factor, 140 points max. By CLIFF"
+  },
+  "setup": {
+    "ru": "Мишень на «нуле»; отметка 25 м; стрелок — на 50 м. Прицеливание — коллиматор или лазерный целеуказатель, на выбор стрелка. Мишеней — по числу стрелков; результат считается после прохождения всеми"
+  },
+  "steps": {
+    "ru": [
+      "Серия 1 · 50 м, стоя → с колена → лёжа: поразить корпус 2 выстрелами стоя\nпринять положение с колена — 2 выстрела в корпус\nлечь — 2 выстрела в корпус",
+      "Серия 2 · 50 м, лёжа → с колена → стоя: поразить корпус 2 выстрелами лёжа\nпринять положение с колена — 2 выстрела в корпус\nвстать — 2 выстрела в корпус",
+      "Серия 3 · 50 → 25 м, стоя → с колена: поразить корпус 2 выстрелами стоя\nс колена — 2 выстрела в корпус\nпереместиться на 25 м\nстоя — 2 выстрела в корпус\nс колена — 2 выстрела в корпус",
+      "Серия 4 · 25 м, стоя → лёжа: поразить корпус 2 выстрелами стоя\nперезарядка с сохранением\nлечь — 2 выстрела в голову",
+      "Серия 5 · 25 м, лёжа → стоя: поразить голову 2 выстрелами лёжа\nперезарядка с сохранением\nвстать — 2 выстрела в корпус",
+      "Итог: без промахов на мишени 28 пробоин — 24 в корпусе и 4 в голове"
+    ]
+  },
+  "safety": {
+    "ru": "Стрельба из разных положений и перемещение на 25 м под ПНВ: до старта проверь свободное пространство у позиций и зоны обстрела на 50 м; на переходе ствол остаётся в секторе мишени, палец вне спуска"
+  },
+  "equipment": [
+    "карабин",
+    "28 патронов",
+    "1 мишень USPSA на каждого стрелка",
+    "разметка на 50 м: отметка 25 м",
+    "ПНВ",
+    "таймер"
+  ],
+  "layout": {
+    "unit": "m",
+    "width": 8,
+    "depth": 24,
+    "realDepth": 50,
+    "positions": [
+      { "id": "P50", "x": 4, "y": 0, "label": { "ru": "50 м · старт" } },
+      { "id": "P25", "x": 4, "y": 12, "label": { "ru": "отметка 25 м" } }
+    ],
+    "targets": [
+      { "id": "T1", "x": 4, "y": 24, "type": "ipsc-metric", "distance": 50 }
+    ],
+    "movement": [
+      { "from": "P50", "to": "P25", "style": "advance", "distance": 25 }
+    ],
+    "sequence": [
+      { "action": "engage", "target": "T1", "shots": 2 },
+      { "action": "engage", "target": "T1", "shots": 2 },
+      { "action": "engage", "target": "T1", "shots": 2 },
+
+      { "action": "engage", "target": "T1", "shots": 2, "string": 2 },
+      { "action": "engage", "target": "T1", "shots": 2 },
+      { "action": "engage", "target": "T1", "shots": 2 },
+
+      { "action": "engage", "target": "T1", "shots": 2, "string": 3 },
+      { "action": "engage", "target": "T1", "shots": 2 },
+      { "action": "move", "from": "P50", "to": "P25" },
+      { "action": "engage", "target": "T1", "shots": 2 },
+      { "action": "engage", "target": "T1", "shots": 2 },
+
+      { "action": "engage", "target": "T1", "shots": 2, "string": 4 },
+      { "action": "reload" },
+      { "action": "engage", "target": "T1", "shots": 2 },
+
+      { "action": "engage", "target": "T1", "shots": 2, "string": 5 },
+      { "action": "reload" },
+      { "action": "engage", "target": "T1", "shots": 2 }
+    ]
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://t.me/beard_cliff",
+        "credit": "CLIFF",
+        "file": "media/cliff/go-to-prone-nods-stage.webp"
+      }
+    ]
+  },
+  "related": [
+    "one-target-nods",
+    "nods-transition-nods",
+    "the-wall"
+  ]
+}

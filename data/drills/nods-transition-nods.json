@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "id": "nods-transition-nods",
+  "name": {
+    "ru": "NODs TRANSITION (работа с ПНВ) | ПНВ",
+    "en": "NODs TRANSITION | NODs"
+  },
+  "discipline": [
+    "carbine"
+  ],
+  "source": {
+    "origin": "CLIFF",
+    "kind": "classic",
+    "url": "https://t.me/beard_cliff"
+  },
+  "tags": [
+    "nvg",
+    "standing",
+    "movement",
+    "movement-forward",
+    "reload",
+    "reload-tactical",
+    "speed",
+    "accuracy"
+  ],
+  "difficulty": 3,
+  "fireMode": [
+    "live"
+  ],
+  "rounds": 44,
+  "distance": {
+    "min": 5,
+    "max": 50,
+    "unit": "m"
+  },
+  "targets": [
+    {
+      "type": "ipsc-metric",
+      "count": 1
+    }
+  ],
+  "scoring": {
+    "type": "hit-factor",
+    "points": 5,
+    "strings": 6
+  },
+  "goal": {
+    "ru": "Базовое упражнение для карабина под ПНВ в условиях низкой освещённости: одна мишень на 50 м, шесть серий — работа с прибором, имитация его отказа (look-under, flip-up, flip-down), смена режимов ЛЦУ и стрельба с фонарём. Счёт — хит-фактор: очки ÷ время, максимум 220 очков. Автор — CLIFF",
+    "en": "Basic carbine drill for low light under night vision: one target at 50 m, six strings — working the device, simulating its failure (look-under, flip-up, flip-down), switching laser modes and shooting with a white light. Scored by hit factor, 220 points max. By CLIFF"
+  },
+  "setup": {
+    "ru": "Мишень на «нуле»; отметки 5, 15 и 25 м; стрелок — на 50 м. Прицельные приспособления переключены в ночной режим: лазер в IR, коллиматор в режиме NVG. Мишеней — по числу стрелков; результат считается после прохождения всеми"
+  },
+  "steps": {
+    "ru": [
+      "Серия 1 · 50 м, look-under: поразить корпус 4 выстрелами стоя в пассивном режиме\nне поднимая ПНВ, запрокинув голову — 4 выстрела в корпус в активном режиме (VIS-лазер)",
+      "Серия 2 · 50 м, flip-up: поразить корпус 4 выстрелами стоя в пассивном режиме\nподнять ПНВ — 4 выстрела с VIS-лазером\nопустить ПНВ — 4 выстрела стоя в пассивном режиме",
+      "Серия 3 · 50 → 25 м, flip-up и фонарь: поразить корпус 4 выстрелами стоя в пассивном режиме\nперемещаясь на 25 м, поднять ПНВ\nстоя — 4 выстрела с фонарём и VIS-лазером (переключить режим ЛЦУ)",
+      "Серия 4 · 25 м, flip-down и фонарь: поразить корпус 4 выстрелами стоя с фонарём и VIS-лазером\nопустить ПНВ\n4 выстрела стоя в активном режиме (переключить режим ЛЦУ)",
+      "Серия 5 · 15 → 5 м, flip-up и фонарь: поразить корпус 2 выстрелами стоя в активном режиме (IR-лазер)\nперемещаясь, поднять ПНВ\n2 выстрела только с фонарём",
+      "Серия 6 · 5 м, фонарь и перезарядка: поразить корпус 2 выстрелами\nперезарядка с сохранением\n2 выстрела в корпус только с фонарём",
+      "Итог: 44 выстрела, все в корпус; максимум 220 очков"
+    ]
+  },
+  "safety": {
+    "ru": "Ночная стрельба с переключением ПНВ, режимов ЛЦУ и фонаря: до старта проверь фон и зоны обстрела на 50 м, границы отметок должны быть видны под ПНВ; при всех переключениях и на перемещениях ствол остаётся в секторе мишени, палец вне спуска"
+  },
+  "equipment": [
+    "карабин",
+    "44 патрона",
+    "1 мишень USPSA на каждого стрелка",
+    "разметка на 50 м: отметки 5, 15 и 25 м",
+    "ПНВ",
+    "ЛЦУ с режимами IR и VIS",
+    "фонарь",
+    "таймер"
+  ],
+  "layout": {
+    "unit": "m",
+    "width": 8,
+    "depth": 24,
+    "realDepth": 50,
+    "positions": [
+      { "id": "P50", "x": 4, "y": 0, "label": { "ru": "50 м · старт" } },
+      { "id": "P25", "x": 4, "y": 12, "label": { "ru": "отметка 25 м" } },
+      { "id": "P15", "x": 4, "y": 16.8, "label": { "ru": "отметка 15 м" } },
+      { "id": "P5", "x": 4, "y": 21.6, "label": { "ru": "отметка 5 м" } }
+    ],
+    "targets": [
+      { "id": "T1", "x": 4, "y": 24, "type": "ipsc-metric", "distance": 50 }
+    ],
+    "movement": [
+      { "from": "P50", "to": "P25", "style": "advance", "distance": 25 },
+      { "from": "P15", "to": "P5", "style": "advance", "distance": 10 }
+    ],
+    "sequence": [
+      { "action": "engage", "target": "T1", "shots": 4 },
+      { "action": "engage", "target": "T1", "shots": 4 },
+
+      { "action": "engage", "target": "T1", "shots": 4, "string": 2 },
+      { "action": "engage", "target": "T1", "shots": 4 },
+      { "action": "engage", "target": "T1", "shots": 4 },
+
+      { "action": "engage", "target": "T1", "shots": 4, "string": 3 },
+      { "action": "move", "from": "P50", "to": "P25" },
+      { "action": "engage", "target": "T1", "shots": 4 },
+
+      { "action": "engage", "target": "T1", "shots": 4, "string": 4 },
+      { "action": "engage", "target": "T1", "shots": 4 },
+
+      { "action": "engage", "target": "T1", "shots": 2, "string": 5, "at": "P15" },
+      { "action": "move", "from": "P15", "to": "P5" },
+      { "action": "engage", "target": "T1", "shots": 2 },
+
+      { "action": "engage", "target": "T1", "shots": 2, "string": 6 },
+      { "action": "reload" },
+      { "action": "engage", "target": "T1", "shots": 2 }
+    ]
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://t.me/beard_cliff",
+        "credit": "CLIFF",
+        "file": "media/cliff/nods-transition-nods-stage.webp"
+      }
+    ]
+  },
+  "related": [
+    "go-to-prone-nods",
+    "one-target-nods",
+    "the-wall"
+  ]
+}

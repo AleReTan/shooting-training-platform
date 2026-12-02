@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "id": "one-target-nods",
+  "name": {
+    "ru": "One Target (одна мишень) | ПНВ",
+    "en": "One Target | NODs"
+  },
+  "discipline": [
+    "carbine"
+  ],
+  "source": {
+    "origin": "CLIFF",
+    "kind": "classic",
+    "url": "https://t.me/beard_cliff"
+  },
+  "tags": [
+    "nvg",
+    "first-shot",
+    "positions",
+    "standing",
+    "kneeling",
+    "prone",
+    "movement",
+    "movement-forward",
+    "reload",
+    "reload-tactical",
+    "speed",
+    "accuracy"
+  ],
+  "difficulty": 3,
+  "fireMode": [
+    "live"
+  ],
+  "rounds": 40,
+  "distance": {
+    "min": 5,
+    "max": 50,
+    "unit": "m"
+  },
+  "targets": [
+    {
+      "type": "ipsc-metric",
+      "count": 1
+    }
+  ],
+  "scoring": {
+    "type": "hit-factor",
+    "points": 5,
+    "strings": 7
+  },
+  "goal": {
+    "ru": "Упражнение для карабина под ПНВ: одна мишень на 50 м, семь серий — позиции, перемещение на 25 м, первые выстрелы с низкой и высокой готовности в голову, перезарядка с сохранением, стрельба в движении и «Мозамбик». Баланс скорости и точности даёт хит-фактор. Итог — 40 выстрелов: 35 в корпус и 5 в голову; максимум 200 очков. Автор — CLIFF",
+    "en": "Carbine drill under night vision: one target at 50 m, seven strings — positions, a move to 25 m, first shots from low and high ready to the head, a retained-magazine reload, shooting on the move and a Mozambique. Scored by hit factor; 40 rounds, 35 body and 5 head, 200 points max. By CLIFF"
+  },
+  "setup": {
+    "ru": "Мишень на «нуле»; отметки 5, 15 и 25 м; старт — на 50 м, нужно 50 м свободного пространства. Прицеливание — коллиматор или лазер, на выбор стрелка, если брифинг не задаёт иное. Мишеней — по числу стрелков; результат считается после прохождения всеми"
+  },
+  "steps": {
+    "ru": [
+      "Серия 1 · 50 м, стоя → с колена → лёжа: поразить корпус 4 выстрелами стоя\n4 с колена\n4 лёжа",
+      "Серия 2 · 50 → 25 м: поразить торс 4 выстрелами\nпереместиться на 25 м\n4 выстрела с колена",
+      "Серия 3 · 25 м, низкая готовность: 2 выстрела в голову в пассивном режиме",
+      "Серия 4 · 25 м, высокая готовность: 2 выстрела в голову в пассивном режиме",
+      "Серия 5 · 25 м: поразить корпус 4 выстрелами\nперезарядка с сохранением\nснова 4 выстрела в корпус",
+      "Серия 6 · 25 → 15 м: начиная перемещение, поражать корпус 5 выстрелами, не пересекая отметку 15 м",
+      "Серия 7 · 5 м, «Мозамбик»: 2 выстрела в торс и 1 в голову",
+      "Итог: 40 выстрелов — 35 в корпусе и 5 в голове; максимум 200 очков"
+    ]
+  },
+  "safety": {
+    "ru": "Стрельба лёжа, с колена и в движении под ПНВ: до старта проверь свободное пространство на 50 м и зоны обстрела; на перемещениях ствол остаётся в секторе мишени, палец вне спуска"
+  },
+  "equipment": [
+    "карабин",
+    "40 патронов",
+    "1 мишень USPSA на каждого стрелка",
+    "50 м свободного пространства: отметки 5, 15 и 25 м",
+    "ПНВ",
+    "таймер"
+  ],
+  "layout": {
+    "unit": "m",
+    "width": 8,
+    "depth": 24,
+    "realDepth": 50,
+    "positions": [
+      { "id": "P50", "x": 4, "y": 0, "label": { "ru": "50 м · старт" } },
+      { "id": "P25", "x": 4, "y": 12, "label": { "ru": "отметка 25 м" } },
+      { "id": "P15", "x": 4, "y": 16.8, "label": { "ru": "отметка 15 м" } },
+      { "id": "P5", "x": 4, "y": 21.6, "label": { "ru": "отметка 5 м" } }
+    ],
+    "targets": [
+      { "id": "T1", "x": 4, "y": 24, "type": "ipsc-metric", "distance": 50 }
+    ],
+    "movement": [
+      { "from": "P50", "to": "P25", "style": "advance", "distance": 25 },
+      { "from": "P25", "to": "P15", "style": "advance", "distance": 10 }
+    ],
+    "sequence": [
+      { "action": "engage", "target": "T1", "shots": 4 },
+      { "action": "engage", "target": "T1", "shots": 4 },
+      { "action": "engage", "target": "T1", "shots": 4 },
+
+      { "action": "engage", "target": "T1", "shots": 4, "string": 2 },
+      { "action": "move", "from": "P50", "to": "P25" },
+      { "action": "engage", "target": "T1", "shots": 4 },
+
+      { "action": "engage", "target": "T1", "shots": 2, "string": 3 },
+
+      { "action": "engage", "target": "T1", "shots": 2, "string": 4 },
+
+      { "action": "engage", "target": "T1", "shots": 4, "string": 5 },
+      { "action": "reload" },
+      { "action": "engage", "target": "T1", "shots": 4 },
+
+      { "action": "move", "from": "P25", "to": "P15", "string": 6, "engage": [{ "target": "T1", "shots": 5 }] },
+
+      { "action": "engage", "target": "T1", "shots": 3, "string": 7, "at": "P5" }
+    ]
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://t.me/beard_cliff",
+        "credit": "CLIFF",
+        "file": "media/cliff/one-target-nods-stage.webp"
+      }
+    ]
+  },
+  "related": [
+    "go-to-prone-nods",
+    "nods-transition-nods",
+    "the-wall"
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "id": "split-and-go",
+  "name": {
+    "ru": "SPLIT AND GO",
+    "en": "SPLIT AND GO"
+  },
+  "discipline": [
+    "carbine"
+  ],
+  "source": {
+    "origin": "CLIFF",
+    "kind": "classic",
+    "url": "https://t.me/beard_cliff"
+  },
+  "tags": [
+    "transitions",
+    "movement",
+    "movement-lateral",
+    "reload",
+    "speed",
+    "accuracy"
+  ],
+  "difficulty": 3,
+  "fireMode": [
+    "live"
+  ],
+  "rounds": 12,
+  "distance": {
+    "min": 20,
+    "max": 20,
+    "unit": "m"
+  },
+  "targets": [
+    {
+      "type": "ipsc-metric",
+      "count": 3
+    }
+  ],
+  "scoring": {
+    "type": "hit-factor",
+    "points": 5,
+    "strings": 1
+  },
+  "goal": {
+    "ru": "Упражнение для карабина на распределение огня и перемещения: с позиции B поразить три мишени, затем с позиции C — мишень напротив, в движении к позиции A — центральную и снова мишень напротив — с позиции A; одна перезарядка. Счёт — хит-фактор: очки ÷ время, максимум 60 очков. Автор — CLIFF",
+    "en": "Carbine drill on splitting fire and moving: from position B engage three targets, then from position C the target in front, the central target while moving to position A, and the target in front from A; one reload. Scored by hit factor, 60 points max. By CLIFF"
+  },
+  "setup": {
+    "ru": "Стрелок на позиции B в 20 м от мишеней, оружие в первом положении; позиции A, B и C — в ряд, по мишени напротив каждой. Схема составлена по описанию, без бланка автора: расстояния между позициями автор не указывает, на рисунке они условные — по 5 м"
+  },
+  "steps": {
+    "ru": [
+      "Позиция B, оружие в первом положении: по сигналу таймера поразить 3 мишени в произвольном порядке — по 2 выстрела\nпереместиться на позицию C — 2 выстрела в мишень перед собой\nперемещаясь к позиции A — 2 выстрела в центральную мишень\nзанять позицию A — поразить мишень перед собой",
+      "В процессе выполнения — 1 перезарядка. Повторять до исчерпания боезапаса"
+    ]
+  },
+  "safety": {
+    "ru": "Перемещения между тремя позициями со стрельбой в движении: до старта проверь зоны обстрела по всем трём мишеням; ствол не выходит за сектор мишеней, палец вне спуска на переходах"
+  },
+  "equipment": [
+    "карабин",
+    "12 патронов на прогон",
+    "3 мишени USPSA",
+    "разметка позиций A, B и C",
+    "таймер"
+  ],
+  "layout": {
+    "unit": "m",
+    "width": 12,
+    "depth": 20,
+    "positions": [
+      { "id": "A", "x": 2, "y": 0, "label": { "ru": "позиция A" } },
+      { "id": "B", "x": 6, "y": 0, "label": { "ru": "позиция B · старт" } },
+      { "id": "C", "x": 10, "y": 0, "label": { "ru": "позиция C" } }
+    ],
+    "targets": [
+      { "id": "TA", "x": 2, "y": 20, "type": "ipsc-metric", "distance": 20 },
+      { "id": "TB", "x": 6, "y": 20, "type": "ipsc-metric", "distance": 20 },
+      { "id": "TC", "x": 10, "y": 20, "type": "ipsc-metric", "distance": 20 }
+    ],
+    "movement": [
+      { "from": "B", "to": "C", "style": "lateral", "distance": 5 },
+      { "from": "C", "to": "A", "style": "lateral", "distance": 10 }
+    ],
+    "sequence": [
+      { "action": "engage", "target": "TA", "shots": 2 },
+      { "action": "engage", "target": "TB", "shots": 2 },
+      { "action": "engage", "target": "TC", "shots": 2 },
+      { "action": "move", "from": "B", "to": "C" },
+      { "action": "engage", "target": "TC", "shots": 2 },
+      { "action": "move", "from": "C", "to": "A", "engage": [{ "target": "TB", "shots": 2 }] },
+      { "action": "engage", "target": "TA", "shots": 2 },
+      { "action": "reload" }
+    ]
+  },
+  "related": [
+    "one-target-nods",
+    "the-wall"
+  ]
+}

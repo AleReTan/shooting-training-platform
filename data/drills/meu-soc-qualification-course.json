@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "id": "meu-soc-qualification-course",
+  "name": {
+    "ru": "MEU (SOC): квалификационный курс",
+    "en": "MEU (SOC) Qualification Course"
+  },
+  "discipline": [
+    "carbine"
+  ],
+  "source": {
+    "origin": "CLIFF",
+    "kind": "classic",
+    "url": "https://t.me/beard_cliff"
+  },
+  "tags": [
+    "first-shot",
+    "positions",
+    "standing",
+    "kneeling",
+    "prone",
+    "movement",
+    "movement-forward",
+    "transitions",
+    "reload",
+    "speed",
+    "accuracy"
+  ],
+  "difficulty": 4,
+  "fireMode": [
+    "live"
+  ],
+  "rounds": 54,
+  "distance": {
+    "min": 3,
+    "max": 50,
+    "unit": "m"
+  },
+  "targets": [
+    {
+      "type": "ipsc-metric",
+      "count": 2
+    }
+  ],
+  "scoring": {
+    "type": "hit-factor",
+    "points": 5,
+    "strings": 15
+  },
+  "goal": {
+    "ru": "Квалификационный курс MEU (SOC) для карабина: две фазы — девять серий по одной мишени и шесть по двум, рубеж от 50 до 3 м; позиции, бег на 25 м, стрельба в движении и в голову, на каждую серию — норматив времени. Счёт — хит-фактор: очки ÷ общее время всех серий. Автор — CLIFF",
+    "en": "MEU (SOC) qualification course for the carbine: two phases — nine strings on one target and six on two, from 50 down to 3 m; positions, a run to 25 m, shooting on the move and to the head, with a time standard for every string. Scored by hit factor: points ÷ total time of all strings. By CLIFF"
+  },
+  "setup": {
+    "ru": "Мишень на «нуле», во второй фазе — две мишени; отметки 3, 5, 7, 10, 15, 25 и 50 м. Норматив — предел времени на серию. Схема составлена по описанию упражнения, без бланка автора: в первой фазе работа по левой мишени, ближние отметки на рисунке разведены для читаемости"
+  },
+  "steps": {
+    "ru": [
+      "Серия 1 · фаза 1, 50 м, норматив 10 с: 2 выстрела стоя в корпус\n2 с колена\n2 лёжа",
+      "Серия 2 · фаза 1, 50 → 25 м, норматив 16 с: бегом с 50 м на 25 м\n2 выстрела стоя в торс\n2 с колена\n2 лёжа",
+      "Серия 3 · фаза 1, 25 м, низкая готовность, норматив 2 с: 1 выстрел в голову",
+      "Серия 4 · фаза 1, 25 → 15 м, норматив 5 с: перемещаясь — 2 выстрела в корпус",
+      "Серия 5 · фаза 1, 15 м, норматив 5 с: 2 выстрела стоя в корпус",
+      "Серия 6 · фаза 1, 15 м, норматив 1,5 с: 2 выстрела стоя в корпус",
+      "Серия 7 · фаза 1, 15 → 10 м, норматив 4 с: перемещаясь — 3 выстрела в корпус",
+      "Серия 8 · фаза 1, 10 → 5 м, норматив 3,5 с: перемещаясь — 3 выстрела в корпус",
+      "Серия 9 · фаза 1, 7 → 3 м, норматив 3 с: перемещаясь — 3 выстрела в голову",
+      "Серия 10 · фаза 2, 50 м, две мишени, норматив 11 с: 2 выстрела стоя в корпус\nперезарядка\n2 с колена в корпус",
+      "Серия 11 · фаза 2, 25 → 15 м, норматив 6 с: перемещаясь — по 2 выстрела в корпус каждой мишени",
+      "Серия 12 · фаза 2, 15 м, норматив 3,5 с: по 2 выстрела в корпус каждой мишени",
+      "Серия 13 · фаза 2, 15 → 10 м, норматив 4 с: перемещаясь — по 2 выстрела в корпус каждой мишени",
+      "Серия 14 · фаза 2, 10 м, норматив 3 с: по 2 выстрела стоя в каждую мишень",
+      "Серия 15 · фаза 2, 10 → 3 м, норматив 5 с: перемещаясь — по 2 выстрела в корпус и по 1 в голову в каждую мишень",
+      "Итог: по сериям 54 выстрела — 28 в фазе 1 и 26 в фазе 2, из них 48 в корпус и 6 в голову. В шапке упражнения у автора стоит 52 — расхождение не объяснено, сверьте"
+    ]
+  },
+  "safety": {
+    "ru": "Бег на 25 м и стрельба в движении до 3 м: до старта проверь покрытие под ногами и зоны обстрела на 50 м; норматив времени не отменяет безопасного обращения — на бегу и переходах ствол остаётся в секторе мишеней, палец вне спуска"
+  },
+  "equipment": [
+    "карабин",
+    "54 патрона по сериям (в шапке автора — 52)",
+    "1 мишень USPSA для фазы 1, 2 мишени для фазы 2",
+    "разметка на 50 м: отметки 3, 5, 7, 10, 15 и 25 м",
+    "таймер"
+  ],
+  "layout": {
+    "unit": "m",
+    "width": 8,
+    "depth": 24,
+    "realDepth": 50,
+    "positions": [
+      { "id": "P50", "x": 4, "y": 0, "label": { "ru": "50 м · старт" } },
+      { "id": "P25", "x": 4, "y": 12, "label": { "ru": "25 м" } },
+      { "id": "P15", "x": 4, "y": 16.5, "label": { "ru": "15 м" } },
+      { "id": "P10", "x": 4, "y": 18, "label": { "ru": "10 м" } },
+      { "id": "P7", "x": 4, "y": 19.5, "label": { "ru": "7 м" } },
+      { "id": "P5", "x": 4, "y": 21, "label": { "ru": "5 м" } },
+      { "id": "P3", "x": 4, "y": 22.5, "label": { "ru": "3 м" } }
+    ],
+    "targets": [
+      { "id": "T1", "x": 2.5, "y": 24, "type": "ipsc-metric", "distance": 50 },
+      { "id": "T2", "x": 5.5, "y": 24, "type": "ipsc-metric", "distance": 50 }
+    ],
+    "movement": [
+      { "from": "P50", "to": "P25", "style": "advance", "distance": 25 },
+      { "from": "P25", "to": "P15", "style": "advance", "distance": 10 },
+      { "from": "P15", "to": "P10", "style": "advance", "distance": 5 },
+      { "from": "P10", "to": "P5", "style": "advance", "distance": 5 },
+      { "from": "P10", "to": "P3", "style": "advance", "distance": 7 },
+      { "from": "P7", "to": "P3", "style": "advance", "distance": 4 }
+    ],
+    "sequence": [
+      { "action": "engage", "target": "T1", "shots": 2 },
+      { "action": "engage", "target": "T1", "shots": 2 },
+      { "action": "engage", "target": "T1", "shots": 2 },
+
+      { "action": "move", "from": "P50", "to": "P25", "string": 2 },
+      { "action": "engage", "target": "T1", "shots": 2 },
+      { "action": "engage", "target": "T1", "shots": 2 },
+      { "action": "engage", "target": "T1", "shots": 2 },
+
+      { "action": "engage", "target": "T1", "shots": 1, "string": 3 },
+
+      { "action": "move", "from": "P25", "to": "P15", "string": 4, "engage": [{ "target": "T1", "shots": 2 }] },
+
+      { "action": "engage", "target": "T1", "shots": 2, "string": 5 },
+
+      { "action": "engage", "target": "T1", "shots": 2, "string": 6 },
+
+      { "action": "move", "from": "P15", "to": "P10", "string": 7, "engage": [{ "target": "T1", "shots": 3 }] },
+
+      { "action": "move", "from": "P10", "to": "P5", "string": 8, "engage": [{ "target": "T1", "shots": 3 }] },
+
+      { "action": "move", "from": "P7", "to": "P3", "string": 9, "engage": [{ "target": "T1", "shots": 3 }] },
+
+      { "action": "engage", "target": "T1", "shots": 2, "string": 10, "at": "P50" },
+      { "action": "reload" },
+      { "action": "engage", "target": "T1", "shots": 2 },
+
+      { "action": "move", "from": "P25", "to": "P15", "string": 11, "engage": [{ "target": "T1", "shots": 2 }, { "target": "T2", "shots": 2 }] },
+
+      { "action": "engage", "target": "T1", "shots": 2, "string": 12 },
+      { "action": "engage", "target": "T2", "shots": 2 },
+
+      { "action": "move", "from": "P15", "to": "P10", "string": 13, "engage": [{ "target": "T1", "shots": 2 }, { "target": "T2", "shots": 2 }] },
+
+      { "action": "engage", "target": "T1", "shots": 2, "string": 14 },
+      { "action": "engage", "target": "T2", "shots": 2 },
+
+      { "action": "move", "from": "P10", "to": "P3", "string": 15, "engage": [{ "target": "T1", "shots": 2 }, { "target": "T2", "shots": 2 }, { "target": "T1", "shots": 1 }, { "target": "T2", "shots": 1 }] }
+    ]
+  },
+  "related": [
+    "one-target-nods",
+    "trex-cqr-assessment",
+    "trex-intermediate-carbine"
+  ]
+}

@@ -255,6 +255,10 @@ test('несуществующий id → «Упражнение не найде
 test('многосерийные упражнения: переключатель серий на месте, расклад по сериям — полный расход', () => {
   const marked = data.drills.filter((d) => (d.layout?.sequence ?? []).some((s) => s.string != null));
   expect(marked.map((d) => d.id).sort()).toEqual([
+    'go-to-prone-nods',
+    'meu-soc-qualification-course',
+    'nods-transition-nods',
+    'one-target-nods',
     'the-wall',
     'trex-50-round-cof',
     'trex-50-round-pistol',
