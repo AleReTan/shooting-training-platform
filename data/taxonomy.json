@@ -28,6 +28,7 @@
   "targetTypes": [
     { "id": "ipsc-metric", "label": { "ru": "IPSC metric", "en": "IPSC metric" } },
     { "id": "ipsc-classic", "label": { "ru": "IPSC classic", "en": "IPSC classic" } },
+    { "id": "ipsc-no-shoot", "label": { "ru": "Штрафная мишень (no-shoot)", "en": "IPSC no-shoot" } },
     { "id": "steel-circle", "label": { "ru": "Круглая сталь", "en": "Steel circle" } },
     { "id": "steel-popper", "label": { "ru": "Попер", "en": "Steel popper" } },
     { "id": "a4-paper", "label": { "ru": "Лист А4", "en": "A4 paper" } },

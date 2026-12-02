@@ -277,11 +277,16 @@ export function DrillPage({ id, data }: { id: string; data: AppData }) {
           {form?.file ? (
             <details class="drill-page__form-img">
               <summary>
-                Бланк{form.credit ? ` (${form.credit})` : ''} — картинкой
+                {form.caption ?? 'Бланк'}
+                {form.credit ? ` (${form.credit})` : ''} — картинкой
               </summary>
               {/* без ссылки и без своего зума: навигацию перехватывает service worker,
                   а приближение и прокрутку делает сам браузер (щипок) */}
-              <img src={form.file} alt={`Бланк упражнения: ${localized(drill.name)}`} loading="lazy" />
+              <img
+                src={form.file}
+                alt={`${form.caption ?? 'Бланк'} упражнения: ${localized(drill.name)}`}
+                loading="lazy"
+              />
               <p class="drill-page__form-hint">Мелкий текст приблизь щипком — страница двигается как обычно</p>
             </details>
           ) : null}

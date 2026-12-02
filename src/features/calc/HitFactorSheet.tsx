@@ -28,9 +28,14 @@ export function HitFactorSheet(props: { drill: Drill }) {
   const { drill } = props;
   const prices = { ...DEFAULT_ZONE_PRICES, ...drill.scoring.zones };
   const strings = drill.scoring.strings ?? 1;
+  // штрафные мишени (no-shoot) строк не получают: попадание в них — минус 10 очков,
+  // его вводят колонкой «NS» в любой строке
+  const noShoot = (type: string) => type.includes('no-shoot');
   const targets = Math.max(
     1,
-    drill.layout?.targets.length ?? drill.targets.reduce((s, t) => s + t.count, 0),
+    drill.layout
+      ? drill.layout.targets.filter((t) => !noShoot(t.type)).length
+      : drill.targets.reduce((s, t) => s + (noShoot(t.type) ? 0 : t.count), 0),
   );
 
   const [times, setTimes] = useState<string[]>(() => Array.from({ length: strings }, () => ''));

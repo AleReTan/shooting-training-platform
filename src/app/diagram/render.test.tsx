@@ -121,3 +121,57 @@ test('focus: позиции и линии движения вне выбранн
   // серия только на P2: P1 и линия до неё бледнеют
   expect(dimmed(new Set(['P2']))).toEqual([true, false, true, false]);
 });
+
+test('штрафная мишень (no-shoot) — пунктирным контуром, класс у группы', () => {
+  const withNs: Layout = {
+    unit: 'm',
+    width: 8,
+    depth: 12,
+    positions: [{ id: 'P1', x: 4, y: 0 }],
+    targets: [
+      { id: 'T1', x: 4, y: 12, type: 'ipsc-metric' },
+      { id: 'NS1', x: 4.8, y: 12, type: 'ipsc-no-shoot' },
+    ],
+  };
+  const { container } = render(<LayoutDiagram layout={withNs} />);
+  expect(container.querySelector('[data-target="NS1"]')?.getAttribute('class')).toContain('diagram-target--noshoot');
+  expect(container.querySelector('[data-target="T1"]')?.getAttribute('class')).not.toContain('diagram-target--noshoot');
+});
+
+test('«ношот», приклеенный к зачётной мишени (те же координаты), — пунктирный контур вокруг неё без своей подписи', () => {
+  const pasted: Layout = {
+    unit: 'm',
+    width: 8,
+    depth: 12,
+    positions: [{ id: 'P1', x: 4, y: 0 }],
+    targets: [
+      { id: 'T1', x: 4, y: 12, type: 'ipsc-metric', distance: 11 },
+      { id: 'NS1', x: 4, y: 12, type: 'ipsc-no-shoot', distance: 11 },
+    ],
+  };
+  const { container } = render(<LayoutDiagram layout={pasted} />);
+  expect(container.querySelectorAll('[data-target]').length).toBe(1); // одна группа — зачётной мишени
+  expect(container.querySelector('[data-target="T1"] .diagram-noshoot')).toBeTruthy();
+  expect(container.querySelectorAll('.diagram-target-label').length).toBe(1); // подпись только у T1
+});
+
+test('пара мишеней вплотную: вторая подпись уходит под мишень — текст не накладывается', () => {
+  const pair: Layout = {
+    unit: 'm',
+    width: 8,
+    depth: 12,
+    positions: [{ id: 'P1', x: 4, y: 0 }],
+    targets: [
+      { id: 'T1', x: 3.8, y: 12, type: 'ipsc-metric', distance: 11 },
+      { id: 'T2', x: 4.25, y: 12, type: 'ipsc-metric', distance: 11 },
+      { id: 'T3', x: 7, y: 12, type: 'ipsc-metric', distance: 11 },
+    ],
+  };
+  const { container } = render(<LayoutDiagram layout={pair} />);
+  const labelY = (id: string) =>
+    Number(container.querySelector(`[data-target="${id}"] .diagram-target-label`)?.getAttribute('y'));
+  const shapeTop = Number(container.querySelector('[data-target="T2"] .diagram-target-shape')?.getAttribute('y'));
+  // T1 и T3 — над мишенями (как всегда), T2 между ними по x — под своей мишенью
+  expect(labelY('T1')).toBe(labelY('T3'));
+  expect(labelY('T2')).toBeGreaterThan(shapeTop);
+});

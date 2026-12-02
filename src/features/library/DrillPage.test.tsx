@@ -254,17 +254,21 @@ test('несуществующий id → «Упражнение не найде
 
 test('многосерийные упражнения: переключатель серий на месте, расклад по сериям — полный расход', () => {
   const marked = data.drills.filter((d) => (d.layout?.sequence ?? []).some((s) => s.string != null));
-  expect(marked.map((d) => d.id).sort()).toEqual([
-    'go-to-prone-nods',
-    'meu-soc-qualification-course',
-    'nods-transition-nods',
-    'one-target-nods',
-    'the-wall',
-    'trex-50-round-cof',
-    'trex-50-round-pistol',
-    'trex-cqr-assessment',
-    'trex-intermediate-carbine',
-  ]);
+  // список растёт по мере проверки классифайеров USPSA: сверяем минимум, остальное — инвариантами ниже
+  expect(marked.map((d) => d.id)).toEqual(
+    expect.arrayContaining([
+      '4-bill-drill-uspsa',
+      'go-to-prone-nods',
+      'meu-soc-qualification-course',
+      'nods-transition-nods',
+      'one-target-nods',
+      'the-wall',
+      'trex-50-round-cof',
+      'trex-50-round-pistol',
+      'trex-cqr-assessment',
+      'trex-intermediate-carbine',
+    ]),
+  );
 
   for (const d of marked) {
     const steps = d.layout?.sequence ?? [];
@@ -287,4 +291,19 @@ test('многосерийные упражнения: переключател�
       if (s.at != null) expect(d.layout?.positions.some((p) => p.id === s.at), `${d.id}: at ${s.at}`).toBe(true);
     }
   }
+});
+
+test('классифайер USPSA 08-01 сверен с бланком: схема, две серии, лист подсчёта, картинка схемы', () => {
+  const drill = data.drillById.get('4-bill-drill-uspsa')!;
+  expect(drill.needsReview).toBeFalsy();
+  expect(drill.scoring).toEqual({ type: 'hit-factor', points: 120, strings: 2 });
+  // по схеме бланка: ближняя пара на 15 ярдов, дальняя на 35
+  expect(drill.distance).toEqual({ min: 13.7, max: 32, unit: 'm' });
+  expect(drill.steps.ru.join(' ')).toContain('только сильной рукой без поддержки (PCC — только с сильного плеча)');
+
+  const { container } = render(<DrillPage id="4-bill-drill-uspsa" data={data} />);
+  expect(container.querySelectorAll('[role="radiogroup"][aria-label="Серия"] [role="radio"]').length).toBe(2);
+  expect(container.querySelectorAll('.hfsheet__times input').length).toBe(2);
+  // в файле бланка — только схема, подпись блока это говорит
+  expect(container.querySelector('.drill-page__form-img summary')?.textContent).toBe('Схема из бланка (USPSA) — картинкой');
 });

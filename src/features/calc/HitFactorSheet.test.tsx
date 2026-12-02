@@ -74,3 +74,30 @@ test('свои цены зон: вводятся на месте и сразу �
   fireEvent.input(screen.getByLabelText('Мишень 1, зона NS'), { target: { value: '1' } });
   expect(text('.hfsheet__points')).toBe('Очки: 75');
 });
+
+test('штрафные мишени (no-shoot) строк в листе не получают: попадание в них — колонкой «NS»', () => {
+  const targets = [
+    { id: 'T1', x: 4, y: 10, type: 'ipsc-metric' },
+    { id: 'NS1', x: 4.6, y: 10, type: 'ipsc-no-shoot' },
+    { id: 'T2', x: 7, y: 10, type: 'ipsc-metric' },
+  ];
+  const layout = {
+    unit: 'm' as const,
+    width: 10,
+    depth: 12,
+    positions: [{ id: 'P1', x: 5, y: 0 }],
+    targets,
+  };
+  const { unmount } = render(<HitFactorSheet drill={drill({ layout })} />);
+  expect(screen.getByLabelText('Мишень 2, зона A')).toBeTruthy();
+  expect(screen.queryByLabelText('Мишень 3, зона A')).toBeNull();
+  unmount();
+  // без схемы — по описанию мишеней
+  render(
+    <HitFactorSheet
+      drill={drill({ targets: [{ type: 'ipsc-metric', count: 2 }, { type: 'ipsc-no-shoot', count: 1 }] })}
+    />,
+  );
+  expect(screen.getByLabelText('Мишень 2, зона A')).toBeTruthy();
+  expect(screen.queryByLabelText('Мишень 3, зона A')).toBeNull();
+});

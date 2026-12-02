@@ -374,6 +374,9 @@ body {
 .diagram-target-shape { fill: #f5f2ec; stroke: #9aa0a8; }
 .diagram-target--active .diagram-target-shape { fill: var(--accent); stroke: #fff; }
 .diagram-target--active .diagram-target-label { fill: var(--text); font-weight: 700; }
+/* штрафная мишень (no-shoot): незакрашенный пунктир — цветом акцента, как штраф;
+   контур вокруг зачётной — «ношот», приклеенный к ней вплотную */
+.diagram-noshoot, .diagram-target--noshoot .diagram-target-shape { fill: none; stroke: var(--accent); stroke-dasharray: 3 3; }
 .diagram-position { fill: #4a90d9; }
 .diagram-shooter { fill: #fff; }
 .diagram-reload { fill: var(--accent); font-size: 13px; text-anchor: end; font-weight: 700; }

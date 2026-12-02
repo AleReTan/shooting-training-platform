@@ -115,6 +115,8 @@ export interface Layout {
 export interface MediaImage {
   url: string;
   credit?: string;
+  /** Подпись блока вместо «Бланк» (напр. «Схема из бланка», если в файле одна схема). */
+  caption?: string;
   /** Локальная копия в public/ (напр. «media/trex/x.webp»): CDN источника может
    *  быть недоступен или чрезмерно медленным. */
   file?: string;

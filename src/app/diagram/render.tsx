@@ -14,6 +14,7 @@ interface Point {
 }
 
 const dist = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
+const isNoShoot = (t: LayoutTargetRef): boolean => t.type.includes('no-shoot');
 
 /** SVG-схема мишенной обстановки; playback подсвечивает текущее действие.
  *  focus — позиции выбранной серии: остальные и линии движения вне её бледнеют. */
@@ -34,6 +35,24 @@ export function LayoutDiagram(props: {
 
   const nearestPos = (t: LayoutTargetRef): LayoutPosition =>
     layout.positions.reduce((best, p) => (dist(p, t) < dist(best, t) ? p : best));
+  // штрафная мишень вплотную к зачётной считается приклеенной к ней
+  const attached = (t: LayoutTargetRef): boolean =>
+    layout.targets.some((s) => !isNoShoot(s) && dist(s, t) < 0.3);
+
+  // подписи мишеней одного ряда: у пары, стоящей вплотную (ближе 3 м — ширина
+  // подписи), вторая подпись уходит под мишень, иначе текст накладывается.
+  // Три зачётные мишени подряд в один ряд не ставятся (третья вернулась бы к первой)
+  const rowOf = (t: LayoutTargetRef): number => Math.round(t.y * 2) / 2;
+  const labelBelow = new Set<string>();
+  layout.targets
+    .filter((t) => !isNoShoot(t))
+    .sort((a, b) => rowOf(a) - rowOf(b) || a.x - b.x)
+    .forEach((t, i, all) => {
+      const prev = all[i - 1];
+      if (prev && rowOf(prev) === rowOf(t) && t.x - prev.x < 3 && !labelBelow.has(prev.id)) {
+        labelBelow.add(t.id);
+      }
+    });
 
   const shooterAt = (): { x: number; y: number } | null => {
     const move = playback?.activeMove;
@@ -116,18 +135,33 @@ export function LayoutDiagram(props: {
       ))}
 
       {/* Мишени: подпись с округлёнными метрами, у краёв — прижата внутрь.
-          Придвинутые дальние мишени подписаны реальной дистанцией из t.distance */}
-      {layout.targets.map((t) => {
+          Придвинутые дальние мишени подписаны реальной дистанцией из t.distance.
+          Штрафные (no-shoot) — пунктирным контуром цветом штрафа: приклеенный к
+          зачётной мишени (те же координаты) — контуром вокруг неё без своей подписи,
+          отдельный — своим контуром и короткой подписью */}
+      {layout.targets.filter((t) => !isNoShoot(t)).map((t) => {
         const near = nearestPos(t);
         const d = t.distance ?? Math.round(dist(t, near));
         const shots = playback?.shotsDone?.[t.id] ?? 0;
         const active = playback?.activeTarget === t.id;
         const isSteel = t.type.includes('steel');
-        const cls =
-          'diagram-target' + (active ? ' diagram-target--active' : '');
+        const cls = 'diagram-target' + (active ? ' diagram-target--active' : '');
         const labelX = Math.min(Math.max(px(t.x), 30), W - 30);
         return (
           <g key={t.id} data-target={t.id} class={cls}>
+            {layout.targets
+              .filter((n) => isNoShoot(n) && dist(n, t) < 0.3)
+              .map((n) => (
+                <rect
+                  key={n.id}
+                  x={px(t.x) - 11}
+                  y={py(t.y) - 14}
+                  width="22"
+                  height="28"
+                  rx="2"
+                  class="diagram-noshoot"
+                />
+              ))}
             {isSteel ? (
               <circle cx={px(t.x)} cy={py(t.y)} r="9" class="diagram-target-shape" />
             ) : (
@@ -140,8 +174,26 @@ export function LayoutDiagram(props: {
                 class="diagram-target-shape"
               />
             )}
-            <text x={labelX} y={py(t.y) - 14} class="diagram-target-label">
+            <text x={labelX} y={labelBelow.has(t.id) ? py(t.y) + 24 : py(t.y) - 14} class="diagram-target-label">
               {t.id} · {d} м{shots > 0 ? ` · ×${shots}` : ''}
+            </text>
+          </g>
+        );
+      })}
+      {layout.targets.filter((t) => isNoShoot(t) && !attached(t)).map((t) => {
+        const labelX = Math.min(Math.max(px(t.x), 30), W - 30);
+        return (
+          <g key={t.id} data-target={t.id} class="diagram-target diagram-target--noshoot">
+            <rect
+              x={px(t.x) - 7}
+              y={py(t.y) - 10}
+              width="14"
+              height="20"
+              rx="2"
+              class="diagram-target-shape"
+            />
+            <text x={labelX} y={py(t.y) - 14} class="diagram-target-label">
+              {t.id}
             </text>
           </g>
         );
