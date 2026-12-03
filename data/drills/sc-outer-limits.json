@@ -3,59 +3,101 @@
   "id": "sc-outer-limits",
   "name": { "ru": "Steel Challenge: Аутер лимитс", "en": "Steel Challenge: Outer Limits" },
   "discipline": ["carbine"],
-  "source": { "origin": "Steel Challenge", "kind": "steel-challenge", "url": "https://en.wikipedia.org/wiki/Steel_Challenge" },
+  "source": {
+    "origin": "Steel Challenge",
+    "kind": "steel-challenge",
+    "url": "https://en.wikipedia.org/wiki/Steel_Challenge"
+  },
   "tags": ["speed", "first-shot", "transitions", "accuracy", "movement-lateral", "precision-long"],
-  "needsReview": true,
   "difficulty": 4,
   "fireMode": ["live"],
   "rounds": 20,
-  "distance": { "min": 19, "max": 34, "unit": "m" },
-  "targets": [
-    { "type": "steel-circle", "count": 2 },
-    { "type": "steel-popper", "count": 3 }
-  ],
+  "distance": { "min": 16.5, "max": 32, "unit": "m" },
+  "targets": [{ "type": "steel-circle", "count": 3 }, { "type": "steel-square", "count": 2 }],
   "scoring": { "type": "none" },
   "goal": {
-    "ru": "Единственный этап с движением и самыми дальними выстрелами: старт в боксе со слабой стороны, две плиты оттуда, переход в центральный бокс — и три дальних цели",
-    "en": "The only moving stage with the longest shots: start in the weak-side box for two plates, move to the center box for three far targets"
+    "ru": "Единственный этап Steel Challenge с движением и самыми дальними выстрелами: две плиты из стартового бокса слабой стороны, смена бокса на времени и ещё три из центрального"
+  },
+  "setup": {
+    "ru": "Разметка: 2 круглые плиты 12″ (30 см) на 18,3 м (20 ярдов), по 3,7 м (12 футов) влево и вправо от оси\n2 прямоугольника 18×24″ (46×61 см) на 32 м (35 ярдов), по 1,8 м (6 футов) влево и вправо от оси\nстоп-плита 12″ на 16,5 м (18 ярдов) на оси\nтри бокса 4×4 фута (1,2×1,2 м) с зазорами 1,8 м (6 футов), центральный на оси\nСтарт: в левом боксе для правши — со стороны слабой руки\nприклад у плеча, прицел на маркер в 3 м (10 футов) перед боксом, палец вне спуска"
   },
   "steps": {
     "ru": [
-      "Три бокса: старт в боксе со стороны слабой руки (правша — левый)",
-      "Из стартового бокса — круглая 12″ на ~20 м и квадратная 18×24″ на ~35 м со своей стороны",
-      "Переход в центральный бокс (боксы 4×4 фута) — такая же пара с сильной стороны",
-      "Стоп-плита — последней, из центрального бокса",
-      "Непоражённая плита до стопа — +3 с; 4 прогона, в зачёт 3 лучших",
-      "Точные дистанции этапа: ~20 м круглые, ~35 м квадратные; стороны плит сверь с официальной диаграммой SCSA"
+      "Серия 1 · старт в левом боксе для правши: круглая 12″ на 18,3 м и прямоугольник 18×24″ на 32 м слева от оси\nсмена в центральный бокс на времени\nправая пара и стоп-плита из центра",
+      "Серия 2 · снова из левого бокса: левая пара, смена на времени, правая пара и стоп из центра",
+      "Серия 3 · та же схема движения: стоп-плита всегда последней",
+      "Серия 4 · та же схема движения, стоп — последней\nплита, взятая из чужого бокса, — промах со штрафом",
+      "Мишени: 2 круглые 12″ на 18,3 м, 2 прямоугольника 18×24″ на 32 м и стоп 12″ на 16,5 м\nкаждая плита поражается только из своего бокса",
+      "Счёт: время серии, в зачёт — лучшие 3 из 4 серий\n+3 с за каждую плиту, не поражённую до стоп-плиты\n+4 с за серию без входа в положенный бокс\nлимит серии 30 с"
     ]
   },
-  "safety": { "ru": "Движение с заряженным карабином — палец вне спуска, ствол в безопасном направлении по сектору" },
-  "equipment": ["карабин", "4+ магазина", "таймер", "стальные плиты 12″ и 18×24″"],
-  "variants": { "ru": ["Старт с сильной стороны (тренировка слабого плеча при переносах)", "Холостая отработка смены бокса"] },
+  "safety": {
+    "ru": "Движение с заряженным карабином — палец вне спуска, ствол в безопасном направлении по сектору"
+  },
+  "equipment": [
+    "карабин",
+    "4+ магазина",
+    "таймер",
+    "сталь по схеме: 2 круга 12″, 2 прямоугольника 18×24″, стоп 12″"
+  ],
+  "variants": {
+    "ru": [
+      "Старт с сильной стороны — движение и переносы в обратную сторону",
+      "Холостая отработка смены бокса"
+    ]
+  },
   "layout": {
     "unit": "m",
-    "width": 20,
-    "depth": 37,
+    "width": 8,
+    "depth": 34,
     "positions": [
-      { "id": "BOX-L", "x": 3, "y": 1, "label": { "ru": "левый бокс" } },
-      { "id": "BOX-C", "x": 10, "y": 1, "label": { "ru": "центральный бокс" } },
-      { "id": "BOX-R", "x": 17, "y": 1, "label": { "ru": "правый бокс" } }
+      { "id": "P1", "x": 1, "y": 1, "label": { "ru": "левый бокс · старт для правши" } },
+      { "id": "P2", "x": 4, "y": 1, "label": { "ru": "центральный бокс" } },
+      { "id": "P3", "x": 7, "y": 1, "label": { "ru": "правый бокс" } }
     ],
     "targets": [
-      { "id": "LR", "x": 2, "y": 20, "type": "steel-circle" },
-      { "id": "LS", "x": 4, "y": 35, "type": "steel-popper" },
-      { "id": "RR", "x": 16, "y": 20, "type": "steel-circle" },
-      { "id": "RS", "x": 18, "y": 35, "type": "steel-popper" },
-      { "id": "STOP", "x": 12, "y": 35, "type": "steel-popper" }
+      { "id": "T1", "x": 0.3, "y": 18.3, "type": "steel-circle", "distance": 18.3 },
+      { "id": "T2", "x": 2.2, "y": 32, "type": "steel-square", "distance": 32 },
+      { "id": "T3", "x": 7.7, "y": 18.3, "type": "steel-circle", "distance": 18.3 },
+      { "id": "T4", "x": 5.8, "y": 32, "type": "steel-square", "distance": 32 },
+      { "id": "T5", "x": 4, "y": 16.5, "type": "steel-circle", "distance": 16.5 }
     ],
-    "movement": [{ "from": "BOX-L", "to": "BOX-C", "style": "lateral" }],
+    "movement": [{ "from": "P1", "to": "P2", "style": "lateral" }],
     "sequence": [
-      { "action": "engage", "target": "LR", "shots": 1 },
-      { "action": "engage", "target": "LS", "shots": 1 },
-      { "action": "move", "from": "BOX-L", "to": "BOX-C" },
-      { "action": "engage", "target": "RR", "shots": 1 },
-      { "action": "engage", "target": "RS", "shots": 1 },
-      { "action": "engage", "target": "STOP", "shots": 1 }
+      { "action": "engage", "target": "T1", "shots": 1, "at": "P1" },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "move", "from": "P1", "to": "P2" },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 },
+      { "action": "engage", "target": "T1", "shots": 1, "string": 2, "at": "P1" },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "move", "from": "P1", "to": "P2" },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 },
+      { "action": "engage", "target": "T1", "shots": 1, "string": 3, "at": "P1" },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "move", "from": "P1", "to": "P2" },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 },
+      { "action": "engage", "target": "T1", "shots": 1, "string": 4, "at": "P1" },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "move", "from": "P1", "to": "P2" },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 }
+    ]
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://scsa.org/resources/scsa_stages/outer_limits.pdf",
+        "credit": "SCSA",
+        "caption": "Схема этапа (SCSA)",
+        "file": "media/scsa/sc-outer-limits.webp"
+      }
     ]
   },
   "related": ["sc-speed-option", "move-lateral-single", "a-zone-25"]

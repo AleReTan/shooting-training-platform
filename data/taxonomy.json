@@ -31,6 +31,7 @@
     { "id": "ipsc-no-shoot", "label": { "ru": "Штрафная мишень (no-shoot)", "en": "IPSC no-shoot" } },
     { "id": "steel-circle", "label": { "ru": "Круглая сталь", "en": "Steel circle" } },
     { "id": "steel-popper", "label": { "ru": "Попер", "en": "Steel popper" } },
+    { "id": "steel-square", "label": { "ru": "Квадратная сталь", "en": "Steel square" } },
     { "id": "a4-paper", "label": { "ru": "Лист А4", "en": "A4 paper" } },
     { "id": "card-3x5", "label": { "ru": "Карточка 3×5", "en": "3x5 card" } },
     { "id": "b8", "label": { "ru": "NRA B-8 (круг)", "en": "NRA B-8" } },

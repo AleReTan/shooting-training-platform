@@ -3,53 +3,94 @@
   "id": "sc-roundabout",
   "name": { "ru": "Steel Challenge: Раундэбаут", "en": "Steel Challenge: Roundabout" },
   "discipline": ["carbine"],
-  "source": { "origin": "Steel Challenge", "kind": "steel-challenge", "url": "https://en.wikipedia.org/wiki/Steel_Challenge" },
-  "tags": ["speed", "first-shot", "transitions", "accuracy", "cover"],
-  "needsReview": true,
+  "source": {
+    "origin": "Steel Challenge",
+    "kind": "steel-challenge",
+    "url": "https://en.wikipedia.org/wiki/Steel_Challenge"
+  },
+  "tags": ["speed", "first-shot", "transitions", "accuracy"],
   "difficulty": 3,
   "fireMode": ["live"],
   "rounds": 25,
-  "distance": { "min": 7, "max": 20, "unit": "m" },
-  "targets": [
-    { "type": "steel-circle", "count": 4 },
-    { "type": "steel-popper", "count": 1 }
-  ],
+  "distance": { "min": 6.4, "max": 13.7, "unit": "m" },
+  "targets": [{ "type": "steel-circle", "count": 5 }],
   "scoring": { "type": "none" },
   "goal": {
-    "ru": "Бочка перед ближней плитой: стрелок обязан обходить её прицельной линией — отсюда название. Работа углов и близкой стали",
-    "en": "A barrel hides the close plate, forcing angles around it — hence the name. Angles and close steel"
+    "ru": "Кольцевой маршрут переноса по четырём плитам 12″ на двух линиях и ближний стоп: название — про траекторию глаз и ствола, а не про обход укрытия"
+  },
+  "setup": {
+    "ru": "Разметка: 5 круглых плит 12″ (30 см)\nдальний ряд на 13,7 м (15 ярдов): одна 2,7 м (9 футов) влево от оси, вторая 2,4 м (8 футов) вправо\nближний ряд на 6,4 м (7 ярдов): одна 0,6 м (2 фута) влево от оси, вторая 2,4 м вправо\nстоп-плита 12″ на 9,1 м (10 ярдов), 0,6 м вправо от оси — между рядами по глубине\nбокс 3×3 фута (0,9×0,9 м) на оси\nСтарт: в боксе, приклад у плеча, прицел на маркер в 3 м (10 футов) перед боксом, палец вне спуска"
   },
   "steps": {
     "ru": [
-      "4 круглые плиты 12″: одна близкая (~7 м) частично закрыта бочкой, две средние по краям, одна дальняя; стоп-плита 18×24″",
-      "По сигналу — сместись в боксе, открыть близкую плиту из-за бочки, затем средние и дальняя",
-      "Стоп-плита — последней; непоражённая до стопа — +3 с, лимит — 30 с",
-      "5 прогонов, худший отбрасывается",
-      "Схема приблизительная: сверь с официальной диаграммой SCSA"
+      "Серия 1 · из бокса: по одному выстрелу в каждую из четырёх плит, порядок на выбор стрелка\nстоп-плита последней",
+      "Серия 2 · тот же бокс, те же плиты: по одному выстрелу в каждую, стоп — последней",
+      "Серия 3 · тот же бокс, те же плиты: по одному выстрелу в каждую, стоп — последней",
+      "Серия 4 · тот же бокс, те же плиты: по одному выстрелу в каждую, стоп — последней",
+      "Серия 5 · тот же бокс, те же плиты: по одному выстрелу в каждую, стоп — последней",
+      "Мишени: 4 круглые плиты 12″ на линиях 6,4 и 13,7 м и стоп 12″ на 9,1 м\nукрытий на этапе нет, вся стрельба из одного бокса",
+      "Счёт: время серии, в зачёт — лучшие 4 из 5 серий\n+3 с за каждую плиту, не поражённую до стоп-плиты\nстоп не поражена или серия дольше 30 с — 30 с за серию"
     ]
   },
-  "safety": { "ru": "Бочка — металлическая: не стреляй в неё, следи за рикошетами при выходе из-за укрытия" },
-  "equipment": ["карабин", "5+ магазинов", "таймер", "стальные плиты", "бочка/укрытие"],
-  "variants": { "ru": ["Обход бочки с другой стороны", "Дальняя плита двойным выстрелом"] },
+  "safety": {
+    "ru": "Сталь даёт рикошеты: защита глаз обязательна, ствол при переносах — в секторе мишеней"
+  },
+  "equipment": [
+    "карабин",
+    "5+ магазинов",
+    "таймер",
+    "5 круглых плит 12″",
+    "маркер старта (конус) в 3 м перед боксом"
+  ],
+  "variants": { "ru": ["Обратное направление кольца", "Серия с началом от дальней левой плиты"] },
   "layout": {
     "unit": "m",
-    "width": 20,
-    "depth": 22,
-    "positions": [{ "id": "BOX", "x": 10, "y": 1, "label": { "ru": "бокс" } }],
+    "width": 7,
+    "depth": 16,
+    "positions": [{ "id": "P1", "x": 3.3, "y": 1, "label": { "ru": "бокс 3×3 фута" } }],
     "targets": [
-      { "id": "C1", "x": 10, "y": 7, "type": "steel-circle" },
-      { "id": "L1", "x": 4, "y": 12, "type": "steel-circle" },
-      { "id": "R1", "x": 16, "y": 12, "type": "steel-circle" },
-      { "id": "F1", "x": 17, "y": 20, "type": "steel-circle" },
-      { "id": "STOP", "x": 13, "y": 14, "type": "steel-popper" }
+      { "id": "T1", "x": 2.7, "y": 6.4, "type": "steel-circle", "distance": 6.4 },
+      { "id": "T2", "x": 5.7, "y": 6.4, "type": "steel-circle", "distance": 6.4 },
+      { "id": "T3", "x": 0.6, "y": 13.7, "type": "steel-circle", "distance": 13.7 },
+      { "id": "T4", "x": 5.7, "y": 13.7, "type": "steel-circle", "distance": 13.7 },
+      { "id": "T5", "x": 3.9, "y": 9.1, "type": "steel-circle", "distance": 9.1 }
     ],
-    "barriers": [{ "x": 10, "y": 4, "kind": "barrel" }],
     "sequence": [
-      { "action": "engage", "target": "C1", "shots": 1 },
-      { "action": "engage", "target": "L1", "shots": 1 },
-      { "action": "engage", "target": "R1", "shots": 1 },
-      { "action": "engage", "target": "F1", "shots": 1 },
-      { "action": "engage", "target": "STOP", "shots": 1 }
+      { "action": "engage", "target": "T1", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 },
+      { "action": "engage", "target": "T1", "shots": 1, "string": 2 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 },
+      { "action": "engage", "target": "T1", "shots": 1, "string": 3 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 },
+      { "action": "engage", "target": "T1", "shots": 1, "string": 4 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 },
+      { "action": "engage", "target": "T1", "shots": 1, "string": 5 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 }
+    ]
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://scsa.org/resources/scsa_stages/roundabout.pdf",
+        "credit": "SCSA",
+        "caption": "Схема этапа (SCSA)",
+        "file": "media/scsa/sc-roundabout.webp"
+      }
     ]
   },
   "related": ["sc-five-to-go", "offset-behind-barricade", "sc-accelerator"]

@@ -3,52 +3,92 @@
   "id": "sc-speed-option",
   "name": { "ru": "Steel Challenge: Спид опшн", "en": "Steel Challenge: Speed Option" },
   "discipline": ["carbine"],
-  "source": { "origin": "Steel Challenge", "kind": "steel-challenge", "url": "https://en.wikipedia.org/wiki/Steel_Challenge" },
+  "source": {
+    "origin": "Steel Challenge",
+    "kind": "steel-challenge",
+    "url": "https://en.wikipedia.org/wiki/Steel_Challenge"
+  },
   "tags": ["speed", "first-shot", "transitions", "accuracy", "precision-long"],
-  "needsReview": true,
   "difficulty": 3,
   "fireMode": ["live"],
   "rounds": 25,
-  "distance": { "min": 11, "max": 26, "unit": "m" },
-  "targets": [
-    { "type": "steel-circle", "count": 4 },
-    { "type": "steel-popper", "count": 1 }
-  ],
+  "distance": { "min": 7.3, "max": 32, "unit": "m" },
+  "targets": [{ "type": "steel-circle", "count": 4 }, { "type": "steel-square", "count": 1 }],
   "scoring": { "type": "none" },
   "goal": {
-    "ru": "Четыре плиты дугой от близкой к дальней с выбором порядка, стоп по центру дуги: баланс скорости и точности на росте дистанции",
-    "en": "Four plates arcing from close to far with order choice, center stop: speed-to-precision balance"
+    "ru": "«Опция»: порядок четырёх плит 12″ на 7,3–18,3 м выбираешь сам, а стоп 18×24″ — крайняя левая на 32 м, самая дальняя пробоина этапа"
+  },
+  "setup": {
+    "ru": "Разметка: 4 круглые плиты 12″ (30 см) и стоп-плита — прямоугольник 18×24″ (46×61 см)\nкруги: на 9,1 м (10 ярдов) 3,7 м (12 футов) влево от оси\nна 18,3 м (20 ярдов) 1,8 м (6 футов) влево\nна 7,3 м (8 ярдов) 2 м (6,5 фута) вправо\nна 13,7 м (15 ярдов) 6,4 м (21 фут) вправо\nстоп-плита 18×24″ — на 32 м (35 ярдов), 6,6 м (21,5 фута) влево от оси, крайняя левая\nбокс 3×3 фута (0,9×0,9 м) на оси\nСтарт: в боксе, приклад у плеча, прицел на маркер в 3 м (10 футов) перед боксом, палец вне спуска"
   },
   "steps": {
     "ru": [
-      "4 круглые плиты 12″ дугой слева направо с ростом дистанции примерно 10–25 м; стоп-плита 18×24″ в середине дуги",
-      "По сигналу — по одной в каждую плиту, порядок на твой выбор (обычно от близкой к дальней)",
-      "Стоп-плита — последней; непоражённая до стопа — +3 с, лимит — 30 с",
-      "5 прогонов, худший отбрасывается",
-      "Схема приблизительная: сверь с официальной диаграммой SCSA"
+      "Серия 1 · из бокса: порядок плит на выбор — отсюда название\nстоп-плита 18×24″ строго последней",
+      "Серия 2 · тот же бокс, те же плиты: по одному выстрелу в каждую, стоп — последней",
+      "Серия 3 · тот же бокс, те же плиты: по одному выстрелу в каждую, стоп — последней",
+      "Серия 4 · тот же бокс, те же плиты: по одному выстрелу в каждую, стоп — последней",
+      "Серия 5 · тот же бокс, те же плиты: по одному выстрелу в каждую, стоп — последней",
+      "Мишени: 4 круга 12″ от 7,3 до 18,3 м и стоп-плита 18×24″ на 32 м слева\nпорядок стандартных плит — на выбор стрелка",
+      "Счёт: время серии, в зачёт — лучшие 4 из 5 серий\n+3 с за каждую плиту, не поражённую до стоп-плиты\nстоп не поражена или серия дольше 30 с — 30 с за серию"
     ]
   },
-  "safety": { "ru": "Дальние плиты провоцируют «подъём» стрельбы — контролируй фон за сталью" },
-  "equipment": ["карабин", "5+ магазинов", "таймер", "стальные плиты"],
-  "variants": { "ru": ["Порядок от дальней к близкой", "Слабое плечо на одном прогоне"] },
+  "safety": { "ru": "Сталь даёт рикошеты: защита глаз обязательна, контролируй фон за сталью" },
+  "equipment": [
+    "карабин",
+    "5+ магазинов",
+    "таймер",
+    "сталь по схеме: 4 круга 12″, стоп-плита 18×24″",
+    "маркер старта (конус) в 3 м перед боксом"
+  ],
+  "variants": { "ru": ["Порядок от дальней к близкой", "Слабое плечо на одной серии"] },
   "layout": {
     "unit": "m",
-    "width": 20,
-    "depth": 28,
-    "positions": [{ "id": "BOX", "x": 10, "y": 1, "label": { "ru": "бокс" } }],
+    "width": 15,
+    "depth": 34,
+    "positions": [{ "id": "P1", "x": 7.1, "y": 1, "label": { "ru": "бокс 3×3 фута" } }],
     "targets": [
-      { "id": "P1", "x": 3, "y": 11, "type": "steel-circle" },
-      { "id": "P2", "x": 6.5, "y": 16, "type": "steel-circle" },
-      { "id": "P3", "x": 13.5, "y": 21, "type": "steel-circle" },
-      { "id": "P4", "x": 17, "y": 26, "type": "steel-circle" },
-      { "id": "STOP", "x": 10, "y": 17, "type": "steel-popper" }
+      { "id": "T1", "x": 3.4, "y": 9.1, "type": "steel-circle", "distance": 9.1 },
+      { "id": "T2", "x": 5.3, "y": 18.3, "type": "steel-circle", "distance": 18.3 },
+      { "id": "T3", "x": 9.1, "y": 7.3, "type": "steel-circle", "distance": 7.3 },
+      { "id": "T4", "x": 13.5, "y": 13.7, "type": "steel-circle", "distance": 13.7 },
+      { "id": "T5", "x": 0.5, "y": 32, "type": "steel-square", "distance": 32 }
     ],
     "sequence": [
-      { "action": "engage", "target": "P1", "shots": 1 },
-      { "action": "engage", "target": "P2", "shots": 1 },
-      { "action": "engage", "target": "P3", "shots": 1 },
-      { "action": "engage", "target": "P4", "shots": 1 },
-      { "action": "engage", "target": "STOP", "shots": 1 }
+      { "action": "engage", "target": "T1", "shots": 1 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 },
+      { "action": "engage", "target": "T1", "shots": 1, "string": 2 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 },
+      { "action": "engage", "target": "T1", "shots": 1, "string": 3 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 },
+      { "action": "engage", "target": "T1", "shots": 1, "string": 4 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 },
+      { "action": "engage", "target": "T1", "shots": 1, "string": 5 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 }
+    ]
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://scsa.org/resources/scsa_stages/speed_option.pdf",
+        "credit": "SCSA",
+        "caption": "Схема этапа (SCSA)",
+        "file": "media/scsa/sc-speed-option.webp"
+      }
     ]
   },
   "related": ["sc-outer-limits", "sc-accelerator", "a-zone-25"]

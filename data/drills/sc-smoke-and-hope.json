@@ -3,52 +3,92 @@
   "id": "sc-smoke-and-hope",
   "name": { "ru": "Steel Challenge: Дым и надежда", "en": "Steel Challenge: Smoke & Hope" },
   "discipline": ["carbine"],
-  "source": { "origin": "Steel Challenge", "kind": "steel-challenge", "url": "https://en.wikipedia.org/wiki/Steel_Challenge" },
+  "source": {
+    "origin": "Steel Challenge",
+    "kind": "steel-challenge",
+    "url": "https://en.wikipedia.org/wiki/Steel_Challenge"
+  },
   "tags": ["speed", "first-shot", "transitions", "accuracy"],
-  "needsReview": true,
   "difficulty": 2,
   "fireMode": ["live"],
   "rounds": 25,
-  "distance": { "min": 10, "max": 13, "unit": "m" },
-  "targets": [
-    { "type": "steel-circle", "count": 4 },
-    { "type": "steel-popper", "count": 1 }
-  ],
+  "distance": { "min": 6.4, "max": 12.8, "unit": "m" },
+  "targets": [{ "type": "steel-square", "count": 4 }, { "type": "steel-circle", "count": 1 }],
   "scoring": { "type": "none" },
   "goal": {
-    "ru": "Самый быстрый этап серии: четыре близкие плиты двумя банками и стоп-плита. Полная скорость при чистой работе",
-    "en": "The fastest stage of the set: four close plates in two banks plus stop plate. All-out speed, clean"
+    "ru": "Самый быстрый этап набора: четыре большие плиты 18×24″ двумя парами вблизи и стоп по центру сзади — чистая скорость без потери пробоин"
+  },
+  "setup": {
+    "ru": "Разметка: 4 прямоугольника 18×24″ (46×61 см) двумя парами\nвнешняя пара на 6,4 м (7 ярдов), по 4,3 м (14 футов) влево и вправо от оси\nвнутренняя пара на 8,2 м (9 ярдов), по 2,7 м (9 футов) влево и вправо от оси\nстоп-плита круглая 12″ (30 см) на 12,8 м (14 ярдов) на оси — самая дальняя\nбокс 3×3 фута (0,9×0,9 м) на оси\nСтарт: в боксе, приклад у плеча, прицел на маркер в 3 м (10 футов) перед боксом, палец вне спуска"
   },
   "steps": {
     "ru": [
-      "4 круглые плиты 12″ двумя «банками» — пара слева и пара справа от бокса, стоп-плита 18×24″ по центру сзади",
-      "По сигналу — по плите в каждой банке, перенос между банками короткий и горизонтальный",
-      "Стоп-плита — последней; непоражённая плита до стопа — +3 с, лимит — 30 с",
-      "5 прогонов, худший отбрасывается",
-      "Схема приблизительная: сверь с официальной диаграммой SCSA"
+      "Серия 1 · из бокса: по одному выстрелу в каждую плиту\nпорядок четырёх прямоугольников на выбор, стоп строго последней",
+      "Серия 2 · тот же бокс, те же плиты: по одному выстрелу в каждую, стоп — последней",
+      "Серия 3 · тот же бокс, те же плиты: по одному выстрелу в каждую, стоп — последней",
+      "Серия 4 · тот же бокс, те же плиты: по одному выстрелу в каждую, стоп — последней",
+      "Серия 5 · тот же бокс, те же плиты: по одному выстрелу в каждую, стоп — последней",
+      "Мишени: 4 прямоугольника 18×24″ на 6,4 и 8,2 м и стоп 12″ на 12,8 м\nвнешняя пара ближе и шире, внутренняя дальше и уже, стоп — самая дальняя по центру",
+      "Счёт: время серии, в зачёт — лучшие 4 из 5 серий\n+3 с за каждую плиту, не поражённую до стоп-плиты\nстоп не поражена или серия дольше 30 с — 30 с за серию"
     ]
   },
   "safety": { "ru": "Близкая сталь — рикошеты: дистанция и защита глаз по правилам клуба" },
-  "equipment": ["карабин", "5+ магазинов", "таймер", "стальные плиты"],
-  "variants": { "ru": ["Старт с патроном в патроннике vs дослать при сигнале", "Порядок банков по команде партнёра"] },
+  "equipment": [
+    "карабин",
+    "5+ магазинов",
+    "таймер",
+    "сталь по схеме: 4 прямоугольника 18×24″, стоп-плита 12″",
+    "маркер старта (конус) в 3 м перед боксом"
+  ],
+  "variants": { "ru": ["Старт с внутренней пары", "Порядок пар по команде партнёра"] },
   "layout": {
     "unit": "m",
-    "width": 20,
+    "width": 10,
     "depth": 15,
-    "positions": [{ "id": "BOX", "x": 10, "y": 1, "label": { "ru": "бокс" } }],
+    "positions": [{ "id": "P1", "x": 5, "y": 1, "label": { "ru": "бокс 3×3 фута" } }],
     "targets": [
-      { "id": "P1", "x": 4, "y": 10, "type": "steel-circle" },
-      { "id": "P2", "x": 7, "y": 10, "type": "steel-circle" },
-      { "id": "P3", "x": 13, "y": 10, "type": "steel-circle" },
-      { "id": "P4", "x": 16, "y": 10, "type": "steel-circle" },
-      { "id": "STOP", "x": 10, "y": 13, "type": "steel-popper" }
+      { "id": "T1", "x": 0.7, "y": 6.4, "type": "steel-square", "distance": 6.4 },
+      { "id": "T2", "x": 2.3, "y": 8.2, "type": "steel-square", "distance": 8.2 },
+      { "id": "T3", "x": 7.3, "y": 8.2, "type": "steel-square", "distance": 8.2 },
+      { "id": "T4", "x": 9.3, "y": 6.4, "type": "steel-square", "distance": 6.4 },
+      { "id": "T5", "x": 5, "y": 12.8, "type": "steel-circle", "distance": 12.8 }
     ],
     "sequence": [
-      { "action": "engage", "target": "P1", "shots": 1 },
-      { "action": "engage", "target": "P2", "shots": 1 },
-      { "action": "engage", "target": "P3", "shots": 1 },
-      { "action": "engage", "target": "P4", "shots": 1 },
-      { "action": "engage", "target": "STOP", "shots": 1 }
+      { "action": "engage", "target": "T1", "shots": 1 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 },
+      { "action": "engage", "target": "T1", "shots": 1, "string": 2 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 },
+      { "action": "engage", "target": "T1", "shots": 1, "string": 3 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 },
+      { "action": "engage", "target": "T1", "shots": 1, "string": 4 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 },
+      { "action": "engage", "target": "T1", "shots": 1, "string": 5 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 }
+    ]
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://scsa.org/resources/scsa_stages/smoke_and_hope.pdf",
+        "credit": "SCSA",
+        "caption": "Схема этапа (SCSA)",
+        "file": "media/scsa/sc-smoke-and-hope.webp"
+      }
     ]
   },
   "related": ["sc-pendulum", "pairs-on-steel", "steel-single-par"]

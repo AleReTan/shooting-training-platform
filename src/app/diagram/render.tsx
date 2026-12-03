@@ -55,7 +55,7 @@ export function LayoutDiagram(props: {
   const overlap = (a: Box, b: Box): number => Math.max(0, Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)) * Math.max(0, Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0));
   const obstacles: Box[] = [];
   for (const t of layout.targets) {
-    const steel = t.type.includes('steel');
+    const steel = t.type.includes('steel') && !t.type.includes('steel-square');
     const outline = !isNoShoot(t) && layout.targets.some((n) => isNoShoot(n) && dist(n, t) < 0.3);
     const hw = steel ? 9 : outline ? 11 : 7;
     const hh = steel ? 9 : outline ? 14 : 10;
@@ -188,7 +188,9 @@ export function LayoutDiagram(props: {
         const d = t.distance != null ? Math.round(t.distance * 10) / 10 : Math.round(dist(t, near));
         const shots = playback?.shotsDone?.[t.id] ?? 0;
         const active = playback?.activeTarget === t.id;
+        // сталь: круглая пластина и поппер — кругом, квадратная — квадратом
         const isSteel = t.type.includes('steel');
+        const isSquare = t.type.includes('steel-square');
         const cls = 'diagram-target' + (active ? ' diagram-target--active' : '');
         const labelHalf = textWidth(`${t.id} · ${d} м`) / 2;
         const labelX = Math.min(Math.max(px(t.x), 2 + labelHalf), W - 2 - labelHalf);
@@ -207,7 +209,7 @@ export function LayoutDiagram(props: {
                   class="diagram-noshoot"
                 />
               ))}
-            {isSteel ? (
+            {isSteel && !isSquare ? (
               <circle cx={px(t.x)} cy={py(t.y)} r="9" class="diagram-target-shape" />
             ) : (
               <rect

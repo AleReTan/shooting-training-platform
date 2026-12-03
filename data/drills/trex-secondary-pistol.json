@@ -1,181 +1,127 @@
 {
   "schemaVersion": 1,
   "id": "trex-secondary-pistol",
-  "name": {
-    "ru": "T-Rex: Secondary Pistol",
-    "en": "T-Rex: Secondary Pistol Assessment"
-  },
-  "discipline": [
-    "carbine",
-    "pistol-traumatic"
-  ],
+  "name": { "ru": "T-Rex: Secondary Pistol", "en": "T-Rex: Secondary Pistol Assessment" },
+  "discipline": ["carbine", "pistol-traumatic"],
   "source": {
     "origin": "T-Rex Arms",
     "kind": "course",
     "url": "https://www.trex-arms.com/training/drills-assessments/secondary-pistol-assessment-130"
   },
-  "tags": [
-    "transitions",
-    "speed",
-    "accuracy",
-    "movement"
-  ],
-  "needsReview": true,
+  "tags": ["transitions", "speed", "accuracy", "movement"],
   "difficulty": 4,
-  "fireMode": [
-    "live"
-  ],
-  "rounds": 60,
-  "distance": {
-    "min": 5,
-    "max": 45,
-    "unit": "m"
-  },
-  "targets": [
-    {
-      "type": "ipsc-metric",
-      "count": 4
-    }
-  ],
+  "fireMode": ["live"],
+  "rounds": 58,
+  "distance": { "min": 4.6, "max": 22.9, "unit": "m" },
+  "targets": [{ "type": "ipsc-metric", "count": 3 }],
   "scoring": {
     "type": "hit-factor",
-    "points": 5
+    "points": 290,
+    "zones": { "A": 5, "C": 3, "D": 1, "miss": -10, "no-shoot": -20 },
+    "strings": 7
   },
   "goal": {
-    "ru": "Оценивает работу с пистолетом как вторым оружием за карабином: переходы карабин↔пистолет, точность на скорости (хит-фактор)",
-    "en": "Evaluates pistol capability as a secondary weapon behind a carbine: transitions and accuracy at speed via hit-factor scoring"
+    "ru": "Ассесмент T-Rex для пистолета как второго оружия за карабином: 7 серий с переходами винтовка↔пистолет, спринтами и box drill на линиях от 5 до 25 ярдов (4,6–22,9 м), счёт — хит-фактор: очки ÷ время всех серий"
+  },
+  "setup": {
+    "ru": "Разметка: 3 мишени USPSA в ряд с шагом 3,7 м (4 ярда), центральная — «tuxedo» под винтовку\nлинии 5, 7, 10, 15 и 25 ярдов (4,6 / 6,4 / 9,1 / 13,7 и 22,9 м) от мишеней\nна линии 10 ярдов (9,1 м) — левая и правая позиции по краям\nСтарт: первая серия с линии 25 ярдов (22,9 м), винтовка в низкой готовности\nвыстрелы в центральную мишень — только из винтовки, остальное — с переходом на пистолет"
   },
   "steps": {
     "ru": [
-      "Рубеж 45×10 м; 4 USPSA-мишени; 60 патронов (боеприпас карабина, пистолет — по раскладке)",
-      "Часть заданий — карабином, часть — с переходом на пистолет (полная раскладка в PDF T-Rex, ссылка в источнике)",
-      "Переход: карабин на грудь, извлечение пистолета — прогоняй отдельно на холостую до огневой",
-      "Хит-фактор по каждому заданию поощряет точность на скорости",
-      "Дальний край 45 м: подтверждай прицел карабином, пистолетные серии — ближе"
+      "Серия 1 · линия 25 ярдов (22,9 м): с винтовки из низкой готовности — 2 в центральную\nпереход на пистолет\n4 в левую и 4 в правую",
+      "Серия 2 · 25→15 ярдов (22,9→13,7 м): с винтовки — 2 в центральную\nспринт на линию 15 ярдов с переходом на пистолет\nпо 3 в левую и правую",
+      "Серия 3 · 15→5 ярдов (13,7→4,6 м): с винтовки — 2 в центральную\nдвигаясь вперёд с переходом на пистолет — по 3 в левую и правую",
+      "Серия 4 · линия 10 ярдов (9,1 м), центр: с винтовки — 2 в центральную\nпереход на пистолет и смещение на левую позицию — 3 в левую\nсмещение на правую позицию — 3 в правую",
+      "Серия 5 · линия 7 ярдов (6,4 м): с винтовки — 2 в центральную\nпереход на пистолет, box drill по боковым целям: 2 в корпус и 1 в head-бокс на каждую",
+      "Серия 6 · линия 7 ярдов: винтовка за спиной, пистолет в compressed ready\n6 в левую\nперезарядка с задержки затвора\n6 в правую",
+      "Серия 7 · линия 5 ярдов (4,6 м): винтовка за спиной, пистолет в compressed ready\n2 в head-бокс левой и 2 в head-бокс правой",
+      "Мишени: боковые USPSA — head-бокс и корпус, центральная «tuxedo» — только корпус\nвыстрелы в центральную — только из винтовки, по 2 в начале каждой из первых пяти серий",
+      "Счёт: A=5, C=3, D=1, промах −10, штрафная мишень −20\nхит-фактор = очки ÷ время всех серий\nнормативы дня: Minuteman 5.5+, Militiaman 3.5–5.4, Prepared Citizen 2.0–3.4\nночь: Minuteman 5.0+, Militiaman 3.0–4.9, Prepared Citizen 1.5–2.9"
     ]
   },
   "safety": {
-    "ru": "Перевес оружия при переходах: карабин на ремне/слинге, ствол в безопасном секторе при извлечении пистолета"
+    "ru": "Переходы винтовка↔пистолет и перемещения: карабин на слинге, палец вне спуска, ствол в секторе мишеней, извлечение пистолета отрабатывай на холостую"
   },
   "equipment": [
-    "карабин + пистолет",
+    "карабин и пистолет",
     "слинг карабина, кобура пистолета",
-    "магазины на обе системы",
-    "рубеж 45×10 м",
-    "бланк PDF T-Rex"
+    "магазины: пистолет на 48, винтовка на 10 патронов",
+    "таймер",
+    "3 мишени USPSA, центральная — tuxedo",
+    "бланк T-Rex (PDF на странице источника)"
   ],
   "variants": {
     "ru": [
-      "Только пистолетные задания (для чистого пистолетного замера)",
-      "Прогон в бронежилете"
+      "Страница сайта называет 60 патронов карабина, 4 мишени и рубеж 45×10 м — по бланку верно: 3 мишени, 50 пистолет + 10 винтовка, до 25 ярдов",
+      "По строкам бланка набирается 58 выстрелов против 60 из шапки бланка — верны строки",
+      "Нормативы дня, HF: Minuteman 5.5+, Militiaman 3.5–5.4, Prepared Citizen 2.0–3.4",
+      "Ночь: Minuteman 5.0+, Militiaman 3.0–4.9, Prepared Citizen 1.5–2.9",
+      "Easy mode — tuxedo заменить обычной USPSA, head-боксы по корпусу",
+      "Hard mode — два no-shoot по бокам C и D центральной плюс no-shoot на половину A-зоны боковой"
     ]
   },
   "layout": {
     "unit": "m",
     "width": 10,
-    "depth": 47,
+    "depth": 24,
     "positions": [
-      {
-        "id": "P1",
-        "x": 5,
-        "y": 1,
-        "label": {
-          "ru": "старт (карабин)"
-        }
-      },
-      {
-        "id": "P2",
-        "x": 5,
-        "y": 20,
-        "label": {
-          "ru": "позиция 2"
-        }
-      }
+      { "id": "P1", "x": 5, "y": 0.5, "label": { "ru": "линия 25 ярдов (22,9 м) · старт" } },
+      { "id": "P2", "x": 5, "y": 9.3, "label": { "ru": "линия 15 ярдов (13,7 м)" } },
+      { "id": "P3", "x": 5, "y": 13.9, "label": { "ru": "линия 10 ярдов (9,1 м) · центр" } },
+      { "id": "P4", "x": 1.3, "y": 13.9, "label": { "ru": "левая позиция · 10 ярдов" } },
+      { "id": "P5", "x": 8.7, "y": 13.9, "label": { "ru": "правая позиция · 10 ярдов" } },
+      { "id": "P6", "x": 5, "y": 18.4, "label": { "ru": "линия 5 ярдов (4,6 м)" } },
+      { "id": "P7", "x": 5, "y": 16.6, "label": { "ru": "линия 7 ярдов (6,4 м)" } }
     ],
     "targets": [
-      {
-        "id": "T1",
-        "x": 2,
-        "y": 15,
-        "type": "ipsc-metric"
-      },
-      {
-        "id": "T2",
-        "x": 8,
-        "y": 25,
-        "type": "ipsc-metric"
-      },
-      {
-        "id": "T3",
-        "x": 3,
-        "y": 35,
-        "type": "ipsc-metric"
-      },
-      {
-        "id": "T4",
-        "x": 7,
-        "y": 45,
-        "type": "ipsc-metric"
-      }
+      { "id": "T1", "x": 1.3, "y": 23, "type": "ipsc-metric", "distance": 22.9 },
+      { "id": "T2", "x": 5, "y": 23, "type": "ipsc-metric", "distance": 22.9 },
+      { "id": "T3", "x": 8.7, "y": 23, "type": "ipsc-metric", "distance": 22.9 }
     ],
     "movement": [
-      {
-        "from": "P1",
-        "to": "P2",
-        "style": "advance"
-      }
+      { "from": "P1", "to": "P2", "style": "advance" },
+      { "from": "P2", "to": "P6", "style": "advance" },
+      { "from": "P3", "to": "P4", "style": "lateral" },
+      { "from": "P4", "to": "P5", "style": "lateral" }
     ],
     "sequence": [
-      {
-        "action": "engage",
-        "target": "T1",
-        "shots": 6
-      },
-      {
-        "action": "engage",
-        "target": "T2",
-        "shots": 6
-      },
-      {
-        "action": "engage",
-        "target": "T3",
-        "shots": 6
-      },
-      {
-        "action": "engage",
-        "target": "T4",
-        "shots": 6
-      },
+      { "action": "engage", "target": "T2", "shots": 2, "at": "P1" },
+      { "action": "engage", "target": "T1", "shots": 4 },
+      { "action": "engage", "target": "T3", "shots": 4 },
+      { "action": "engage", "target": "T2", "shots": 2, "string": 2, "at": "P1" },
+      { "action": "move", "from": "P1", "to": "P2" },
+      { "action": "engage", "target": "T1", "shots": 3 },
+      { "action": "engage", "target": "T3", "shots": 3 },
+      { "action": "engage", "target": "T2", "shots": 2, "string": 3, "at": "P2" },
       {
         "action": "move",
-        "from": "P1",
-        "to": "P2"
+        "from": "P2",
+        "to": "P6",
+        "engage": [{ "target": "T1", "shots": 3 }, { "target": "T3", "shots": 3 }]
       },
+      { "action": "engage", "target": "T2", "shots": 2, "string": 4, "at": "P3" },
+      { "action": "move", "from": "P3", "to": "P4" },
+      { "action": "engage", "target": "T1", "shots": 3 },
+      { "action": "move", "from": "P4", "to": "P5" },
+      { "action": "engage", "target": "T3", "shots": 3 },
+      { "action": "engage", "target": "T2", "shots": 2, "string": 5, "at": "P7" },
+      { "action": "engage", "target": "T1", "shots": 3 },
+      { "action": "engage", "target": "T3", "shots": 3 },
+      { "action": "engage", "target": "T1", "shots": 6, "string": 6, "at": "P7" },
+      { "action": "reload" },
+      { "action": "engage", "target": "T3", "shots": 6 },
+      { "action": "engage", "target": "T1", "shots": 2, "string": 7, "at": "P6" },
+      { "action": "engage", "target": "T3", "shots": 2 }
+    ]
+  },
+  "media": {
+    "images": [
       {
-        "action": "engage",
-        "target": "T3",
-        "shots": 6
-      },
-      {
-        "action": "engage",
-        "target": "T4",
-        "shots": 6
-      },
-      {
-        "action": "engage",
-        "target": "T4",
-        "shots": 12
-      },
-      {
-        "action": "engage",
-        "target": "T3",
-        "shots": 12
+        "url": "https://www.trex-arms.com/training/drills-assessments/secondary-pistol-assessment-130",
+        "credit": "T-Rex Arms",
+        "file": "media/trex/trex-secondary-pistol.webp"
       }
     ]
   },
-  "related": [
-    "trex-carry-pistol",
-    "trex-50-round-pistol",
-    "trex-cqr-assessment"
-  ]
+  "related": ["trex-carry-pistol", "trex-50-round-pistol", "trex-cqr-assessment"]
 }

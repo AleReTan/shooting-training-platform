@@ -3,52 +3,99 @@
   "id": "sc-accelerator",
   "name": { "ru": "Steel Challenge: Акселератор", "en": "Steel Challenge: Accelerator" },
   "discipline": ["carbine"],
-  "source": { "origin": "Steel Challenge", "kind": "steel-challenge", "url": "https://en.wikipedia.org/wiki/Steel_Challenge" },
+  "source": {
+    "origin": "Steel Challenge",
+    "kind": "steel-challenge",
+    "url": "https://en.wikipedia.org/wiki/Steel_Challenge"
+  },
   "tags": ["speed", "first-shot", "transitions", "accuracy"],
-  "needsReview": true,
   "difficulty": 3,
   "fireMode": ["live"],
   "rounds": 25,
-  "distance": { "min": 10, "max": 16, "unit": "m" },
-  "targets": [
-    { "type": "steel-circle", "count": 4 },
-    { "type": "steel-popper", "count": 1 }
-  ],
+  "distance": { "min": 9.1, "max": 18.3, "unit": "m" },
+  "targets": [{ "type": "steel-circle", "count": 3 }, { "type": "steel-square", "count": 2 }],
   "scoring": { "type": "none" },
   "goal": {
-    "ru": "Три малые 10″ плиты подряд и большая по краю: точность на малых габаритах при максимальном темпе",
-    "en": "Three small 10″ plates in a row plus a big edge plate: accuracy on small plates at full pace"
+    "ru": "Четыре плиты с ростом дистанции от 9,1 до 18,3 м и стоп-плита на дальней линии: чистые пробоины на малых габаритах 10″ и 12″ без потери темпа"
+  },
+  "setup": {
+    "ru": "Разметка: круглая плита 10″ (25 см) и прямоугольник 18×24″ (46×61 см) на 9,1 м (10 ярдов), между ними 2,4 м (8 футов) по краям стоек\nкруглая плита 12″ (30 см) на 13,7 м (15 ярдов), 1,2 м (4 фута) правее прямоугольника\nстоп-плита 12″ на 18,3 м (20 ярдов), 1,8 м (6 футов) правее плиты 12″\nвторой прямоугольник 18×24″ тоже на 18,3 м, 4,3 м (14 футов) правее стоп-плиты\nодин бокс 3×3 фута (0,9×0,9 м) на оси плиты 12″\nСтарт: в боксе, приклад у плеча, прицел на маркер в 3 м (10 футов) перед боксом, палец вне спуска"
   },
   "steps": {
     "ru": [
-      "Три малые круглые плиты 10″ (≈25 см) слева направо, одна большая 12″ у края, стоп-плита 18×24″ — дальняя",
-      "По сигналу — по одной в каждую малую, большая, стоп последней",
-      "10″ плиты не прощают «полёта»: перенос с дожимом спуска в темпе",
-      "Непоражённая плита до стопа — +3 с; 5 прогонов, худший отбрасывается",
-      "Схема приблизительная: сверь с официальной диаграммой SCSA"
+      "Серия 1 · из бокса: по сигналу — по одному выстрелу в каждую из четырёх плит в любом порядке\nстоп-плита строго последней",
+      "Серия 2 · тот же бокс, те же плиты: по одному выстрелу в каждую, стоп — последней",
+      "Серия 3 · тот же бокс, те же плиты: по одному выстрелу в каждую, стоп — последней",
+      "Серия 4 · тот же бокс, те же плиты: по одному выстрелу в каждую, стоп — последней",
+      "Серия 5 · тот же бокс, те же плиты: по одному выстрелу в каждую, стоп — последней",
+      "Мишени: 3 круглые плиты (10″, 12″ и стоп 12″) и 2 прямоугольника 18×24″\nпорядок четырёх стандартных плит свободный, стоп — последняя в каждой серии\nвсе выстрелы из одного бокса",
+      "Счёт: время серии, в зачёт — лучшие 4 из 5 серий\n+3 с за каждую плиту, не поражённую до стоп-плиты\nстоп не поражена или серия дольше 30 с — 30 с за серию"
     ]
   },
-  "safety": { "ru": "Малые плиты — соблазн «долбить» без попаданий: лимит прогона 30 с и контроль темпа" },
-  "equipment": ["карабин", "5+ магазинов", "таймер", "плиты 10″ и 12″"],
-  "variants": { "ru": ["Обратный порядок малых плит", "Только малые плиты + стоп (сокращённый вариант)"] },
+  "safety": {
+    "ru": "Сталь даёт рикошеты: защита глаз обязательна, после стоп-выстрела — палец вне спуска и ствол в безопасном направлении"
+  },
+  "equipment": [
+    "карабин",
+    "5+ магазинов",
+    "таймер",
+    "сталь по схеме: круги 10″ и 12″, 2 прямоугольника 18×24″",
+    "маркер старта (конус) в 3 м перед боксом"
+  ],
+  "variants": {
+    "ru": [
+      "Обратный порядок плит — справа налево",
+      "Серия только по двум малым плитам и стопу (сокращённый вариант)"
+    ]
+  },
   "layout": {
     "unit": "m",
-    "width": 20,
-    "depth": 18,
-    "positions": [{ "id": "BOX", "x": 10, "y": 1, "label": { "ru": "бокс" } }],
+    "width": 11,
+    "depth": 20,
+    "positions": [{ "id": "P1", "x": 4, "y": 1, "label": { "ru": "бокс 3×3 фута" } }],
     "targets": [
-      { "id": "S1", "x": 4, "y": 10, "type": "steel-circle" },
-      { "id": "S2", "x": 8, "y": 11, "type": "steel-circle" },
-      { "id": "S3", "x": 12, "y": 12, "type": "steel-circle" },
-      { "id": "BIG", "x": 17, "y": 14, "type": "steel-circle" },
-      { "id": "STOP", "x": 2.5, "y": 16, "type": "steel-popper" }
+      { "id": "T1", "x": 0.3, "y": 9.1, "type": "steel-circle", "distance": 9.1 },
+      { "id": "T2", "x": 2.8, "y": 9.1, "type": "steel-square", "distance": 9.1 },
+      { "id": "T3", "x": 4, "y": 13.7, "type": "steel-circle", "distance": 13.7 },
+      { "id": "T4", "x": 10.1, "y": 18.3, "type": "steel-square", "distance": 18.3 },
+      { "id": "T5", "x": 5.8, "y": 18.3, "type": "steel-circle", "distance": 18.3 }
     ],
     "sequence": [
-      { "action": "engage", "target": "S1", "shots": 1 },
-      { "action": "engage", "target": "S2", "shots": 1 },
-      { "action": "engage", "target": "S3", "shots": 1 },
-      { "action": "engage", "target": "BIG", "shots": 1 },
-      { "action": "engage", "target": "STOP", "shots": 1 }
+      { "action": "engage", "target": "T1", "shots": 1 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 },
+      { "action": "engage", "target": "T1", "shots": 1, "string": 2 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 },
+      { "action": "engage", "target": "T1", "shots": 1, "string": 3 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 },
+      { "action": "engage", "target": "T1", "shots": 1, "string": 4 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 },
+      { "action": "engage", "target": "T1", "shots": 1, "string": 5 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 }
+    ]
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://scsa.org/resources/scsa_stages/accelerator.pdf",
+        "credit": "SCSA",
+        "caption": "Схема этапа (SCSA)",
+        "file": "media/scsa/sc-accelerator.webp"
+      }
     ]
   },
   "related": ["sc-pendulum", "sc-roundabout", "pairs-on-steel"]

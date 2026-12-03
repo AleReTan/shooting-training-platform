@@ -3,56 +3,94 @@
   "id": "sc-showdown",
   "name": { "ru": "Steel Challenge: Шоудаун", "en": "Steel Challenge: Showdown" },
   "discipline": ["carbine"],
-  "source": { "origin": "Steel Challenge", "kind": "steel-challenge", "url": "https://en.wikipedia.org/wiki/Steel_Challenge" },
+  "source": {
+    "origin": "Steel Challenge",
+    "kind": "steel-challenge",
+    "url": "https://en.wikipedia.org/wiki/Steel_Challenge"
+  },
   "tags": ["speed", "first-shot", "transitions", "accuracy"],
-  "needsReview": true,
   "difficulty": 3,
   "fireMode": ["live"],
   "rounds": 25,
-  "distance": { "min": 9, "max": 16, "unit": "m" },
-  "targets": [
-    { "type": "steel-circle", "count": 4 },
-    { "type": "steel-popper", "count": 1 }
-  ],
+  "distance": { "min": 9.1, "max": 22.9, "unit": "m" },
+  "targets": [{ "type": "steel-circle", "count": 3 }, { "type": "steel-square", "count": 2 }],
   "scoring": { "type": "none" },
   "goal": {
-    "ru": "Единственный этап с двумя боксами: пары плит «ближняя-дальняя» слева и справа, стоп по центру; половина прогонов — из другого бокса",
-    "en": "The only two-box stage: near/far plate pairs left and right, center stop; half the runs from the other box"
+    "ru": "Единственный этап Steel Challenge с двумя боксами: две серии из одного, две из другого, пятая на выбор — внутри серии движения нет"
+  },
+  "setup": {
+    "ru": "Разметка: 2 круглые плиты 10″ (25 см) на 9,1 м (10 ярдов), по 1,2 м (4 фута) влево и вправо от оси\nстоп-плита 12″ (30 см) на 11 м (12 ярдов) на оси\n2 прямоугольника 18×24″ (46×61 см) на 22,9 м (25 ярдов), по 2,7 м (9 футов) влево и вправо от оси\nдва бокса 3×3 фута (0,9×0,9 м) с зазором 1,8 м (6 футов) между ними, симметрично оси\nмаркеры старта — перед каждым боксом\nСтарт: в одном из боксов на выбор первой серии, приклад у плеча, прицел на маркер, палец вне спуска"
   },
   "steps": {
     "ru": [
-      "Два бокса 3×3 фута рядом; 4 круглые плиты: пара слева (ближняя и дальняя) и пара справа, стоп-плита 18×24″ по центру сзади",
-      "Прогоны 1–2 — из одного бокса (выбор стороны твой), по одному выстрелу в каждую плиту, стоп — последней",
-      "Прогоны 3–4 — из второго бокса; финальный пятый — из любого",
-      "Внутри прогона перемещения нет: один бокс — все 5 целей",
-      "Непоражённая плита до стопа — +3 с; 5 прогонов, худший отбрасывается",
-      "Схема приблизительная: сверь с официальной диаграммой SCSA"
+      "Серия 1 · из бокса A: по одному выстрелу в каждую плиту, стоп-плита по центру — последней",
+      "Серия 2 · снова из бокса A: по одному выстрелу в каждую, стоп — последней",
+      "Серия 3 · из бокса B: смена бокса между сериями, не на времени",
+      "Серия 4 · из бокса B: та же пятёрка целей",
+      "Серия 5 · из любого бокса на выбор",
+      "Мишени: 2 круга 10″ на 9,1 м, стоп 12″ на 11 м и 2 прямоугольника 18×24″ на 22,9 м\nвнутри серии движения нет: один бокс — все 5 целей",
+      "Счёт: время серии, в зачёт — лучшие 4 из 5 серий\n+3 с за каждую плиту, не поражённую до стоп-плиты\nсерии, взятые не из тех боксов, пересдаются\nлимит серии 30 с"
     ]
   },
-  "safety": { "ru": "Между прогонами — смена бокса по команде; ствол в безопасном состоянии при переходе" },
-  "equipment": ["карабин", "5+ магазинов", "таймер", "стальные плиты"],
-  "variants": { "ru": ["Смена бокса после каждого прогона", "Чередование плеч между прогонами"] },
+  "safety": { "ru": "Между сериями — смена бокса на безопасном направлении, ствол в секторе мишеней" },
+  "equipment": [
+    "карабин",
+    "5+ магазинов",
+    "таймер",
+    "сталь по схеме: 2 круга 10″, стоп 12″, 2 прямоугольника 18×24″"
+  ],
+  "variants": { "ru": ["Распределение серий 3/2 вместо 2/2/1", "Чередование плеч между сериями"] },
   "layout": {
     "unit": "m",
-    "width": 20,
-    "depth": 20,
+    "width": 7,
+    "depth": 25,
     "positions": [
-      { "id": "BOX-A", "x": 6, "y": 1, "label": { "ru": "бокс A" } },
-      { "id": "BOX-B", "x": 14, "y": 1, "label": { "ru": "бокс B" } }
+      { "id": "P1", "x": 2.15, "y": 1, "label": { "ru": "бокс A" } },
+      { "id": "P2", "x": 4.85, "y": 1, "label": { "ru": "бокс B" } }
     ],
     "targets": [
-      { "id": "L1", "x": 3, "y": 9, "type": "steel-circle" },
-      { "id": "L2", "x": 4.5, "y": 16, "type": "steel-circle" },
-      { "id": "R1", "x": 17, "y": 9, "type": "steel-circle" },
-      { "id": "R2", "x": 15.5, "y": 16, "type": "steel-circle" },
-      { "id": "STOP", "x": 10, "y": 18, "type": "steel-popper" }
+      { "id": "T1", "x": 2.3, "y": 9.1, "type": "steel-circle", "distance": 9.1 },
+      { "id": "T2", "x": 4.7, "y": 9.1, "type": "steel-circle", "distance": 9.1 },
+      { "id": "T3", "x": 0.8, "y": 22.9, "type": "steel-square", "distance": 22.9 },
+      { "id": "T4", "x": 6.2, "y": 22.9, "type": "steel-square", "distance": 22.9 },
+      { "id": "T5", "x": 3.5, "y": 11, "type": "steel-circle", "distance": 11 }
     ],
     "sequence": [
-      { "action": "engage", "target": "L1", "shots": 1 },
-      { "action": "engage", "target": "L2", "shots": 1 },
-      { "action": "engage", "target": "R1", "shots": 1 },
-      { "action": "engage", "target": "R2", "shots": 1 },
-      { "action": "engage", "target": "STOP", "shots": 1 }
+      { "action": "engage", "target": "T1", "shots": 1, "at": "P1" },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 },
+      { "action": "engage", "target": "T1", "shots": 1, "string": 2, "at": "P1" },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 },
+      { "action": "engage", "target": "T1", "shots": 1, "string": 3, "at": "P2" },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 },
+      { "action": "engage", "target": "T1", "shots": 1, "string": 4, "at": "P2" },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 },
+      { "action": "engage", "target": "T1", "shots": 1, "string": 5 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 }
+    ]
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://scsa.org/resources/scsa_stages/showdown.pdf",
+        "credit": "SCSA",
+        "caption": "Схема этапа (SCSA)",
+        "file": "media/scsa/sc-showdown.webp"
+      }
     ]
   },
   "related": ["sc-smoke-and-hope", "sc-speed-option", "steel-single-par"]

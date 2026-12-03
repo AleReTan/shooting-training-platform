@@ -3,52 +3,92 @@
   "id": "sc-five-to-go",
   "name": { "ru": "Steel Challenge: Файв ту гоу", "en": "Steel Challenge: Five to Go" },
   "discipline": ["carbine"],
-  "source": { "origin": "Steel Challenge", "kind": "steel-challenge", "url": "https://en.wikipedia.org/wiki/Steel_Challenge" },
+  "source": {
+    "origin": "Steel Challenge",
+    "kind": "steel-challenge",
+    "url": "https://en.wikipedia.org/wiki/Steel_Challenge"
+  },
   "tags": ["speed", "first-shot", "transitions", "accuracy"],
-  "needsReview": true,
   "difficulty": 2,
   "fireMode": ["live"],
   "rounds": 25,
-  "distance": { "min": 7, "max": 18, "unit": "m" },
-  "targets": [
-    { "type": "steel-circle", "count": 4 },
-    { "type": "steel-popper", "count": 1 }
-  ],
+  "distance": { "min": 6.4, "max": 16.5, "unit": "m" },
+  "targets": [{ "type": "steel-circle", "count": 5 }],
   "scoring": { "type": "none" },
   "goal": {
-    "ru": "Три плиты диагональю справа, одна слева и дальняя стоп-плита: большие перенос при высокой темповой составляющей",
-    "en": "Three plates on a right diagonal, one left, and the far stop plate: big transitions at speed"
+    "ru": "Лесенка из четырёх плит 10″ с ростом дистанции от 9,1 до 16,5 м и ближним стопом справа: длинные переносы на скорости"
+  },
+  "setup": {
+    "ru": "Разметка: 4 круглые плиты 10″ (25 см) и стоп-плита 12″ (30 см)\nпервая плита 10″ — на 9,1 м (10 ярдов), 3,1 м (10 футов 3 дюйма) влево от оси\nвторая — на 11 м (12 ярдов), 1 м (3 фута 5 дюймов) влево от оси\nтретья — на 13,7 м (15 ярдов), 1 м вправо от оси\nчетвёртая — на 16,5 м (18 ярдов), 3,1 м вправо от оси\nстоп-плита 12″ — на 6,4 м (7 ярдов), 5,2 м (17 футов 1 дюйм) вправо от оси\nбокс 3×3 фута (0,9×0,9 м) на оси\nСтарт: в боксе, приклад у плеча, прицел на маркер в 3 м (10 футов) перед боксом, палец вне спуска"
   },
   "steps": {
     "ru": [
-      "4 круглые плиты 12″: три справа диагональю от близкой к дальней, одна слева; стоп-плита 18×24″ — дальняя слева",
-      "По сигналу — по одной в каждую, маршрут: близкая-средняя-дальняя справа, дальняя левая, стоп",
-      "Стоп-плита последней; непоражённая до стопа — +3 с, лимит прогона — 30 с",
-      "5 прогонов, худший отбрасывается",
-      "Схема приблизительная: сверь с официальной диаграммой SCSA"
+      "Серия 1 · из бокса: по одному выстрелу в каждую плиту\nпорядок четырёх плит на выбор, стоп-плита строго последней",
+      "Серия 2 · тот же бокс, те же плиты: по одному выстрелу в каждую, стоп — последней",
+      "Серия 3 · тот же бокс, те же плиты: по одному выстрелу в каждую, стоп — последней",
+      "Серия 4 · тот же бокс, те же плиты: по одному выстрелу в каждую, стоп — последней",
+      "Серия 5 · тот же бокс, те же плиты: по одному выстрелу в каждую, стоп — последней",
+      "Мишени: 4 круглые плиты 10″ «лесенкой» 9,1–16,5 м и стоп-плита 12″ — ближайшая мишень этапа справа\nвсе выстрелы из одного бокса",
+      "Счёт: время серии, в зачёт — лучшие 4 из 5 серий\n+3 с за каждую плиту, не поражённую до стоп-плиты\nстоп не поражена или серия дольше 30 с — 30 с за серию"
     ]
   },
-  "safety": { "ru": "Большие переносы — держи ствол в секторе и палец вне спуска при переносе" },
-  "equipment": ["карабин", "5+ магазинов", "таймер", "стальные плиты"],
-  "variants": { "ru": ["Начало с левой стороны реверсом", "Один прогон на слабом плече"] },
+  "safety": { "ru": "Большие переносы — держи ствол в секторе мишеней и палец вне спуска при переносе" },
+  "equipment": [
+    "карабин",
+    "5+ магазинов",
+    "таймер",
+    "5 круглых плит: 4 по 10″ и стоп 12″",
+    "маркер старта (конус) в 3 м перед боксом"
+  ],
+  "variants": { "ru": ["Начало с дальней плиты и обратная лесенка", "Один прогон на слабом плече"] },
   "layout": {
     "unit": "m",
-    "width": 20,
-    "depth": 20,
-    "positions": [{ "id": "BOX", "x": 10, "y": 1, "label": { "ru": "бокс" } }],
+    "width": 10,
+    "depth": 18,
+    "positions": [{ "id": "P1", "x": 3.5, "y": 1, "label": { "ru": "бокс 3×3 фута" } }],
     "targets": [
-      { "id": "P1", "x": 13, "y": 7, "type": "steel-circle" },
-      { "id": "P2", "x": 15, "y": 11, "type": "steel-circle" },
-      { "id": "P3", "x": 17, "y": 16, "type": "steel-circle" },
-      { "id": "P4", "x": 4, "y": 12, "type": "steel-circle" },
-      { "id": "STOP", "x": 5.5, "y": 18, "type": "steel-popper" }
+      { "id": "T1", "x": 0.4, "y": 9.1, "type": "steel-circle", "distance": 9.1 },
+      { "id": "T2", "x": 2.5, "y": 11, "type": "steel-circle", "distance": 11 },
+      { "id": "T3", "x": 4.5, "y": 13.7, "type": "steel-circle", "distance": 13.7 },
+      { "id": "T4", "x": 6.6, "y": 16.5, "type": "steel-circle", "distance": 16.5 },
+      { "id": "T5", "x": 8.7, "y": 6.4, "type": "steel-circle", "distance": 6.4 }
     ],
     "sequence": [
-      { "action": "engage", "target": "P1", "shots": 1 },
-      { "action": "engage", "target": "P2", "shots": 1 },
-      { "action": "engage", "target": "P3", "shots": 1 },
-      { "action": "engage", "target": "P4", "shots": 1 },
-      { "action": "engage", "target": "STOP", "shots": 1 }
+      { "action": "engage", "target": "T1", "shots": 1 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 },
+      { "action": "engage", "target": "T1", "shots": 1, "string": 2 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 },
+      { "action": "engage", "target": "T1", "shots": 1, "string": 3 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 },
+      { "action": "engage", "target": "T1", "shots": 1, "string": 4 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 },
+      { "action": "engage", "target": "T1", "shots": 1, "string": 5 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 }
+    ]
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://scsa.org/resources/scsa_stages/five_to_go.pdf",
+        "credit": "SCSA",
+        "caption": "Схема этапа (SCSA)",
+        "file": "media/scsa/sc-five-to-go.webp"
+      }
     ]
   },
   "related": ["sc-pendulum", "sc-roundabout", "two-target-transitions"]
