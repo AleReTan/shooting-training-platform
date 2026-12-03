@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "id": "8-x-3-trigger-freeze-uspsa",
-  "name": { "ru": "8 x 3 Триггер Фриз (USPSA 21-01)", "en": "8 x 3 Trigger Freeze (USPSA 21-01)" },
-  "discipline": ["carbine"],
+  "name": { "ru": "8 x 3 Trigger Freeze (USPSA 21-01)", "en": "8 x 3 Trigger Freeze (USPSA 21-01)" },
+  "discipline": ["carbine", "pistol-traumatic"],
   "source": {
     "origin": "USPSA",
     "kind": "uspsa-classifier",
@@ -12,30 +12,88 @@
   "difficulty": 3,
   "fireMode": ["live"],
   "rounds": 24,
-  "needsReview": true,
-  "distance": { "min": 3.5, "max": 4, "unit": "m" },
-  "targets": [
-    { "type": "ipsc-metric", "count": 12 }
-  ],
+  "distance": { "min": 3.7, "max": 7.3, "unit": "m" },
+  "targets": [{ "type": "ipsc-metric", "count": 12 }, { "type": "ipsc-no-shoot", "count": 4 }],
   "parTimes": [
-    { "level": "novice", "time": 18.0 },
-    { "level": "intermediate", "time": 12.0 },
-    { "level": "advanced", "time": 9.0 },
+    { "level": "novice", "time": 18 },
+    { "level": "intermediate", "time": 12 },
+    { "level": "advanced", "time": 9 },
     { "level": "master", "time": 7.2 }
   ],
-  "scoring": { "type": "par-time" },
+  "scoring": { "type": "hit-factor", "points": 120 },
   "goal": {
-    "ru": "Три массива по 4 картона с ~4 м: 24 прицельных за минимальное время, контроль спуска на высокой скорости",
-    "en": "Three arrays of four cardboards at ~4 m: 24 precise shots at maximum speed with trigger control"
+    "ru": "Двенадцать картонов тремя массивами по четыре из широкой зоны обстрела: 24 прицельных выстрела на минимальное время, перенос огня между массивами через стенки. Comstock, счёт по хит-фактору."
+  },
+  "setup": {
+    "ru": "Разметка: 12 картонов тремя массивами по четыре с зазорами между краями 0,3 м (1 ft)\nЛевый массив в 7,3 м (24 ft) от старта, его правый край в 0,3 м (1 ft) от стенки; центральный массив на той же линии в 0,6 м (2 ft) от стенки, на T6 и T8 перевёрнутые «ношоты» (на 8 дюймов ниже плеч)\nПравый массив в 3,7 м (12 ft) от старта за стенкой у правого края зоны обстрела, в 0,3 м (1 ft) от стенки, на T9 и T11 «ношоты»\nСтенки по 2,4 м (8 ft)\nЗона обстрела 4,9×3,7 м (16×12 ft)\nСтарт: в любом месте зоны обстрела, заряжен и в кобуре (PCC — заряжен, на предохранителе, приклад у пояса, ствол в сторону мишеней)"
   },
   "steps": {
     "ru": [
-      "Дистанция ~3,5–4 м (массивы в 12' от границы зоны обстрела) — сверить по официальной диаграмме USPSA; 12 картонов в трёх массивах по 4 (T1–T4, T5–T8, T9–T12), между мишенями 1 фут край-в-край; боковые массивы в 1' от стен, центральный — в 2'; верх головы на 5'; на части мишеней перевёрнутые штрафные (No-Shoot) на 8\" ниже линии плеч; стены по 8'",
-      "Старт: в любом месте зоны обстрела (шириной 16'); для карабина (PCC) — заряжен, предохранитель включён, приклад на поясе, ствол в сторону мишеней",
-      "По звуковому сигналу поразить все 12 мишеней по мере их доступности из зоны обстрела, порядок — на усмотрение стрелка; стены между массивами закрывают обзор — работай смещениями вдоль зоны",
-      "Засчитываются лучшие 2 пробоины с каждого картона (120 очков за 24 выстрела, Comstock); штрафы — по правилам USPSA"
+      "По сигналу: поразить все 12 картонов из зоны обстрела\nСтенки между массивами закрывают обзор, порядок массивов и мишеней на выбор стрелка",
+      "Мишени: на каждый картон два выстрела, на T6, T8, T9 и T11 висят перевёрнутые «ношоты»",
+      "Счёт: Comstock, 24 выстрела, максимум 120 очков, в зачёт лучшие 2 пробоины с каждого картона"
     ]
   },
-  "safety": { "ru": "Мишени вплотную к стенам — очки обязательны; при смещениях по широкой зоне ствол держать в секторе мишеней" },
-  "equipment": ["карабин", "1 магазин на 24+ патронов"]
+  "safety": {
+    "ru": "Мишени вплотную к стенкам — очки обязательны. При смещениях вдоль зоны ствол в секторе мишеней, палец вне спуска."
+  },
+  "equipment": [
+    "пистолет или карабин под пистолетный патрон (PCC)",
+    "1 магазин (не меньше 24 патронов)",
+    "кобура и подсумок для магазинов"
+  ],
+  "layout": {
+    "unit": "m",
+    "width": 11.5,
+    "depth": 8,
+    "positions": [{ "id": "P1", "x": 5.75, "y": 1.83, "label": { "ru": "зона обстрела" } }],
+    "targets": [
+      { "id": "T1", "x": 0.34, "y": 7.32, "distance": 7.32, "type": "ipsc-metric" },
+      { "id": "T2", "x": 1.1, "y": 7.32, "distance": 7.32, "type": "ipsc-metric" },
+      { "id": "T3", "x": 1.86, "y": 7.32, "distance": 7.32, "type": "ipsc-metric" },
+      { "id": "T4", "x": 2.62, "y": 7.32, "distance": 7.32, "type": "ipsc-metric" },
+      { "id": "T5", "x": 3.92, "y": 7.32, "distance": 7.32, "type": "ipsc-metric" },
+      { "id": "T6", "x": 4.68, "y": 7.32, "distance": 7.32, "type": "ipsc-metric" },
+      { "id": "NS1", "x": 4.68, "y": 7.32, "distance": 7.32, "type": "ipsc-no-shoot" },
+      { "id": "T7", "x": 5.44, "y": 7.32, "distance": 7.32, "type": "ipsc-metric" },
+      { "id": "T8", "x": 6.2, "y": 7.32, "distance": 7.32, "type": "ipsc-metric" },
+      { "id": "NS2", "x": 6.2, "y": 7.32, "distance": 7.32, "type": "ipsc-no-shoot" },
+      { "id": "T9", "x": 8.68, "y": 3.66, "distance": 3.66, "type": "ipsc-metric" },
+      { "id": "NS3", "x": 8.68, "y": 3.66, "distance": 3.66, "type": "ipsc-no-shoot" },
+      { "id": "T10", "x": 9.44, "y": 3.66, "distance": 3.66, "type": "ipsc-metric" },
+      { "id": "T11", "x": 10.2, "y": 3.66, "distance": 3.66, "type": "ipsc-metric" },
+      { "id": "NS4", "x": 10.2, "y": 3.66, "distance": 3.66, "type": "ipsc-no-shoot" },
+      { "id": "T12", "x": 10.96, "y": 3.66, "distance": 3.66, "type": "ipsc-metric" }
+    ],
+    "barriers": [
+      { "kind": "wall", "x": 3.15, "y": 6.1 },
+      { "kind": "wall", "x": 4.4, "y": 4.88 },
+      { "kind": "wall", "x": 8.19, "y": 3.05 }
+    ],
+    "movement": [],
+    "sequence": [
+      { "action": "engage", "target": "T1", "shots": 2 },
+      { "action": "engage", "target": "T2", "shots": 2 },
+      { "action": "engage", "target": "T3", "shots": 2 },
+      { "action": "engage", "target": "T4", "shots": 2 },
+      { "action": "engage", "target": "T5", "shots": 2 },
+      { "action": "engage", "target": "T6", "shots": 2 },
+      { "action": "engage", "target": "T7", "shots": 2 },
+      { "action": "engage", "target": "T8", "shots": 2 },
+      { "action": "engage", "target": "T9", "shots": 2 },
+      { "action": "engage", "target": "T10", "shots": 2 },
+      { "action": "engage", "target": "T11", "shots": 2 },
+      { "action": "engage", "target": "T12", "shots": 2 }
+    ]
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://uspsa.org/resources/classifiers/21-01.pdf",
+        "credit": "USPSA",
+        "caption": "Схема из бланка",
+        "file": "media/uspsa/21-01-diag.webp"
+      }
+    ]
+  }
 }

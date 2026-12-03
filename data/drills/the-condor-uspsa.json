@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "the-condor-uspsa",
   "name": { "ru": "Кондор (USPSA 18-08)", "en": "The Condor (USPSA 18-08)" },
-  "discipline": ["carbine"],
+  "discipline": ["carbine", "pistol-traumatic"],
   "source": {
     "origin": "USPSA",
     "kind": "uspsa-classifier",
@@ -12,32 +12,95 @@
   "difficulty": 4,
   "fireMode": ["live"],
   "rounds": 16,
-  "needsReview": true,
-  "distance": { "min": 5, "max": 11, "unit": "m" },
-  "targets": [{ "type": "ipsc-metric", "count": 8 }],
+  "distance": { "min": 7.3, "max": 11, "unit": "m" },
+  "targets": [{ "type": "ipsc-metric", "count": 8 }, { "type": "ipsc-no-shoot", "count": 2 }],
   "parTimes": [
-    { "level": "novice", "time": 36.0 },
-    { "level": "intermediate", "time": 27.0 },
-    { "level": "advanced", "time": 22.0 },
-    { "level": "master", "time": 18.0 }
+    { "level": "novice", "time": 36 },
+    { "level": "intermediate", "time": 27 },
+    { "level": "advanced", "time": 22 },
+    { "level": "master", "time": 18 }
   ],
-  "scoring": { "type": "par-time" },
+  "scoring": { "type": "hit-factor", "points": 80, "strings": 2 },
   "goal": {
-    "ru": "Восемь картонов из двух боксов: по выстрелу на мишень, перезарядка и смена бокса в каждой серии",
-    "en": "Eight paper from two boxes: one round each, reload and box change in every string"
+    "ru": "Восемь картонов из двух боксов: по сигналу стрелок поражает свою группу из бокса A, обязательная перезарядка и обстрел второй группы из бокса B. Вторая серия — то же в обратном порядке. Virginia Count, 16 выстрелов, максимум 80 очков, авторы — дизайн-команда Nationals."
   },
   "setup": {
-    "ru": "Дистанция ~5–11 м (прикидка по 16–36 футам на диаграмме) — сверить по официальной диаграмме USPSA; восемь картонов в две группы, боксы A и B по 3×3 фута; T2/T3/T6/T7 перекрыты укрытием по нижнему углу и нижнему плечу. Старт: в назначенной зоне; для карабина — приклад у пояса, ствол в сторону мишеней, предохранитель включён"
+    "ru": "Разметка: восемь картонов двумя группами по четыре, каждая группа на своей осевой, группы в 4,9 м (16 ft) друг от друга\nВнутри группы зазоры между краями 0,6 м (2 ft), между средними картонами 0,15 м (4 in и 2 in), верх мишеней на 1,5 м (5 ft)\nГруппа T1–T4 в 11,0 м (36 ft) от дальнего края бокса A, группа T5–T8 в 7,3 м (24 ft) от дальнего края бокса B\nБоксы A и B 0,9×0,9 м (3×3 ft) на осевых групп\n«Ношоты» перед T4 и T8: левый край по левому краю зоны A, верх по низу букв мишени\nСтарт: в указанном боксе, заряжен (PCC — приклад у пояса, ствол в сторону мишеней, предохранитель включён)"
   },
   "steps": {
     "ru": [
-      "Серия 1: из бокса A по одному выстрелу в T1–T4, обязательная перезарядка, затем из бокса B по одному выстрелу в T5–T8",
-      "Серия 2 (новый стартовый сигнал): из бокса B по одному выстрелу в T5–T8, обязательная перезарядка, затем из бокса A по одному выстрелу в T1–T4",
-      "Засчитываются лучшие 2 пробоины с бумаги; попадание в укрытие не засчитывается"
+      "Серия 1 · из бокса A: по одному выстрелу в T1–T4\nОбязательная перезарядка, перейти в бокс B и поразить T5–T8 по одному выстрелу на мишень",
+      "Серия 2 · новый стартовый сигнал, из бокса B: по одному выстрелу в T5–T8\nОбязательная перезарядка, перейти в бокс A и поразить T1–T4 по одному выстрелу на мишень",
+      "Мишени: порядок стрельбы на выбор стрелка, выстрелы только из своего бокса. T2, T3, T6 и T7 перекрыты жёстким укрытием по нижнему углу и нижнему плечу, перед T4 и T8 стоят «ношоты»",
+      "Счёт: Virginia Count, 16 выстрелов, максимум 80 очков, в зачёт лучшие 2 пробоины с каждого картона"
     ]
   },
-  "safety": { "ru": "Перебег между боксами только со стволом в сторону мишеней, палец вне спуска" },
-  "equipment": ["карабин", "4 магазина на 6+ патронов", "подсумок для магазинов"],
+  "safety": {
+    "ru": "При смене бокса ствол в сторону мишеней, палец вне спуска. Все выстрелы делаются из границ своего бокса."
+  },
+  "equipment": [
+    "пистолет или карабин под пистолетный патрон (PCC)",
+    "3 магазина (в каждом не меньше 6 патронов)",
+    "кобура и подсумок для магазинов"
+  ],
   "variants": { "ru": ["Авторы — дизайн-команда Nationals; редакция диаграммы от 20.01.2019"] },
+  "layout": {
+    "unit": "m",
+    "width": 9,
+    "depth": 11.5,
+    "positions": [
+      { "id": "P1", "x": 2.08, "y": 0.46, "label": { "ru": "бокс A" } },
+      { "id": "P2", "x": 6.96, "y": 4.16, "label": { "ru": "бокс B" } }
+    ],
+    "targets": [
+      { "id": "T1", "x": 0.72, "y": 11, "distance": 11, "type": "ipsc-metric" },
+      { "id": "T2", "x": 1.78, "y": 11, "distance": 11, "type": "ipsc-metric" },
+      { "id": "T3", "x": 2.39, "y": 11, "distance": 11, "type": "ipsc-metric" },
+      { "id": "T4", "x": 3.45, "y": 11, "distance": 11, "type": "ipsc-metric" },
+      { "id": "NS1", "x": 3.45, "y": 11, "distance": 11, "type": "ipsc-no-shoot" },
+      { "id": "T5", "x": 5.6, "y": 11, "distance": 7.3, "type": "ipsc-metric" },
+      { "id": "T6", "x": 6.66, "y": 11, "distance": 7.3, "type": "ipsc-metric" },
+      { "id": "T7", "x": 7.26, "y": 11, "distance": 7.3, "type": "ipsc-metric" },
+      { "id": "T8", "x": 8.33, "y": 11, "distance": 7.3, "type": "ipsc-metric" },
+      { "id": "NS2", "x": 8.33, "y": 11, "distance": 7.3, "type": "ipsc-no-shoot" }
+    ],
+    "barriers": [],
+    "movement": [
+      { "from": "P1", "to": "P2", "style": "advance" },
+      { "from": "P2", "to": "P1", "style": "retreat" }
+    ],
+    "sequence": [
+      { "action": "engage", "target": "T1", "shots": 1 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "reload" },
+      { "action": "move", "from": "P1", "to": "P2" },
+      { "action": "engage", "target": "T5", "shots": 1 },
+      { "action": "engage", "target": "T6", "shots": 1 },
+      { "action": "engage", "target": "T7", "shots": 1 },
+      { "action": "engage", "target": "T8", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1, "string": 2, "at": "P2" },
+      { "action": "engage", "target": "T6", "shots": 1 },
+      { "action": "engage", "target": "T7", "shots": 1 },
+      { "action": "engage", "target": "T8", "shots": 1 },
+      { "action": "reload" },
+      { "action": "move", "from": "P2", "to": "P1" },
+      { "action": "engage", "target": "T1", "shots": 1 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 }
+    ]
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://uspsa.org/resources/classifiers/18-08.pdf",
+        "credit": "USPSA",
+        "caption": "Схема из бланка",
+        "file": "media/uspsa/18-08-diag.webp"
+      }
+    ]
+  },
   "related": ["of-course-it-did-uspsa"]
 }

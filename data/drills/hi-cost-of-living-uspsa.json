@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "id": "hi-cost-of-living-uspsa",
-  "name": { "ru": "Хай Кост оф Ливинг (USPSA 19-04)", "en": "HI Cost of Living (USPSA 19-04)" },
-  "discipline": ["carbine"],
+  "name": { "ru": "HI Cost of Living (USPSA 19-04)", "en": "HI Cost of Living (USPSA 19-04)" },
+  "discipline": ["carbine", "pistol-traumatic"],
   "source": {
     "origin": "USPSA",
     "kind": "uspsa-classifier",
@@ -12,30 +12,74 @@
   "difficulty": 3,
   "fireMode": ["live"],
   "rounds": 14,
-  "needsReview": true,
-  "distance": { "min": 5, "max": 10, "unit": "m" },
-  "targets": [{ "type": "ipsc-metric", "count": 7 }],
+  "distance": { "min": 5.8, "max": 10.7, "unit": "m" },
+  "targets": [{ "type": "ipsc-metric", "count": 7 }, { "type": "ipsc-no-shoot", "count": 3 }],
   "parTimes": [
-    { "level": "novice", "time": 18.0 },
-    { "level": "intermediate", "time": 15.0 },
-    { "level": "advanced", "time": 12.0 },
-    { "level": "master", "time": 9.0 }
+    { "level": "novice", "time": 18 },
+    { "level": "intermediate", "time": 15 },
+    { "level": "advanced", "time": 12 },
+    { "level": "master", "time": 9 }
   ],
-  "scoring": { "type": "par-time" },
+  "scoring": { "type": "hit-factor", "points": 70 },
   "goal": {
-    "ru": "Работа с частично открытыми мишенями за стенками: найти угол и закрыть все семь картонов",
-    "en": "Working partially exposed targets behind walls: find each angle and clear all seven"
+    "ru": "Семь картонов за двумя стенками по 2,4 м: из широкой зоны обстрела стрелок находит углы и закрывает все мишени двумя выстрелами каждая. Comstock, 14 выстрелов, счёт по хит-фактору, автор — Jake from State Farm."
+  },
+  "setup": {
+    "ru": "Разметка: семь картонов за двумя стенками по 2,4 м (8 ft)\nБлижняя пара T6–T7 с «ношотом» между ними слева, T5 левее осевой, T3–T4 с «ношотом» справа, T1 с «ношотом» на правом краю, T2 — самый дальний, за линией остальных мишеней\nГлубина зоны обстрела от дальней линии 9,1 м (30 ft), ближе всех пара T6–T7\nЗона обстрела 4,9×1,2 м (16×4 ft)\nСтарт: стоя в зоне обстрела, пятки у отметки, запястья ниже пояса (PCC — приклад у пояса, ствол в сторону мишеней, предохранитель включён)"
   },
   "steps": {
     "ru": [
-      "Дистанция ~5–10 м — сверить по официальной диаграмме USPSA; 7 картонов за двумя стенками 8' (фронтальная и проходная под углом), есть штрафные и жёсткое укрытие (hard cover) на T3/T4",
-      "Старт: стоя в зоне обстрела, пятки на отметке, запястья ниже пояса; для карабина (PCC) — заряжен, предохранитель включён, приклад у пояса, ствол вперёд",
-      "По звуковому сигналу поразить все 7 мишеней по мере их появления из зоны обстрела — сдвигаясь вдоль стенок, открывая каждый угол по очереди",
-      "T3 открыт только справа, T4 — только слева (жёсткое укрытие до линии зоны A): пробивать укрытие нельзя",
-      "Засчитываются лучшие 2 пробоины с каждого картона; попадания в штрафные — минус по правилам USPSA"
+      "По сигналу: поразить все семь картонов, сдвигаясь в пределах зоны обстрела и открывая углы за стенками\nПорядок мишеней на выбор стрелка",
+      "Мишени: на каждый картон два выстрела, «ношоты» не пробивать",
+      "Счёт: Comstock, 14 выстрелов, максимум 70 очков, в зачёт лучшие 2 пробоины с каждого картона"
     ]
   },
-  "safety": { "ru": "Двигаться вдоль стенок только со стволом в секторе мишеней; жёсткое укрытие не пробивать, при смене угла палец вне спуска" },
-  "equipment": ["карабин", "1 магазин на 14+ патронов"],
-  "variants": { "ru": ["Автор — Jake from State Farm"] }
+  "safety": {
+    "ru": "Двигаться вдоль стенок только со стволом в секторе мишеней. «Ношоты» не пробивать, за границами зоны обстрела палец вне спуска."
+  },
+  "equipment": [
+    "пистолет или карабин под пистолетный патрон (PCC)",
+    "1 магазин (не меньше 14 патронов)",
+    "кобура и подсумок для магазинов"
+  ],
+  "variants": { "ru": ["Автор — Jake from State Farm"] },
+  "layout": {
+    "unit": "m",
+    "width": 8,
+    "depth": 11.5,
+    "positions": [{ "id": "P1", "x": 4, "y": 0.6, "label": { "ru": "зона обстрела" } }],
+    "targets": [
+      { "id": "T1", "x": 7.2, "y": 6.7, "distance": 6.7, "type": "ipsc-metric" },
+      { "id": "NS1", "x": 7.2, "y": 6.7, "distance": 6.7, "type": "ipsc-no-shoot" },
+      { "id": "T2", "x": 4.6, "y": 10.7, "distance": 10.7, "type": "ipsc-metric" },
+      { "id": "T3", "x": 4.7, "y": 7, "distance": 7, "type": "ipsc-metric" },
+      { "id": "NS2", "x": 5.35, "y": 7, "distance": 7, "type": "ipsc-no-shoot" },
+      { "id": "T4", "x": 6, "y": 7, "distance": 7, "type": "ipsc-metric" },
+      { "id": "T5", "x": 3.15, "y": 7.3, "distance": 7.3, "type": "ipsc-metric" },
+      { "id": "T6", "x": 1.6, "y": 5.8, "distance": 5.8, "type": "ipsc-metric" },
+      { "id": "NS3", "x": 1.8, "y": 5.8, "distance": 5.8, "type": "ipsc-no-shoot" },
+      { "id": "T7", "x": 2, "y": 5.8, "distance": 5.8, "type": "ipsc-metric" }
+    ],
+    "barriers": [{ "kind": "wall", "x": 2.8, "y": 5.1 }, { "kind": "wall", "x": 4.2, "y": 4.7 }],
+    "movement": [],
+    "sequence": [
+      { "action": "engage", "target": "T6", "shots": 2 },
+      { "action": "engage", "target": "T7", "shots": 2 },
+      { "action": "engage", "target": "T5", "shots": 2 },
+      { "action": "engage", "target": "T2", "shots": 2 },
+      { "action": "engage", "target": "T3", "shots": 2 },
+      { "action": "engage", "target": "T4", "shots": 2 },
+      { "action": "engage", "target": "T1", "shots": 2 }
+    ]
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://uspsa.org/resources/classifiers/19-04.pdf",
+        "credit": "USPSA",
+        "caption": "Схема из бланка",
+        "file": "media/uspsa/19-04-diag.webp"
+      }
+    ]
+  }
 }

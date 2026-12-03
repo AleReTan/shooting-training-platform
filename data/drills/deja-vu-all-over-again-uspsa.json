@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "id": "deja-vu-all-over-again-uspsa",
-  "name": { "ru": "Дежа Вю Ол Овер Эгеин (USPSA 20-03)", "en": "Deja Vu All Over Again (USPSA 20-03)" },
-  "discipline": ["carbine"],
+  "name": { "ru": "Deja Vu All Over Again (USPSA 20-03)", "en": "Deja Vu All Over Again (USPSA 20-03)" },
+  "discipline": ["carbine", "pistol-traumatic"],
   "source": {
     "origin": "USPSA",
     "kind": "uspsa-classifier",
@@ -12,32 +12,84 @@
   "difficulty": 3,
   "fireMode": ["live"],
   "rounds": 12,
-  "needsReview": true,
-  "distance": { "min": 7, "max": 15, "unit": "m" },
+  "distance": { "min": 2.4, "max": 9.1, "unit": "m" },
   "targets": [
     { "type": "ipsc-metric", "count": 4 },
-    { "type": "steel-popper", "count": 4 }
+    { "type": "steel-popper", "count": 4 },
+    { "type": "ipsc-no-shoot", "count": 2 }
   ],
   "parTimes": [
-    { "level": "novice", "time": 17.0 },
-    { "level": "intermediate", "time": 14.0 },
-    { "level": "advanced", "time": 12.0 },
+    { "level": "novice", "time": 17 },
+    { "level": "intermediate", "time": 14 },
+    { "level": "advanced", "time": 12 },
     { "level": "master", "time": 9.5 }
   ],
-  "scoring": { "type": "par-time" },
+  "scoring": { "type": "hit-factor", "points": 60 },
   "goal": {
-    "ru": "Смешанная группа из одной зоны обстрела: четыре картона, два полноразмерных поппера и два мини-поппера",
-    "en": "Mixed set from a single shooting area: four cardboards, two full-size poppers and two mini-poppers"
+    "ru": "Четыре картона и четыре поппера (два полноразмерных и два мини) вокруг двух Г-образных стенок: ближние картонки в 2,4 м (8 ft) от старта, стальная группа глубже всех. Comstock, 12 выстрелов, счёт по хит-фактору."
+  },
+  "setup": {
+    "ru": "Разметка: четыре картонных и четыре стальных мишени вокруг двух Г-образных секций стенок по 2,4 м (8 ft)\nСлева пара картонов в 2,4 м (8 ft) от старта с зазорами 0,6 м (2 ft) между собой и от стенки, правый из них под перевёрнутым «ношотом» (на 5 дюймов ниже перфорации зоны A)\nКартон в 3,7 м (12 ft) от старта закрыт перевёрнутым «ношотом», ещё один картон на линии 8 ft в 1,2 м (4 ft) от стенки\nЧетыре поппера в ряд с зазорами 0,3 м (1 ft) в 9,1 м (30 ft) от старта, в 0,6 м (2 ft) от стенки\nЗона обстрела 4,9×1,2 м (16×4 ft)\nСтарт: стоя в любом месте зоны обстрела, запястья ниже пояса (PCC — приклад у пояса, ствол в сторону мишеней)"
   },
   "steps": {
     "ru": [
-      "Дистанция ~7–15 м — сверить по официальной диаграмме USPSA; 4 картона + 2 полноразмерных поппера + 2 мини-поппера (все картонные верхом на 5 футов, штрафные перевёрнуты на 5\" ниже перфорации зоны A)",
-      "Старт: стоя в зоне обстрела, запястья ниже пояса; для карабина (PCC) — заряжен в обеих руках, предохранитель включён, приклад у пояса, ствол в сторону мишеней",
-      "По звуковому сигналу поразить все 8 мишеней по мере доступности из зоны обстрела: по два зачётных попадания на картон, металл должен упасть, порядок — на усмотрение стрелка",
-      "Засчитываются лучшие 2 пробоины с каждого картона и сваленный металл; штрафные и промахи — по правилам USPSA"
+      "По сигналу: поразить все восемь мишеней из зоны обстрела\nПорядок на выбор стрелка, «ношоты» закрывают зоны A своих картонов",
+      "Мишени: на каждый картон два выстрела, на каждый поппер один, металл должен упасть",
+      "Счёт: Comstock, 12 выстрелов, максимум 60 очков, в зачёт лучшие 2 пробоины с картона"
     ]
   },
-  "safety": { "ru": "Металл на дистанции — очки обязательны; ствол в секторе мишеней при переходах бумага-металл" },
-  "equipment": ["карабин", "1 магазин на 12+ патронов"],
+  "safety": {
+    "ru": "Металл на дистанции — очки обязательны. «Ношот» не пробивать, ствол в секторе мишеней."
+  },
+  "equipment": [
+    "пистолет или карабин под пистолетный патрон (PCC)",
+    "1 магазин (не меньше 12 патронов)",
+    "кобура и подсумок для магазинов"
+  ],
+  "layout": {
+    "unit": "m",
+    "width": 9,
+    "depth": 10,
+    "positions": [{ "id": "P1", "x": 4.5, "y": 0.61, "label": { "ru": "зона обстрела" } }],
+    "targets": [
+      { "id": "T1", "x": 0.58, "y": 2.44, "distance": 2.44, "type": "ipsc-metric" },
+      { "id": "T2", "x": 1.34, "y": 2.44, "distance": 2.44, "type": "ipsc-metric" },
+      { "id": "NS2", "x": 1.34, "y": 2.44, "distance": 2.44, "type": "ipsc-no-shoot" },
+      { "id": "T3", "x": 2.72, "y": 9.14, "distance": 9.14, "type": "steel-popper" },
+      { "id": "T4", "x": 3.48, "y": 9.14, "distance": 9.14, "type": "steel-popper" },
+      { "id": "T5", "x": 4.24, "y": 9.14, "distance": 9.14, "type": "steel-popper" },
+      { "id": "T6", "x": 5, "y": 9.14, "distance": 9.14, "type": "steel-popper" },
+      { "id": "T7", "x": 5.14, "y": 3.66, "distance": 3.66, "type": "ipsc-metric" },
+      { "id": "NS1", "x": 5.14, "y": 3.66, "distance": 3.66, "type": "ipsc-no-shoot" },
+      { "id": "T8", "x": 6.6, "y": 2.44, "distance": 2.44, "type": "ipsc-metric" }
+    ],
+    "barriers": [
+      { "kind": "wall", "x": 3.3, "y": 1.22 },
+      { "kind": "wall", "x": 2.06, "y": 2.44 },
+      { "kind": "wall", "x": 6.94, "y": 2.44 },
+      { "kind": "wall", "x": 5.7, "y": 3.66 }
+    ],
+    "movement": [],
+    "sequence": [
+      { "action": "engage", "target": "T1", "shots": 2 },
+      { "action": "engage", "target": "T2", "shots": 2 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 },
+      { "action": "engage", "target": "T6", "shots": 1 },
+      { "action": "engage", "target": "T7", "shots": 2 },
+      { "action": "engage", "target": "T8", "shots": 2 }
+    ]
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://uspsa.org/resources/classifiers/20-03.pdf",
+        "credit": "USPSA",
+        "caption": "Схема из бланка",
+        "file": "media/uspsa/20-03-diag.webp"
+      }
+    ]
+  },
   "related": ["deja-vu-uspsa", "wish-you-were-here-uspsa"]
 }

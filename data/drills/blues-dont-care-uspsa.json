@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "id": "blues-dont-care-uspsa",
-  "name": { "ru": "Блюз Донт Кэа (USPSA 22-06)", "en": "Blues Don't Care (USPSA 22-06)" },
-  "discipline": ["carbine"],
+  "name": { "ru": "Blues Don't Care (USPSA 22-06)", "en": "Blues Don't Care (USPSA 22-06)" },
+  "discipline": ["carbine", "pistol-traumatic"],
   "source": {
     "origin": "USPSA",
     "kind": "uspsa-classifier",
@@ -12,31 +12,69 @@
   "difficulty": 2,
   "fireMode": ["live"],
   "rounds": 7,
-  "needsReview": true,
-  "distance": { "min": 8, "max": 12, "unit": "m" },
+  "distance": { "min": 4.6, "max": 9.1, "unit": "m" },
   "targets": [
     { "type": "ipsc-metric", "count": 3 },
-    { "type": "steel-popper", "count": 1 }
+    { "type": "steel-popper", "count": 1 },
+    { "type": "ipsc-no-shoot", "count": 1 }
   ],
   "parTimes": [
-    { "level": "novice", "time": 10.0 },
-    { "level": "intermediate", "time": 8.0 },
+    { "level": "novice", "time": 10 },
+    { "level": "intermediate", "time": 8 },
     { "level": "advanced", "time": 6.5 },
-    { "level": "master", "time": 5.0 }
+    { "level": "master", "time": 5 }
   ],
-  "scoring": { "type": "par-time" },
+  "scoring": { "type": "hit-factor", "points": 35 },
   "goal": {
-    "ru": "Классический спидшут: три картона и мини-поппер с задней линии зоны обстрела",
-    "en": "Classic speed shoot: three cardboards and a mini-popper from the rear fault line"
+    "ru": "Классический спидшут из бокса 3×3: три картона и мини-поппер разбросаны веером, ближний картон прикрыт сверху «ношотом». Comstock, 7 выстрелов, счёт по хит-фактору."
+  },
+  "setup": {
+    "ru": "Разметка: три картона и мини-поппер\nКартон с перевёрнутым «ношотом» (верх на 8 дюймов ниже верха мишени) прямо по оси в 4,6 м (15 ft) от бокса\nМини-поппер в 9,1 м (30 ft), в 1,5 м (5 ft) влево от оси, картон там же в 1,5 м вправо\nЕщё один картон в 7,6 м (25 ft), в 3,0 м (10 ft) влево от оси\nВерх всех мишеней на 1,5 м (5 ft)\nБокс 0,9×0,9 м (3×3 ft)\nСтарт: пятки у задней линии бокса, заряжен и в кобуре (PCC — заряжен, на предохранителе, приклад у пояса, ствол в сторону мишеней)"
   },
   "steps": {
     "ru": [
-      "Дистанция ~8–12 м (прикидка, в PDF схема без текстовых дистанций) — сверить по официальной диаграмме USPSA; 3 картона + 1 мини-поппер",
-      "Старт: пятки касаются задней линии зоны обстрела; для карабина (PCC) — заряжен, предохранитель включён, приклад у пояса, ствол в сторону мишеней",
-      "По звуковому сигналу поразить все мишени по мере доступности из зоны обстрела: по два зачётных попадания на картон, мини-поппер должен упасть",
-      "Засчитываются лучшие 2 пробоины с каждого картона и сваленный металл; штрафные и промахи — по правилам USPSA"
+      "По сигналу: поразить все мишени из бокса\nПорядок на выбор стрелка, «ношот» закрывает верх центрального картона",
+      "Мишени: на каждый картон два выстрела, на мини-поппер один, металл должен упасть",
+      "Счёт: Comstock, 7 выстрелов, максимум 35 очков, в зачёт лучшие 2 пробоины с картона"
     ]
   },
-  "safety": { "ru": "Металл на дистанции — очки обязательны; ствол в секторе мишеней при переносах бумага-металл" },
-  "equipment": ["карабин", "1 магазин на 7+ патронов"]
+  "safety": {
+    "ru": "Металл на дистанции — очки обязательны. Ствол в секторе мишеней, из бокса не выходить."
+  },
+  "equipment": [
+    "пистолет или карабин под пистолетный патрон (PCC)",
+    "1 магазин (не меньше 7 патронов)",
+    "кобура и подсумок для магазинов"
+  ],
+  "layout": {
+    "unit": "m",
+    "width": 5.5,
+    "depth": 9.5,
+    "positions": [{ "id": "P1", "x": 2.75, "y": 0.46, "label": { "ru": "бокс 3×3" } }],
+    "targets": [
+      { "id": "T1", "x": 0.3, "y": 7.62, "distance": 7.62, "type": "ipsc-metric" },
+      { "id": "T2", "x": 1.23, "y": 9.14, "distance": 9.14, "type": "steel-popper" },
+      { "id": "T3", "x": 2.75, "y": 4.57, "distance": 4.57, "type": "ipsc-metric" },
+      { "id": "NS1", "x": 2.75, "y": 4.57, "distance": 4.57, "type": "ipsc-no-shoot" },
+      { "id": "T4", "x": 4.27, "y": 9.14, "distance": 9.14, "type": "ipsc-metric" }
+    ],
+    "barriers": [],
+    "movement": [],
+    "sequence": [
+      { "action": "engage", "target": "T1", "shots": 2 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 2 },
+      { "action": "engage", "target": "T4", "shots": 2 }
+    ]
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://uspsa.org/resources/classifiers/22-06.pdf",
+        "credit": "USPSA",
+        "caption": "Схема из бланка",
+        "file": "media/uspsa/22-06-diag.webp"
+      }
+    ]
+  }
 }
