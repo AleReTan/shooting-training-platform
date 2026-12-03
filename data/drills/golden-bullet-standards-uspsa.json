@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "id": "golden-bullet-standards-uspsa",
-  "name": { "ru": "Голден Буллет Стандартс (USPSA 06-06)", "en": "Golden Bullet Standards (USPSA 06-06)" },
-  "discipline": ["carbine"],
+  "name": { "ru": "Golden Bullet Standards (USPSA 06-06)" },
+  "discipline": ["carbine", "pistol-traumatic"],
   "source": {
     "origin": "USPSA",
     "kind": "uspsa-classifier",
@@ -12,33 +12,89 @@
   "difficulty": 4,
   "fireMode": ["live"],
   "rounds": 24,
-  "needsReview": true,
-  "distance": { "min": 10, "max": 10, "unit": "m" },
+  "distance": { "min": 6.4, "max": 9.1, "unit": "m" },
   "targets": [{ "type": "ipsc-metric", "count": 6 }],
   "parTimes": [
-    { "level": "novice", "time": 40.0 },
-    { "level": "intermediate", "time": 30.0 },
+    { "level": "novice", "time": 40 },
+    { "level": "intermediate", "time": 30 },
     { "level": "advanced", "time": 24.5 },
-    { "level": "master", "time": 20.0 }
+    { "level": "master", "time": 20 }
   ],
-  "scoring": { "type": "par-time" },
+  "scoring": { "type": "hit-factor", "points": 120, "strings": 2 },
   "goal": {
-    "ru": "Шестёрка мишеней с жёстким укрытием: свободный проход с перезарядкой, затем серия с одного плеча и серия с другого",
-    "en": "Six targets with hard cover: freestyle pass with reload, then a strong-side and a weak-side string"
+    "ru": "Классифайер USPSA на 24 выстрела из одного бокса. Две серии по 12: по выстрелу в каждую из шести мишеней Metric вольным стилем, обязательная перезарядка и повтор по одному — в первой серии сильной рукой, во второй слабой (PCC — с соответствующего плеча). Счёт — Virginia Count, лучшие 4 пробоины на мишень, максимум 120 очков. Автор — NorCal Section"
   },
   "setup": {
-    "ru": "Дистанция ~10 м — сверить по официальной диаграмме USPSA; бумага на 5 футов по плечам, бокс A — 3×3 фута, на T1 и T6 жёсткое укрытие идёт по диагонали от нижнего плеча к верху наклонного среза снизу. Старт: стрелок в боксе A лицом к мишеням, руки свободно опущены; для карабина (PCC) — приклад у пояса, ствол вперёд, на предохранителе"
+    "ru": "Разметка: 6 мишеней Metric, верх на высоте плеч 1,5 м (5 футов)\nT2–T5 — в ряд на 9,1 м (30 футов), промежутки между мишенями по 0,3 м (1 фут), ряд симметрично осевой\nT1 и T6 — на 6,4 м (21 фут), внутренние края в 1,5 м (5 футов) от осевой\nна T1 и T6 жёсткое укрытие по диагонали от нижнего плеча к верху наклонного среза снизу\nбокс A 3×3 фута (0,9×0,9 м) на осевой\nСтарт: стоя в боксе A лицом к мишеням, руки свободно опущены\nпистолет заряжен и в кобуре\nPCC — приклад у пояса, ствол в сторону мишеней, карабин в обеих руках, предохранитель включён"
   },
   "steps": {
     "ru": [
-      "Серия 1: по одному выстрелу в T1–T6 свободно, обязательная перезарядка, снова T1–T6 по одному — только с сильного плеча (карабин — только правое плечо)",
-      "Серия 2: по одному в T1–T6 свободно, обязательная перезарядка, снова T1–T6 по одному — только со слабого плеча (карабин — только левое плечо)",
-      "Все выстрелы обеих серий — только из бокса A",
-      "Засчитываются лучшие 4 пробоины с каждой мишени (укрытие режет зону); лишний выстрел/лишнее попадание — по −10; пропуск обязательной перезарядки — процедурный штраф за каждый выстрел; время серий отдельно, итог — сумма"
+      "Серия 1 · вольный стиль + сильная рука: по сигналу по 1 выстрелу в T1–T6 вольным стилем\nобязательная перезарядка\nпо 1 выстрелу в T1–T6 только сильной рукой без поддержки (PCC — только с сильного плеча)",
+      "Серия 2 · вольный стиль + слабая рука: по сигналу по 1 выстрелу в T1–T6 вольным стилем\nобязательная перезарядка\nпо 1 выстрелу в T1–T6 только слабой рукой без поддержки (PCC — только со слабого плеча)",
+      "Мишени: порядок стрельбы на выбор стрелка\nвсе выстрелы — только из бокса A\nпробоины в жёстком укрытии T1 и T6 не засчитываются",
+      "Счёт: Virginia Count — в зачёт лучшие 4 пробоины на каждой мишени, максимум 120 очков\nлишний выстрел или лишнее попадание — минус 10 очков за каждое\nпропуск обязательной перезарядки — процедурная ошибка за каждый выстрел\nхит-фактор — очки, делённые на общее время двух серий"
     ]
   },
-  "safety": { "ru": "Жёсткое укрытие на крайних мишенях — не стрелять сквозь/по кромке; смена плеча — ствол в секторе мишеней" },
-  "equipment": ["карабин", "2 магазина на 12+ патронов", "подсумок для магазинов"],
-  "variants": { "ru": ["Автор — NorCal Section"] },
+  "safety": {
+    "ru": "При перезарядке и стрельбе одной рукой палец вне спуска, ствол в секторе мишеней. Свободная рука прижата к корпусу — не подставляй её под ствол"
+  },
+  "equipment": [
+    "пистолет или карабин под пистолетный патрон (PCC)",
+    "2 магазина (в каждом не меньше 12 патронов)",
+    "кобура и подсумок для магазинов"
+  ],
+  "variants": { "ru": ["Автор — NorCal Section (ревизия бланка 02.06.2006)"] },
+  "layout": {
+    "unit": "m",
+    "width": 8,
+    "depth": 9.1,
+    "positions": [{ "id": "P1", "x": 4, "y": 0, "label": { "ru": "старт · бокс A" } }],
+    "targets": [
+      { "id": "T1", "x": 2.25, "y": 6.4, "type": "ipsc-metric", "distance": 6.4 },
+      { "id": "T6", "x": 5.75, "y": 6.4, "type": "ipsc-metric", "distance": 6.4 },
+      { "id": "T2", "x": 2.1, "y": 9.1, "type": "ipsc-metric", "distance": 9.1 },
+      { "id": "T3", "x": 2.7, "y": 9.1, "type": "ipsc-metric", "distance": 9.1 },
+      { "id": "T4", "x": 5.3, "y": 9.1, "type": "ipsc-metric", "distance": 9.1 },
+      { "id": "T5", "x": 5.9, "y": 9.1, "type": "ipsc-metric", "distance": 9.1 }
+    ],
+    "sequence": [
+      { "action": "engage", "target": "T1", "shots": 1 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 },
+      { "action": "engage", "target": "T6", "shots": 1 },
+      { "action": "reload" },
+      { "action": "engage", "target": "T1", "shots": 1 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 },
+      { "action": "engage", "target": "T6", "shots": 1 },
+      { "action": "engage", "target": "T1", "shots": 1, "string": 2 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 },
+      { "action": "engage", "target": "T6", "shots": 1 },
+      { "action": "reload" },
+      { "action": "engage", "target": "T1", "shots": 1 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 },
+      { "action": "engage", "target": "T6", "shots": 1 }
+    ]
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://uspsa.org/resources/classifiers/06-06.pdf",
+        "credit": "USPSA",
+        "caption": "Схема из бланка",
+        "file": "media/uspsa/06-06-diag.webp"
+      }
+    ]
+  },
   "related": ["baseball-standards-uspsa", "riverdale-standards-uspsa"]
 }

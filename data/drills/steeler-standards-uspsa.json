@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "id": "steeler-standards-uspsa",
-  "name": { "ru": "Стилер Стендардс (USPSA 08-02)", "en": "Steeler Standards (USPSA 08-02)" },
-  "discipline": ["carbine"],
+  "name": { "ru": "Steeler Standards (USPSA 08-02)" },
+  "discipline": ["carbine", "pistol-traumatic"],
   "source": {
     "origin": "USPSA",
     "kind": "uspsa-classifier",
@@ -12,33 +12,84 @@
   "difficulty": 3,
   "fireMode": ["live"],
   "rounds": 20,
-  "needsReview": true,
-  "distance": { "min": 10, "max": 10, "unit": "m" },
+  "distance": { "min": 6.1, "max": 9.1, "unit": "m" },
   "targets": [{ "type": "ipsc-classic", "count": 4 }],
   "parTimes": [
-    { "level": "novice", "time": 30.0 },
-    { "level": "intermediate", "time": 22.0 },
-    { "level": "advanced", "time": 18.0 },
-    { "level": "master", "time": 15.0 }
+    { "level": "novice", "time": 30 },
+    { "level": "intermediate", "time": 22 },
+    { "level": "advanced", "time": 18 },
+    { "level": "master", "time": 15 }
   ],
-  "scoring": { "type": "par-time" },
+  "scoring": { "type": "hit-factor", "points": 100, "strings": 3 },
   "goal": {
-    "ru": "Стендардс из бокса: по выстрелу на мишень тремя хватами — вольный, сильное плечо, слабое плечо",
-    "en": "Box standards: one round per target in three grips — freestyle, strong, weak"
+    "ru": "Классифайер USPSA на 20 выстрелов из бокса. Три серии: в первой — по выстрелу в T1–T4 вольным стилем, перезарядка и снова вольным стилем, во второй — вольным стилем, перезарядка и сильной рукой, в третьей — только слабой рукой (PCC — с соответствующего плеча). Счёт — Virginia Count, лучшие 5 пробоин на мишень, максимум 100 очков. Автор — George Jones"
   },
   "setup": {
-    "ru": "Дистанция ~10 м — сверить по официальной диаграмме USPSA; T1/T2 на высоте 4,5 фута по верху с зазором 6 дюймов, T3/T4 на высоте 4 фута по верху, бокс 3×3 фута. Старт: в боксе, руки выше плеч; для карабина (PCC) — приклад у пояса, ствол в сторону мишеней, предохранитель включён"
+    "ru": "Разметка: 4 мишени Classic\nT1 и T2 — пара на 6,1 м (20 футов), между краями 0,15 м (6 дюймов), верх мишеней 1,4 м (4,5 фута)\nT3 и T4 — по 1,5 м (5 футов) от осевой (по внутренним краям) на 9,1 м (30 футов), верх 1,2 м (4 фута)\nбокс A 3×3 фута (0,9×0,9 м) на осевой\nСтарт: стоя в боксе A, запястья выше плеч\nпистолет заряжен и в кобуре\nPCC — приклад у пояса, ствол в сторону мишеней, карабин в обеих руках, предохранитель включён"
   },
   "steps": {
     "ru": [
-      "Серия 1: по сигналу T1–T4 по одному выстрелу вольным хватом, обязательная перезарядка, снова T1–T4 по одному вольным хватом",
-      "Серия 2: T1–T4 по одному вольным хватом, обязательная перезарядка, снова T1–T4 по одному только с сильного плеча (PCC — сильное плечо)",
-      "Серия 3: T1–T4 по одному выстрелу только со слабого плеча (PCC — слабое плечо)",
-      "Засчитываются лучшие 5 пробоин на мишень; лишний выстрел, лишнее или в штрафную пробоину — штраф за каждую"
+      "Серия 1 · вольный стиль дважды: по сигналу по 1 выстрелу в T1–T4 вольным стилем\nобязательная перезарядка\nпо 1 выстрелу в T1–T4 снова вольным стилем",
+      "Серия 2 · вольный стиль + сильная рука: по сигналу по 1 выстрелу в T1–T4 вольным стилем\nобязательная перезарядка\nпо 1 выстрелу в T1–T4 только сильной рукой без поддержки (PCC — только с сильного плеча)",
+      "Серия 3 · слабая рука: по сигналу по 1 выстрелу в T1–T4 только слабой рукой без поддержки (PCC — только со слабого плеча)",
+      "Мишени: порядок стрельбы на выбор стрелка\nвсе выстрелы — только из бокса A",
+      "Счёт: Virginia Count — в зачёт лучшие 5 пробоин на каждой мишени, максимум 100 очков\nлишний выстрел или лишнее попадание — минус 10 очков за каждое\nхит-фактор — очки, делённые на общее время трёх серий"
     ]
   },
-  "safety": { "ru": "При переносе на другое плечо ствол в сторону мишеней, палец вне спуска; все выстрелы только из бокса" },
-  "equipment": ["карабин", "2 магазина на 10+ патронов", "подсумок для магазинов"],
-  "variants": { "ru": ["Автор — Джордж Джонс"] },
+  "safety": {
+    "ru": "При перезарядке и переходе на другую руку палец вне спуска, ствол в секторе мишеней. Свободная рука прижата к корпусу — не подставляй её под ствол"
+  },
+  "equipment": [
+    "пистолет или карабин под пистолетный патрон (PCC)",
+    "2 магазина (в каждом не меньше 10 патронов)",
+    "кобура и подсумок для магазинов"
+  ],
+  "variants": { "ru": ["Автор — George Jones (бланк 01.01.2008)"] },
+  "layout": {
+    "unit": "m",
+    "width": 8,
+    "depth": 9.1,
+    "positions": [{ "id": "P1", "x": 4, "y": 0, "label": { "ru": "старт · бокс A" } }],
+    "targets": [
+      { "id": "T1", "x": 3.7, "y": 6.1, "type": "ipsc-classic", "distance": 6.1 },
+      { "id": "T2", "x": 4.3, "y": 6.1, "type": "ipsc-classic", "distance": 6.1 },
+      { "id": "T3", "x": 2.33, "y": 9.1, "type": "ipsc-classic", "distance": 9.1 },
+      { "id": "T4", "x": 5.67, "y": 9.1, "type": "ipsc-classic", "distance": 9.1 }
+    ],
+    "sequence": [
+      { "action": "engage", "target": "T1", "shots": 1 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "reload" },
+      { "action": "engage", "target": "T1", "shots": 1 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T1", "shots": 1, "string": 2 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "reload" },
+      { "action": "engage", "target": "T1", "shots": 1 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T1", "shots": 1, "string": 3 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 }
+    ]
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://uspsa.org/resources/classifiers/08-02.pdf",
+        "credit": "USPSA",
+        "caption": "Схема из бланка",
+        "file": "media/uspsa/08-02-diag.webp"
+      }
+    ]
+  },
   "related": ["baseball-standards-uspsa"]
 }
