@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "id": "fast-n-furious-uspsa",
-  "name": { "ru": "Фаст н Фьюриес (USPSA 99-42)", "en": "Fast n Furious (USPSA 99-42)" },
-  "discipline": ["carbine"],
+  "name": { "ru": "Fast'n Furious (USPSA 99-42)", "en": "Fast'n Furious" },
+  "discipline": ["carbine", "pistol-traumatic"],
   "source": {
     "origin": "USPSA",
     "kind": "uspsa-classifier",
@@ -12,34 +12,73 @@
   "difficulty": 3,
   "fireMode": ["live"],
   "rounds": 12,
-  "needsReview": true,
-  "distance": { "min": 10, "max": 10, "unit": "m" },
-  "targets": [
-    { "type": "ipsc-metric", "count": 4 },
-    { "type": "steel-popper", "count": 4 }
-  ],
+  "distance": { "min": 10.7, "max": 12.2, "unit": "m" },
+  "targets": [{ "type": "ipsc-metric", "count": 4 }, { "type": "steel-popper", "count": 4 }],
   "parTimes": [
-    { "level": "novice", "time": 16.0 },
-    { "level": "intermediate", "time": 13.0 },
+    { "level": "novice", "time": 16 },
+    { "level": "intermediate", "time": 13 },
     { "level": "advanced", "time": 10.5 },
     { "level": "master", "time": 8.5 }
   ],
-  "scoring": { "type": "par-time" },
+  "scoring": { "type": "hit-factor", "points": 60 },
   "goal": {
-    "ru": "Четыре бумаги и четыре пистолетные мишени с двух сторон баррикады, перезарядка при смене стороны",
-    "en": "Four paper and four popper targets from both sides of the barricade, reload at the side change"
+    "ru": "12 выстрелов с двух сторон баррикады: 4 бумаги и 4 поппера, обязательная перезарядка при смене стороны. Счёт Comstock, 60 очков, в зачёт лучшие 2 пробоины на бумагу. Авторы — Desert Sportsman PS с правками US Design Team."
+  },
+  "setup": {
+    "ru": "Разметка: 4 бумаги T1–T4 в линию на 12,2 м (40 ft): T2 и T3 краями в 0,6 м (2 ft) от осевой, T1 и T4 краями в 1,8 м (6 ft) от осевой\n4 поппера PP1–PP4 в линию на 10,7 м (35 ft): PP2 и PP3 краями в 1,2 м (4 ft) от осевой, PP1 и PP4 краями в 2,4 м (8 ft) от осевой\nБаррикада 0,6×1,8 м (2×6 ft) на осевой, бокс A 0,6×0,9 м (2×3 ft) вплотную к баррикаде\nБумажные мишени на высоте 152 см (5 ft) по плечам\nСтарт: стоя в боксе A лицом к баррикаде, руки свободно опущены вдоль тела, пистолет заряжен и в кобуре\nPCC: приклад у пояса, дуло касается метки на баррикаде, обе руки на карабине, предохранитель включён"
   },
   "steps": {
     "ru": [
-      "Дистанция ~10 м — сверить по официальной диаграмме USPSA; мишени на высоте 152 см по плечам; метка для PCC на высоте 90 см по центру баррикады",
-      "Старт: в боксе A лицом в сторону мишеней, руки расслабленно опущены; для карабина (PCC) — приклад у пояса, дуло касается метки, карабин в обеих руках, предохранитель включён",
-      "По стартовому сигналу с левой стороны баррикады поразить PP1, PP2, T1 и T2 (начинать можно с любой стороны, порядок сторон — зеркальный)",
-      "Обязательная перезарядка — ровно при первой смене стороны баррикады",
-      "С правой стороны поразить PP3, PP4, T3 и T4; больше перезарядок не требуется",
-      "Засчитываются лучшие 2 пробоины на бумагу; сталь засчитывается при падении; пропуск обязательной перезарядки — процедурный штраф за каждый выстрел"
+      "По сигналу: из бокса A поразить PP1, PP2, T1 и T2 — только с левой стороны баррикады\nНачинать можно с любой стороны, порядок сторон — зеркальный",
+      "Обязательная перезарядка, затем с правой стороны баррикады поразить PP3, PP4, T3 и T4, больше перезарядок не требуется\nБез обязательной перезарядки — процедурный штраф за каждый выстрел",
+      "Мишени: на бумагу засчитываются лучшие 2 пробоины, попперы — при падении",
+      "Счёт: Comstock, 60 очков, минимум 12 выстрелов"
     ]
   },
-  "safety": { "ru": "При смене стороны ствол не пересекает баррикаду, металл проверять очками и наушниками" },
-  "equipment": ["карабин", "2 магазина на 6+ патронов", "подсумок для магазинов"],
-  "variants": { "ru": ["Авторы — Desert Sportsman PS с правками US Design Team"] }
+  "safety": { "ru": "При смене стороны дуло не пересекать через баррикаду. Перезарядка — внутри бокса A." },
+  "equipment": [
+    "пистолет или карабин под пистолетный патрон (PCC)",
+    "2 магазина (в каждом не меньше 6 патронов)",
+    "кобура и подсумок для магазинов"
+  ],
+  "variants": { "ru": ["Авторы — Desert Sportsman PS с правками US Design Team"] },
+  "layout": {
+    "unit": "m",
+    "width": 8,
+    "depth": 13,
+    "positions": [{ "id": "P1", "x": 4, "y": 0.45, "label": { "ru": "старт · бокс A" } }],
+    "targets": [
+      { "id": "T1", "x": 1.9, "y": 12.2, "distance": 12.2, "type": "ipsc-metric" },
+      { "id": "T2", "x": 3.15, "y": 12.2, "distance": 12.2, "type": "ipsc-metric" },
+      { "id": "T3", "x": 4.85, "y": 12.2, "distance": 12.2, "type": "ipsc-metric" },
+      { "id": "T4", "x": 6.1, "y": 12.2, "distance": 12.2, "type": "ipsc-metric" },
+      { "id": "PP1", "x": 1.4, "y": 10.7, "distance": 10.7, "type": "steel-popper" },
+      { "id": "PP2", "x": 2.6, "y": 10.7, "distance": 10.7, "type": "steel-popper" },
+      { "id": "PP3", "x": 5.4, "y": 10.7, "distance": 10.7, "type": "steel-popper" },
+      { "id": "PP4", "x": 6.6, "y": 10.7, "distance": 10.7, "type": "steel-popper" }
+    ],
+    "barriers": [{ "kind": "barricade", "x": 4, "y": 1.8 }],
+    "movement": [],
+    "sequence": [
+      { "action": "engage", "target": "PP1", "shots": 1 },
+      { "action": "engage", "target": "PP2", "shots": 1 },
+      { "action": "engage", "target": "T1", "shots": 2 },
+      { "action": "engage", "target": "T2", "shots": 2 },
+      { "action": "reload" },
+      { "action": "engage", "target": "PP3", "shots": 1 },
+      { "action": "engage", "target": "PP4", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 2 },
+      { "action": "engage", "target": "T4", "shots": 2 }
+    ]
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://uspsa.org/resources/classifiers/99-42.pdf",
+        "credit": "USPSA",
+        "caption": "Схема из бланка",
+        "file": "media/uspsa/99-42-diag.webp"
+      }
+    ]
+  }
 }

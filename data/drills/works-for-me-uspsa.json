@@ -1,46 +1,220 @@
 {
   "schemaVersion": 1,
   "id": "works-for-me-uspsa",
-  "name": { "ru": "Воркс Фор Ми (USPSA 99-41)", "en": "Works For Me (USPSA 99-41)" },
-  "discipline": ["carbine"],
+  "name": {
+    "ru": "Works For Me (USPSA 99-41)",
+    "en": "Works For Me"
+  },
+  "discipline": [
+    "carbine",
+    "pistol-traumatic"
+  ],
   "source": {
     "origin": "USPSA",
     "kind": "uspsa-classifier",
     "url": "https://uspsa.org/resources/classifiers/99-41.pdf"
   },
-  "tags": ["reload", "cover", "transitions", "speed", "accuracy"],
+  "tags": [
+    "reload",
+    "cover",
+    "transitions",
+    "speed",
+    "accuracy"
+  ],
   "difficulty": 3,
-  "fireMode": ["live"],
+  "fireMode": [
+    "live"
+  ],
   "rounds": 12,
-  "needsReview": true,
-  "distance": { "min": 10, "max": 10, "unit": "m" },
+  "distance": {
+    "min": 7.6,
+    "max": 11.3,
+    "unit": "m"
+  },
   "targets": [
-    { "type": "ipsc-metric", "count": 5 },
-    { "type": "steel-popper", "count": 2 }
+    {
+      "type": "ipsc-metric",
+      "count": 5
+    },
+    {
+      "type": "steel-popper",
+      "count": 2
+    }
   ],
   "parTimes": [
-    { "level": "novice", "time": 16.0 },
-    { "level": "intermediate", "time": 13.0 },
-    { "level": "advanced", "time": 10.5 },
-    { "level": "master", "time": 8.5 }
+    {
+      "level": "novice",
+      "time": 16
+    },
+    {
+      "level": "intermediate",
+      "time": 13
+    },
+    {
+      "level": "advanced",
+      "time": 10.5
+    },
+    {
+      "level": "master",
+      "time": 8.5
+    }
   ],
-  "scoring": { "type": "par-time" },
+  "scoring": {
+    "type": "hit-factor",
+    "points": 60
+  },
   "goal": {
-    "ru": "Обе стороны баррикады с обязательной перезарядкой при смене стороны",
-    "en": "Both sides of the barricade with a mandatory reload on the side change"
+    "ru": "12 выстрелов с двух сторон баррикады: 5 бумаг и 2 поппера, обязательная перезарядка при смене стороны. Счёт Comstock, 60 очков, в зачёт лучшие 2 пробоины на бумагу. Автор — Joe DeSimone."
+  },
+  "setup": {
+    "ru": "Разметка: T5 на осевой, попперы PP1 и PP2 краями в 0,6 м (2 ft) от осевой — на 1,2 м (4 ft) перед линией T5 (37 ft)\nT1 и T4 краями в 2 м (6.5 ft) от осевой — линия на 8,8 м (29 ft)\nT2 и T3 краями в 1,1 м (3.5 ft) от осевой — линия на 7,6 м (25 ft)\nБаррикада 0,6×1,8 м (2×6 ft) на осевой, метки X врезаны в 15 см (6 inches) от каждого края баррикады\nБокс A 0,6×0,9 м (2×3 ft) вплотную к баррикаде\nБумажные мишени на высоте 152 см (5 ft) по плечам\nСтарт: стоя в боксе A, ладони плашмя на баррикаде и закрывают метки X, пистолет заряжен и в кобуре\nPCC: приклад у пояса, дуло касается любой из меток, карабин не прижат к плечу, обе руки на карабине, предохранитель включён"
   },
   "steps": {
     "ru": [
-      "Дистанция ~10 м — сверить по официальной диаграмме USPSA; мишени на высоте 152 см по плечам, метки X врезаны в 15 см от каждого края баррикады",
-      "Старт: в боксе A, ладони плашмя на баррикаде на метках; для карабина (PCC) — приклад у пояса, дуло касается любой метки, карабин не прижат к плечу, обе руки, предохранитель включён",
-      "По стартовому сигналу из бокса A поразить T1 и T2 — только с левой стороны баррикады",
-      "Обязательная перезарядка, затем поразить T3 и T4 — только с правой стороны баррикады",
-      "T5, PP1 и PP2 можно поразить с любой стороны, второй перезарядки не требуется",
-      "Засчитываются лучшие 2 пробоины на бумагу; сталь засчитывается при падении; пропуск обязательной перезарядки — процедурный штраф за каждый выстрел"
+      "По сигналу: из бокса A поразить T1 и T2 — только с левой стороны баррикады, затем T3 и T4 — только с правой (начинать можно с любой стороны, порядок сторон — зеркальный)\nМежду сторонами — обязательная перезарядка, без неё процедурный штраф за каждый выстрел",
+      "T5, PP1 и PP2 можно поразить с любой стороны баррикады, второй перезарядки не требуется",
+      "Мишени: на бумагу засчитываются лучшие 2 пробоины, попперы — при падении",
+      "Счёт: Comstock, 60 очков, минимум 12 выстрелов"
     ]
   },
-  "safety": { "ru": "Дуло всегда за пределами баррикады при смене стороны, перезарядка только внутри бокса" },
-  "equipment": ["карабин", "2 магазина на 6+ патронов", "подсумок для магазинов"],
-  "variants": { "ru": ["Автор — Joe DeSimone"] },
-  "related": ["can-you-count-uspsa"]
+  "safety": {
+    "ru": "При смене стороны дуло не пересекать через баррикаду. Перезарядка — внутри бокса A."
+  },
+  "equipment": [
+    "пистолет или карабин под пистолетный патрон (PCC)",
+    "2 магазина (в каждом не меньше 6 патронов)",
+    "кобура и подсумок для магазинов"
+  ],
+  "variants": {
+    "ru": [
+      "Автор — Joe DeSimone"
+    ]
+  },
+  "layout": {
+    "unit": "m",
+    "width": 8,
+    "depth": 12,
+    "positions": [
+      {
+        "id": "P1",
+        "x": 4,
+        "y": 0.45,
+        "label": {
+          "ru": "старт · бокс A"
+        }
+      }
+    ],
+    "targets": [
+      {
+        "id": "T5",
+        "x": 4,
+        "y": 11.3,
+        "distance": 11.3,
+        "type": "ipsc-metric"
+      },
+      {
+        "id": "PP1",
+        "x": 3.25,
+        "y": 10.1,
+        "distance": 10.1,
+        "type": "steel-popper"
+      },
+      {
+        "id": "PP2",
+        "x": 4.75,
+        "y": 10.1,
+        "distance": 10.1,
+        "type": "steel-popper"
+      },
+      {
+        "id": "T1",
+        "x": 1.8,
+        "y": 8.8,
+        "distance": 8.8,
+        "type": "ipsc-metric"
+      },
+      {
+        "id": "T4",
+        "x": 6.2,
+        "y": 8.8,
+        "distance": 8.8,
+        "type": "ipsc-metric"
+      },
+      {
+        "id": "T2",
+        "x": 2.7,
+        "y": 7.6,
+        "distance": 7.6,
+        "type": "ipsc-metric"
+      },
+      {
+        "id": "T3",
+        "x": 5.3,
+        "y": 7.6,
+        "distance": 7.6,
+        "type": "ipsc-metric"
+      }
+    ],
+    "barriers": [
+      {
+        "kind": "barricade",
+        "x": 4,
+        "y": 1.8
+      }
+    ],
+    "movement": [],
+    "sequence": [
+      {
+        "action": "engage",
+        "target": "T1",
+        "shots": 2
+      },
+      {
+        "action": "engage",
+        "target": "T2",
+        "shots": 2
+      },
+      {
+        "action": "reload"
+      },
+      {
+        "action": "engage",
+        "target": "T3",
+        "shots": 2
+      },
+      {
+        "action": "engage",
+        "target": "T4",
+        "shots": 2
+      },
+      {
+        "action": "engage",
+        "target": "T5",
+        "shots": 2
+      },
+      {
+        "action": "engage",
+        "target": "PP1",
+        "shots": 1
+      },
+      {
+        "action": "engage",
+        "target": "PP2",
+        "shots": 1
+      }
+    ]
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://uspsa.org/resources/classifiers/99-41.pdf",
+        "credit": "USPSA",
+        "caption": "Схема из бланка",
+        "file": "media/uspsa/99-41-diag.webp"
+      }
+    ]
+  },
+  "related": [
+    "can-you-count-uspsa"
+  ]
 }

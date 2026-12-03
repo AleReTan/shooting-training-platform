@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "id": "bang-and-clang-uspsa",
-  "name": { "ru": "Бэнг энд Клэнг (USPSA 99-62)", "en": "Bang and Clang (USPSA 99-62)" },
-  "discipline": ["carbine"],
+  "name": { "ru": "Bang and Clang (USPSA 99-62)", "en": "Bang and Clang" },
+  "discipline": ["carbine", "pistol-traumatic"],
   "source": {
     "origin": "USPSA",
     "kind": "uspsa-classifier",
@@ -12,32 +12,65 @@
   "difficulty": 2,
   "fireMode": ["live"],
   "rounds": 6,
-  "needsReview": true,
-  "distance": { "min": 10, "max": 10, "unit": "m" },
-  "targets": [
-    { "type": "ipsc-metric", "count": 1 },
-    { "type": "steel-popper", "count": 4 }
-  ],
+  "distance": { "min": 6.4, "max": 11, "unit": "m" },
+  "targets": [{ "type": "ipsc-metric", "count": 1 }, { "type": "steel-popper", "count": 4 }],
   "parTimes": [
-    { "level": "novice", "time": 8.0 },
+    { "level": "novice", "time": 8 },
     { "level": "intermediate", "time": 6.5 },
-    { "level": "advanced", "time": 5.0 },
-    { "level": "master", "time": 4.0 }
+    { "level": "advanced", "time": 5 },
+    { "level": "master", "time": 4 }
   ],
-  "scoring": { "type": "par-time" },
+  "scoring": { "type": "hit-factor", "points": 30 },
   "goal": {
-    "ru": "Быстрая шестёрка: одна бумага и четыре падающих поппера из-за стартовой позиции с руками у головы",
-    "en": "A quick six: one paper and four falling poppers from a hands-at-head start"
+    "ru": "6 выстрелов из бокса A: одна бумажная мишень и четыре падающих поппера, по одному выстрелу на цель, порядок любой. Счёт Comstock, 30 очков, на бумагу лучшие 2 пробоины. Автор — Mike Martin."
+  },
+  "setup": {
+    "ru": "Разметка: T1 на осевой на 6,4 м (21 ft) от бокса\nПопперы PP1 слева и PP3 справа на 10,1 м (33 ft), краями в 1,65 м (5 ft 5 in) от осевой\nПопперы PP2 слева и PP4 справа на 11 м (36 ft), краями в 2,1 м (6 ft 10 in) от осевой\nБокс A 0,9×0,9 м (3×3 ft) на осевой, T1 на высоте 152 см (5 ft) по плечам\nСтарт: стоя в боксе A лицом к мишеням, оба запястья выше плеч (позиция капитуляции)\nPCC: приклад у пояса, ствол в сторону мишеней, обе руки на карабине, предохранитель включён"
   },
   "steps": {
     "ru": [
-      "Дистанция ~10 м — сверить по официальной диаграмме USPSA; T1 на высоте 152 см по плечам, бокс A 90×90 см",
-      "Старт: в боксе A лицом к мишеням, оба запястья выше плеч (позиция капитуляции); для карабина (PCC) — приклад у пояса, ствол в сторону мишеней, карабин в обеих руках, предохранитель включён",
-      "По стартовому сигналу поразить T1 и PP1–PP4 — по одному выстрелу на цель, порядок любой",
-      "Засчитываются лучшие 2 пробоины на бумагу; поппер засчитывается при падении — расстреливать упавшую сталь не нужно"
+      "По сигналу: из бокса A поразить T1 и PP1–PP4, по одному выстрелу на цель, порядок любой",
+      "Мишени: на бумагу засчитываются лучшие 2 пробоины, поппер — при падении",
+      "Счёт: Comstock, 30 очков, минимум 6 выстрелов"
     ]
   },
-  "safety": { "ru": "Металл: очки и наушники обязательны, ствол не поднимать выше пулеулавливателя при переносе на ближние попперы" },
-  "equipment": ["карабин", "1 магазин на 6+ патронов"],
-  "variants": { "ru": ["Автор — Mike Martin"] }
+  "safety": { "ru": "Сталь стрелять только в очках и наушниках. По упавшей стали не стрелять." },
+  "equipment": [
+    "пистолет или карабин под пистолетный патрон (PCC)",
+    "1 магазин (в нём не меньше 6 патронов)",
+    "кобура"
+  ],
+  "variants": { "ru": ["Автор — Mike Martin"] },
+  "layout": {
+    "unit": "m",
+    "width": 6,
+    "depth": 11.5,
+    "positions": [{ "id": "P1", "x": 3, "y": 0.45, "label": { "ru": "старт · бокс A" } }],
+    "targets": [
+      { "id": "T1", "type": "ipsc-metric", "x": 3, "y": 6.4, "distance": 6.4 },
+      { "id": "PP1", "type": "steel-popper", "x": 1.2, "y": 10.1, "distance": 10.1 },
+      { "id": "PP3", "type": "steel-popper", "x": 4.8, "y": 10.1, "distance": 10.1 },
+      { "id": "PP2", "type": "steel-popper", "x": 0.8, "y": 11, "distance": 11 },
+      { "id": "PP4", "type": "steel-popper", "x": 5.2, "y": 11, "distance": 11 }
+    ],
+    "barriers": [],
+    "movement": [],
+    "sequence": [
+      { "action": "engage", "target": "T1", "shots": 2 },
+      { "action": "engage", "target": "PP1", "shots": 1 },
+      { "action": "engage", "target": "PP2", "shots": 1 },
+      { "action": "engage", "target": "PP3", "shots": 1 },
+      { "action": "engage", "target": "PP4", "shots": 1 }
+    ]
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://uspsa.org/resources/classifiers/99-62.pdf",
+        "credit": "USPSA",
+        "caption": "Схема из бланка",
+        "file": "media/uspsa/99-62-diag.webp"
+      }
+    ]
+  }
 }

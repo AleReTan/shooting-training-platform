@@ -1,44 +1,87 @@
 {
   "schemaVersion": 1,
   "id": "bookouts-boogie-uspsa",
-  "name": { "ru": "Букоутс Буги (USPSA 99-57)", "en": "Bookouts Boogie (USPSA 99-57)" },
-  "discipline": ["carbine"],
+  "name": { "ru": "Bookout's Boogie (USPSA 99-57)", "en": "Bookout's Boogie" },
+  "discipline": ["carbine", "pistol-traumatic"],
   "source": {
     "origin": "USPSA",
     "kind": "uspsa-classifier",
     "url": "https://uspsa.org/resources/classifiers/99-57.pdf"
   },
-  "tags": ["reload", "movement", "transitions", "speed", "accuracy"],
+  "tags": ["movement", "transitions", "accuracy", "speed"],
   "difficulty": 3,
   "fireMode": ["live"],
   "rounds": 12,
-  "needsReview": true,
-  "distance": { "min": 8, "max": 15, "unit": "m" },
-  "targets": [
-    { "type": "ipsc-metric", "count": 5 },
-    { "type": "steel-popper", "count": 1 }
-  ],
+  "distance": { "min": 13.7, "max": 17.4, "unit": "m" },
+  "targets": [{ "type": "ipsc-metric", "count": 4 }, { "type": "steel-popper", "count": 4 }],
   "parTimes": [
-    { "level": "novice", "time": 18.0 },
+    { "level": "novice", "time": 18 },
     { "level": "intermediate", "time": 14.5 },
-    { "level": "advanced", "time": 12.0 },
+    { "level": "advanced", "time": 12 },
     { "level": "master", "time": 9.5 }
   ],
-  "scoring": { "type": "par-time" },
+  "scoring": { "type": "hit-factor", "points": 60 },
   "goal": {
-    "ru": "Обход трёх позиций вокруг укрытий с обязательной перезарядкой между массивами",
-    "en": "A walk around three positions behind cover with a mandatory reload between arrays"
+    "ru": "12 выстрелов с выбором группы: из бокса A поразить либо четыре бумаги, либо четыре поппера, затем из бокса B оставшуюся группу. Счёт Comstock, 60 очков, на бумагу лучшие 2 пробоины, на мишенях жёсткое накрытие. Автор — Greg Bookout."
+  },
+  "setup": {
+    "ru": "Разметка: T1–T4 в линию на 14,6 м (48 ft) от бокса A: T2 и T3 краями в 2,4 м (8 ft) от осевой, T1 и T2 и T3 и T4 с зазорами по 0,6 м (2 ft)\nПопперы PP2–PP4 в линию на 17,4 м (57 ft): PP3 на осевой, PP2 и PP4 краями в 1,2 м (4 ft) от осевой\nПоппер PP1 на осевой в линии бумаги, на 14,6 м (48 ft)\nЖёсткое накрытие: на T1 и T4 линия от верха плеча до верха бедра, на T2 накрытие до краёв зоны A, на T3 до середины зоны A\nБоксы A и B по 0,9×0,9 м (3×3 ft) на осевой, бокс B в 3,7 м (12 ft) от бокса A\nБумага на высоте 152 см (5 ft) по плечам\nСтарт: стоя в боксе A лицом к мишеням, руки расслабленно опущены вдоль тела\nPCC: приклад у пояса, ствол в сторону мишеней, обе руки на карабине, предохранитель включён"
   },
   "steps": {
     "ru": [
-      "Дистанция ~8–15 м — сверить по официальной диаграмме USPSA; мишени на высоте 152 см по плечам, но-шут на T3 со смещением линии перфорации",
-      "Старт: в боксе A лицом к мишеням, руки расслабленно опущены; для карабина (PCC) — приклад у пояса, ствол в сторону мишеней, карабин в обеих руках, предохранитель включён",
-      "По стартовому сигналу из бокса A поразить T1 и T2, затем сместиться в бокс B и поразить T3 и T4",
-      "Обязательная перезарядка, затем из бокса C поразить T5 и поппер PP1",
-      "Засчитываются лучшие 2 пробоины на бумагу; сталь засчитывается при падении; пропуск перезарядки — процедурный штраф за каждый выстрел"
+      "По сигналу: из бокса A поразить только T1–T4 (по два выстрела на бумагу) или только попперы PP1–PP4 — группа на выбор стрелка",
+      "Переместиться в бокс B и поразить оставшуюся группу\nПоражённое из бокса A повторно не обстреливается",
+      "Мишени: на бумагу лучшие 2 пробоины, попперы — при падении, попадания в жёсткое накрытие не засчитываются",
+      "Счёт: Comstock, 60 очков, минимум 12 выстрелов"
     ]
   },
-  "safety": { "ru": "Перемещение между боксами со стволом в сторону мишеней, перезарядка в остановке, а не на ходу" },
-  "equipment": ["карабин", "2 магазина на 6+ патронов", "подсумок для магазинов"],
-  "variants": { "ru": ["Автор — Glenn Bookout"] }
+  "safety": { "ru": "При перемещении в бокс B ствол в сторону мишеней, палец вне спускового крючка." },
+  "equipment": [
+    "пистолет или карабин под пистолетный патрон (PCC)",
+    "1 магазин на 12 патронов или два поменьше",
+    "кобура и подсумок для магазинов"
+  ],
+  "variants": { "ru": ["Автор — Greg Bookout"] },
+  "layout": {
+    "unit": "m",
+    "width": 10,
+    "depth": 18,
+    "positions": [
+      { "id": "P1", "x": 5, "y": 0.45, "label": { "ru": "старт · бокс A" } },
+      { "id": "P2", "x": 5, "y": 4.1, "label": { "ru": "бокс B" } }
+    ],
+    "targets": [
+      { "id": "T1", "type": "ipsc-metric", "x": 1.3, "y": 14.6, "distance": 14.6 },
+      { "id": "T2", "type": "ipsc-metric", "x": 2.35, "y": 14.6, "distance": 14.6 },
+      { "id": "T3", "type": "ipsc-metric", "x": 7.65, "y": 14.6, "distance": 14.6 },
+      { "id": "T4", "type": "ipsc-metric", "x": 8.7, "y": 14.6, "distance": 14.6 },
+      { "id": "PP1", "type": "steel-popper", "x": 5, "y": 14.6, "distance": 14.6 },
+      { "id": "PP2", "type": "steel-popper", "x": 3.6, "y": 17.4, "distance": 17.4 },
+      { "id": "PP3", "type": "steel-popper", "x": 5, "y": 17.4, "distance": 17.4 },
+      { "id": "PP4", "type": "steel-popper", "x": 6.4, "y": 17.4, "distance": 17.4 }
+    ],
+    "barriers": [],
+    "movement": [{ "from": "P1", "to": "P2", "style": "advance", "distance": 3.7 }],
+    "sequence": [
+      { "action": "engage", "target": "T1", "shots": 2 },
+      { "action": "engage", "target": "T2", "shots": 2 },
+      { "action": "engage", "target": "T3", "shots": 2 },
+      { "action": "engage", "target": "T4", "shots": 2 },
+      { "action": "move", "from": "P1", "to": "P2" },
+      { "action": "engage", "target": "PP1", "shots": 1 },
+      { "action": "engage", "target": "PP2", "shots": 1 },
+      { "action": "engage", "target": "PP3", "shots": 1 },
+      { "action": "engage", "target": "PP4", "shots": 1 }
+    ]
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://uspsa.org/resources/classifiers/99-57.pdf",
+        "credit": "USPSA",
+        "caption": "Схема из бланка",
+        "file": "media/uspsa/99-57-diag.webp"
+      }
+    ]
+  }
 }

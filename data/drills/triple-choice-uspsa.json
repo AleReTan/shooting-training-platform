@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "id": "triple-choice-uspsa",
-  "name": { "ru": "Трипл Чойс (USPSA 99-47)", "en": "Triple Choice (USPSA 99-47)" },
-  "discipline": ["carbine"],
+  "name": { "ru": "Triple Choice (USPSA 99-47)", "en": "Triple Choice" },
+  "discipline": ["carbine", "pistol-traumatic"],
   "source": {
     "origin": "USPSA",
     "kind": "uspsa-classifier",
@@ -12,32 +12,77 @@
   "difficulty": 4,
   "fireMode": ["live"],
   "rounds": 15,
-  "needsReview": true,
-  "distance": { "min": 10, "max": 10, "unit": "m" },
+  "distance": { "min": 7.6, "max": 7.6, "unit": "m" },
   "targets": [{ "type": "ipsc-metric", "count": 5 }],
   "parTimes": [
-    { "level": "novice", "time": 15.0 },
-    { "level": "intermediate", "time": 12.0 },
-    { "level": "advanced", "time": 10.0 },
+    { "level": "novice", "time": 15 },
+    { "level": "intermediate", "time": 12 },
+    { "level": "advanced", "time": 10 },
     { "level": "master", "time": 7.5 }
   ],
-  "scoring": { "type": "par-time" },
+  "scoring": { "type": "hit-factor", "points": 75, "strings": 3 },
   "goal": {
-    "ru": "Пять мишеней в три захода: свободно, сильное плечо, слабое плечо",
-    "en": "Five targets in three passes: freestyle, strong shoulder, weak shoulder"
+    "ru": "15 выстрелов в трёх сериях из бокса A: по одному выстрелу в каждую из пяти мишеней — свободно, затем только сильной рукой и только слабой рукой. Счёт Virginia Count, 75 очков, в зачёт лучшие 3 пробоины на мишень. Автор — Jean Johnson, модификации US Design Team."
   },
   "setup": {
-    "ru": "Дистанция ~10 м — сверить по официальной диаграмме USPSA; T1 и T3, T2 и T5 смонтированы попарно друг над другом на одних стойках, низ T3/T4/T5 на высоте 36 см от земли; на T3 и T5 жёсткое накрытие от плеча вниз вдоль левого края зоны A до отметки на 13 см ниже верха зоны A. Старт: в боксе A (90×90 см) лицом к мишеням, руки расслабленно опущены; для карабина (PCC) — приклад у пояса, ствол в сторону мишеней, карабин в обеих руках, предохранитель включён"
+    "ru": "Разметка: 5 бумажных мишеней в линию на 7,6 м (25 ft): T4 на осевой, T3 и T5 краями в 15 см (6 inches) от краёв T4\nT1 над T3 и T2 над T5 на одних стойках: низ нижнего ряда T3/T4/T5 на высоте 36 см (14 inches), верхние мишени на 15 см (6 inches) выше нижних\nНа T3 и T5 жёсткое накрытие от линии плеч вниз до отметки на 13 см (5 inches) ниже верха зоны A\nБокс A 0,9×0,9 м (3×3 ft) на осевой\nСтарт: стоя в боксе A лицом к мишеням, руки расслабленно опущены вдоль тела, заряжен и в кобуре\nPCC: приклад у пояса, ствол в сторону мишеней, обе руки на карабине, предохранитель включён"
   },
   "steps": {
     "ru": [
-      "Серия 1: по одному выстрелу в каждую из пяти мишеней свободным хватом",
-      "Серия 2: по одному выстрелу в каждую мишень только с сильного плеча",
-      "Серия 3: по одному выстрелу в каждую мишень только со слабого плеча",
-      "Засчитываются лучшие 3 пробоины на мишень; лишний выстрел или лишнее попадание −10; попадание в накрытие не засчитывается"
+      "Серия 1 · свободно: по сигналу поразить T1–T5, только по одному выстрелу на мишень",
+      "Серия 2 · сильная рука: по сигналу поразить T1–T5 по одному выстрелу только сильной рукой\nPCC — только с сильного плеча",
+      "Серия 3 · слабая рука: по сигналу переложить оружие в слабую руку и поразить T1–T5 по одному выстрелу только слабой рукой\nPCC — только со слабого плеча, заедания можно устранять двумя руками",
+      "Мишени: в зачёт лучшие 3 пробоины на мишень, попадания в жёсткое накрытие не засчитываются",
+      "Счёт: Virginia Count, 75 очков, лишний выстрел или лишнее попадание — штраф"
     ]
   },
-  "safety": { "ru": "Перекрывающиеся стойки мишеней — контролировать направление ствола при переносе между парами, смена плеча без пересечения стволом себя" },
-  "equipment": ["карабин", "1 магазин на 15+ патронов"],
-  "variants": { "ru": ["Автор — Jean Johnson, модификации US Design Team"] }
+  "safety": { "ru": "Ствол всегда в сторону мишеней. При смене руки палец — вне спускового крючка." },
+  "equipment": [
+    "пистолет или карабин под пистолетный патрон (PCC)",
+    "1 магазин на 15 патронов или два поменьше",
+    "кобура и подсумок для магазинов"
+  ],
+  "variants": { "ru": ["Автор — Jean Johnson, модификации US Design Team"] },
+  "layout": {
+    "unit": "m",
+    "width": 4,
+    "depth": 8.5,
+    "positions": [{ "id": "P1", "x": 2, "y": 0.45, "label": { "ru": "старт · бокс A" } }],
+    "targets": [
+      { "id": "T1", "x": 1.4, "y": 7.6, "distance": 7.6, "type": "ipsc-metric" },
+      { "id": "T2", "x": 2.6, "y": 7.6, "distance": 7.6, "type": "ipsc-metric" },
+      { "id": "T3", "x": 1.4, "y": 7.6, "distance": 7.6, "type": "ipsc-metric" },
+      { "id": "T4", "x": 2, "y": 7.6, "distance": 7.6, "type": "ipsc-metric" },
+      { "id": "T5", "x": 2.6, "y": 7.6, "distance": 7.6, "type": "ipsc-metric" }
+    ],
+    "barriers": [],
+    "movement": [],
+    "sequence": [
+      { "action": "engage", "target": "T1", "shots": 1 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 },
+      { "action": "engage", "target": "T1", "shots": 1, "string": 2 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 },
+      { "action": "engage", "target": "T1", "shots": 1, "string": 3 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 }
+    ]
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://uspsa.org/resources/classifiers/99-47.pdf",
+        "credit": "USPSA",
+        "caption": "Схема из бланка",
+        "file": "media/uspsa/99-47-diag.webp"
+      }
+    ]
+  }
 }

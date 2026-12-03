@@ -1,47 +1,252 @@
 {
   "schemaVersion": 1,
   "id": "triple-play-uspsa",
-  "name": { "ru": "Трипл Плэй (USPSA 99-53)", "en": "Triple Play (USPSA 99-53)" },
-  "discipline": ["carbine"],
+  "name": {
+    "ru": "Triple Play (USPSA 99-53)",
+    "en": "Triple Play"
+  },
+  "discipline": [
+    "carbine",
+    "pistol-traumatic"
+  ],
   "source": {
     "origin": "USPSA",
     "kind": "uspsa-classifier",
     "url": "https://uspsa.org/resources/classifiers/99-53.pdf"
   },
-  "tags": ["reload", "cover", "transitions", "speed", "accuracy"],
+  "tags": [
+    "reload",
+    "cover",
+    "transitions",
+    "speed",
+    "accuracy"
+  ],
   "difficulty": 4,
-  "fireMode": ["live"],
+  "fireMode": [
+    "live"
+  ],
   "rounds": 12,
-  "needsReview": true,
-  "distance": { "min": 10, "max": 10, "unit": "m" },
+  "distance": {
+    "min": 10.4,
+    "max": 10.4,
+    "unit": "m"
+  },
   "targets": [
-    { "type": "ipsc-metric", "count": 3 },
-    { "type": "steel-popper", "count": 3 },
-    { "type": "steel-circle", "count": 3 }
+    {
+      "type": "ipsc-metric",
+      "count": 3
+    },
+    {
+      "type": "steel-popper",
+      "count": 3
+    },
+    {
+      "type": "steel-circle",
+      "count": 3
+    }
   ],
   "parTimes": [
-    { "level": "novice", "time": 21.0 },
-    { "level": "intermediate", "time": 16.5 },
-    { "level": "advanced", "time": 13.5 },
-    { "level": "master", "time": 10.5 }
+    {
+      "level": "novice",
+      "time": 21
+    },
+    {
+      "level": "intermediate",
+      "time": 16.5
+    },
+    {
+      "level": "advanced",
+      "time": 13.5
+    },
+    {
+      "level": "master",
+      "time": 10.5
+    }
   ],
-  "scoring": { "type": "par-time" },
+  "scoring": {
+    "type": "hit-factor",
+    "points": 60
+  },
   "goal": {
-    "ru": "Три тройки «бумага — поппер — пластина» с двух сторон баррикады и через порт, с двумя перезарядками",
-    "en": "Three paper-popper-plate trios from both sides of the barricade and through a port, with two reloads"
+    "ru": "12 выстрелов в трёх группах «бумага, поппер, пластина»: слева от баррикады, через порт B и справа от неё, с двумя обязательными перезарядками. Счёт Comstock, 60 очков, на бумагу лучшие 2 пробоины. Автор — Larry Smith, модификации US Design Team."
+  },
+  "setup": {
+    "ru": "Разметка: три группы на одной линии в 10,4 м (34 ft) от бокса, бумага на высоте 152 см (5 ft) по плечам и под прямым углом к стрелку\nСлева: T1, поппер PP1 и пластина P1 с зазорами по 0,3 м (1 ft), поппер PP1 в 4,9 м (16 ft) от осевой, пластина P1 ближе всех к осевой\nВ центре: T2, поппер PP2 на осевой и пластина P2 с зазорами по 0,3 м (1 ft)\nСправа: пластина P3, T3 и поппер PP3 с зазорами по 0,3 м (1 ft), левый край T3 в 4,9 м (16 ft) от осевой\nПластины 8 дюймов (20 см) на стандартных стойках, низ пластин в 0,6 м (2 ft) от земли\nБаррикада 0,6×1,8 м (2×6 ft) на осевой с портом B 30×30 см (12 in): правая сторона порта в 15 см (6 in) от правого края баррикады, низ порта в 1,2 м (4 ft) от земли\nБокс A 0,6×0,9 м (2×3 ft) вплотную к баррикаде\nСтарт: стоя в боксе A лицом к баррикаде, руки расслабленно опущены вдоль тела\nPCC: приклад у пояса, дуло касается метки, обе руки на карабине, предохранитель включён"
   },
   "steps": {
     "ru": [
-      "Дистанция ~10 м — сверить по официальной диаграмме USPSA; бумага на высоте 152 см по плечам и под прямым углом к стрелку, пластины 8 дюймов на стойках в 61 см от земли; метка для PCC на 90 см по центру баррикады",
-      "Старт: в боксе A лицом к баррикаде, руки расслабленно опущены; для карабина (PCC) — приклад у пояса, дуло касается метки, обе руки, предохранитель включён",
-      "По стартовому сигналу с левой стороны баррикады поразить T1, PP1 и P1 (порядок в массиве любой)",
-      "Обязательная перезарядка, затем через порт B поразить T2, PP2 и P2",
-      "Вторая обязательная перезарядка, затем с правой стороны поразить T3, PP3 и P3",
-      "Засчитываются лучшие 2 пробоины на бумагу; сталь засчитывается при падении; пропуск обязательной перезарядки — процедурный штраф за каждый выстрел"
+      "По сигналу: с левой стороны баррикады поразить T1, PP1 и P1, порядок в группе любой",
+      "Обязательная перезарядка, затем через порт B в баррикаде поразить T2, PP2 и P2",
+      "Вторая обязательная перезарядка, затем с правой стороны баррикады поразить T3, PP3 и P3\nБез обязательных перезарядок — процедурный штраф за каждый выстрел",
+      "Мишени: на бумагу засчитываются лучшие 2 пробоины, сталь — при падении",
+      "Счёт: Comstock, 60 очков, минимум 12 выстрелов"
     ]
   },
-  "safety": { "ru": "Стрельба через порт — дуло только в проём и в сторону пулеулавливателя; металл в очках и наушниках" },
-  "equipment": ["карабин", "3 магазина на 4+ патронов", "подсумок для магазинов"],
-  "variants": { "ru": ["Автор — Larry Smith, модификации US Design Team"] },
-  "related": ["works-for-me-uspsa"]
+  "safety": {
+    "ru": "При стрельбе через порт B дуло держать в проёме и в сторону мишеней. Сталь стрелять только в очках и наушниках."
+  },
+  "equipment": [
+    "пистолет или карабин под пистолетный патрон (PCC)",
+    "3 магазина (в каждом не меньше 4 патронов)",
+    "кобура и подсумок для магазинов"
+  ],
+  "variants": {
+    "ru": [
+      "Автор — Larry Smith, модификации US Design Team"
+    ]
+  },
+  "layout": {
+    "unit": "m",
+    "width": 14,
+    "depth": 11,
+    "positions": [
+      {
+        "id": "P1",
+        "x": 7,
+        "y": 0.45,
+        "label": {
+          "ru": "старт · бокс A"
+        }
+      }
+    ],
+    "targets": [
+      {
+        "id": "T1",
+        "type": "ipsc-metric",
+        "x": 1.4,
+        "y": 10.4,
+        "distance": 10.4
+      },
+      {
+        "id": "PP1",
+        "type": "steel-popper",
+        "x": 2.1,
+        "y": 10.4,
+        "distance": 10.4
+      },
+      {
+        "id": "P1",
+        "type": "steel-circle",
+        "x": 2.7,
+        "y": 10.4,
+        "distance": 10.4
+      },
+      {
+        "id": "T2",
+        "type": "ipsc-metric",
+        "x": 6.3,
+        "y": 10.4,
+        "distance": 10.4
+      },
+      {
+        "id": "PP2",
+        "type": "steel-popper",
+        "x": 7,
+        "y": 10.4,
+        "distance": 10.4
+      },
+      {
+        "id": "P2",
+        "type": "steel-circle",
+        "x": 7.6,
+        "y": 10.4,
+        "distance": 10.4
+      },
+      {
+        "id": "P3",
+        "type": "steel-circle",
+        "x": 11.5,
+        "y": 10.4,
+        "distance": 10.4
+      },
+      {
+        "id": "T3",
+        "type": "ipsc-metric",
+        "x": 12.1,
+        "y": 10.4,
+        "distance": 10.4
+      },
+      {
+        "id": "PP3",
+        "type": "steel-popper",
+        "x": 12.8,
+        "y": 10.4,
+        "distance": 10.4
+      }
+    ],
+    "barriers": [
+      {
+        "kind": "barricade",
+        "x": 7,
+        "y": 1.8
+      }
+    ],
+    "movement": [],
+    "sequence": [
+      {
+        "action": "engage",
+        "target": "T1",
+        "shots": 2
+      },
+      {
+        "action": "engage",
+        "target": "PP1",
+        "shots": 1
+      },
+      {
+        "action": "engage",
+        "target": "P1",
+        "shots": 1
+      },
+      {
+        "action": "reload"
+      },
+      {
+        "action": "engage",
+        "target": "T2",
+        "shots": 2
+      },
+      {
+        "action": "engage",
+        "target": "PP2",
+        "shots": 1
+      },
+      {
+        "action": "engage",
+        "target": "P2",
+        "shots": 1
+      },
+      {
+        "action": "reload"
+      },
+      {
+        "action": "engage",
+        "target": "T3",
+        "shots": 2
+      },
+      {
+        "action": "engage",
+        "target": "PP3",
+        "shots": 1
+      },
+      {
+        "action": "engage",
+        "target": "P3",
+        "shots": 1
+      }
+    ]
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://uspsa.org/resources/classifiers/99-53.pdf",
+        "credit": "USPSA",
+        "caption": "Схема из бланка",
+        "file": "media/uspsa/99-53-diag.webp"
+      }
+    ]
+  },
+  "related": [
+    "works-for-me-uspsa"
+  ]
 }
