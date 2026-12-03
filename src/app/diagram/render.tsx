@@ -39,20 +39,38 @@ export function LayoutDiagram(props: {
   const attached = (t: LayoutTargetRef): boolean =>
     layout.targets.some((s) => !isNoShoot(s) && dist(s, t) < 0.3);
 
-  // подписи мишеней одного ряда: у пары, стоящей вплотную (ближе 3 м — ширина
-  // подписи), вторая подпись уходит под мишень, иначе текст накладывается.
-  // Три зачётные мишени подряд в один ряд не ставятся (третья вернулась бы к первой)
+  // Подписи мишеней: текст по центру, ширина ~3 м схемы (у «ношота» ~1,2 м). На бланках
+  // классифайеров мишени стоят парами и четвёрками вплотную — подписи раскладываются
+  // сами: поочерёдно сверху и снизу, а когда и это занято — ярусом выше/ниже. Данные
+  // при этом хранят реальные координаты, раздвигать мишени ради подписей не нужно.
   const rowOf = (t: LayoutTargetRef): number => Math.round(t.y * 2) / 2;
-  const labelBelow = new Set<string>();
-  layout.targets
-    .filter((t) => !isNoShoot(t))
-    .sort((a, b) => rowOf(a) - rowOf(b) || a.x - b.x)
-    .forEach((t, i, all) => {
-      const prev = all[i - 1];
-      if (prev && rowOf(prev) === rowOf(t) && t.x - prev.x < 3 && !labelBelow.has(prev.id)) {
-        labelBelow.add(t.id);
+  const labelWidth = (t: LayoutTargetRef): number => (isNoShoot(t) ? 1.2 : 3);
+  const labelY = new Map<string, number>();
+  const rows = new Map<number, LayoutTargetRef[]>();
+  for (const t of layout.targets) {
+    if (isNoShoot(t) && attached(t)) continue;
+    rows.set(rowOf(t), [...(rows.get(rowOf(t)) ?? []), t]);
+  }
+  for (const row of rows.values()) {
+    const placed: { side: 'top' | 'bottom'; level: number; x: number; w: number }[] = [];
+    for (const t of [...row].sort((a, b) => a.x - b.x)) {
+      const w = labelWidth(t);
+      const top = (level: number) => py(t.y) - 14 - 14 * level;
+      const bottom = (level: number) => py(t.y) + 24 + 14 * level;
+      const fits = (side: 'top' | 'bottom', level: number) =>
+        (side === 'top' ? top(level) >= 20 : bottom(level) <= H - 4) && // сверху — не выше подписи дальней границы
+        !placed.some((p) => p.side === side && p.level === level && Math.abs(p.x - t.x) < (p.w + w) / 2);
+      let side: 'top' | 'bottom' = 'top';
+      let level = 0;
+      for (; level < 8 && !fits(side, level); level++) {
+        side = 'bottom';
+        if (fits(side, level)) break;
+        side = 'top';
       }
-    });
+      placed.push({ side, level, x: t.x, w });
+      labelY.set(t.id, side === 'top' ? top(level) : bottom(level));
+    }
+  }
 
   const shooterAt = (): { x: number; y: number } | null => {
     const move = playback?.activeMove;
@@ -146,7 +164,7 @@ export function LayoutDiagram(props: {
         const active = playback?.activeTarget === t.id;
         const isSteel = t.type.includes('steel');
         const cls = 'diagram-target' + (active ? ' diagram-target--active' : '');
-        const labelX = Math.min(Math.max(px(t.x), 30), W - 30);
+        const labelX = Math.min(Math.max(px(t.x), (labelWidth(t) / 2) * S), W - (labelWidth(t) / 2) * S);
         return (
           <g key={t.id} data-target={t.id} class={cls}>
             {layout.targets
@@ -174,14 +192,13 @@ export function LayoutDiagram(props: {
                 class="diagram-target-shape"
               />
             )}
-            <text x={labelX} y={labelBelow.has(t.id) ? py(t.y) + 24 : py(t.y) - 14} class="diagram-target-label">
+            <text x={labelX} y={labelY.get(t.id) ?? py(t.y) - 14} class="diagram-target-label">
               {t.id} · {d} м{shots > 0 ? ` · ×${shots}` : ''}
             </text>
           </g>
         );
       })}
       {layout.targets.filter((t) => isNoShoot(t) && !attached(t)).map((t) => {
-        const labelX = Math.min(Math.max(px(t.x), 30), W - 30);
         return (
           <g key={t.id} data-target={t.id} class="diagram-target diagram-target--noshoot">
             <rect
@@ -192,7 +209,7 @@ export function LayoutDiagram(props: {
               rx="2"
               class="diagram-target-shape"
             />
-            <text x={labelX} y={py(t.y) - 14} class="diagram-target-label">
+            <text x={Math.min(Math.max(px(t.x), 12), W - 12)} y={labelY.get(t.id) ?? py(t.y) - 14} class="diagram-target-label">
               {t.id}
             </text>
           </g>

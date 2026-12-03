@@ -49,14 +49,14 @@
     "depth": 6.4,
     "positions": [{ "id": "P1", "x": 4, "y": 0, "label": { "ru": "старт · бокс A" } }],
     "targets": [
-      { "id": "T1", "x": 2.2, "y": 6.4, "type": "ipsc-metric", "distance": 6.4 },
-      { "id": "NS1", "x": 2.2, "y": 6.4, "type": "ipsc-no-shoot", "distance": 6.4 },
-      { "id": "T2", "x": 2.8, "y": 6.4, "type": "ipsc-metric", "distance": 6.4 },
-      { "id": "NS2", "x": 2.8, "y": 6.4, "type": "ipsc-no-shoot", "distance": 6.4 },
-      { "id": "T3", "x": 5.2, "y": 6.4, "type": "ipsc-metric", "distance": 6.4 },
-      { "id": "NS3", "x": 5.2, "y": 6.4, "type": "ipsc-no-shoot", "distance": 6.4 },
-      { "id": "T4", "x": 5.8, "y": 6.4, "type": "ipsc-metric", "distance": 6.4 },
-      { "id": "NS4", "x": 5.8, "y": 6.4, "type": "ipsc-no-shoot", "distance": 6.4 }
+      { "id": "T1", "x": 2.37, "y": 6.4, "type": "ipsc-metric", "distance": 6.4 },
+      { "id": "NS1", "x": 2.37, "y": 6.4, "type": "ipsc-no-shoot", "distance": 6.4 },
+      { "id": "T2", "x": 3.47, "y": 6.4, "type": "ipsc-metric", "distance": 6.4 },
+      { "id": "NS2", "x": 3.47, "y": 6.4, "type": "ipsc-no-shoot", "distance": 6.4 },
+      { "id": "T3", "x": 4.53, "y": 6.4, "type": "ipsc-metric", "distance": 6.4 },
+      { "id": "NS3", "x": 4.53, "y": 6.4, "type": "ipsc-no-shoot", "distance": 6.4 },
+      { "id": "T4", "x": 5.63, "y": 6.4, "type": "ipsc-metric", "distance": 6.4 },
+      { "id": "NS4", "x": 5.63, "y": 6.4, "type": "ipsc-no-shoot", "distance": 6.4 }
     ],
     "sequence": [
       { "action": "engage", "target": "T1", "shots": 2 },

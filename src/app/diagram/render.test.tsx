@@ -175,3 +175,23 @@ test('пара мишеней вплотную: вторая подпись ух
   expect(labelY('T1')).toBe(labelY('T3'));
   expect(labelY('T2')).toBeGreaterThan(shapeTop);
 });
+
+test('четыре мишени вплотную в ряд: подписи раскладываются сами (снизу, затем ярусом), координаты не раздвигаются', () => {
+  const four: Layout = {
+    unit: 'm',
+    width: 8,
+    depth: 6.4,
+    positions: [{ id: 'P1', x: 4, y: 0 }],
+    targets: [2.6, 3.47, 4.53, 5.4].map((x, i) => ({ id: `T${i + 1}`, x, y: 6.4, type: 'ipsc-metric', distance: 6.4 })),
+  };
+  const { container } = render(<LayoutDiagram layout={four} />);
+  const y = (id: string) => Number(container.querySelector(`[data-target="${id}"] .diagram-target-label`)?.getAttribute('y'));
+  const shapeBottom = Number(container.querySelector('[data-target="T1"] .diagram-target-shape')?.getAttribute('y')) + 20;
+  // у дальней границы сверху помещается один ярус: T1 сверху, T2 снизу, T3 и T4 — ярусом ниже
+  expect(y('T1')).toBeLessThan(shapeBottom - 20);
+  expect(y('T2')).toBeGreaterThan(shapeBottom);
+  expect(y('T3')).toBeGreaterThan(y('T2') + 10);
+  expect(y('T4')).toBeGreaterThan(y('T3') + 10);
+  // подписи не выходят за нижнюю кромку схемы (высота = глубина × 20 + поля)
+  expect(y('T4')).toBeLessThanOrEqual(6.4 * 20 + 60 + 10);
+});
