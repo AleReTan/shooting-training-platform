@@ -164,7 +164,7 @@ test('пара мишеней вплотную: вторая подпись ух
     targets: [
       { id: 'T1', x: 3.8, y: 12, type: 'ipsc-metric', distance: 11 },
       { id: 'T2', x: 4.25, y: 12, type: 'ipsc-metric', distance: 11 },
-      { id: 'T3', x: 7, y: 12, type: 'ipsc-metric', distance: 11 },
+      { id: 'T3', x: 7.6, y: 12, type: 'ipsc-metric', distance: 11 }, // дальше: подписи T1 и T3 не мешают друг другу
     ],
   };
   const { container } = render(<LayoutDiagram layout={pair} />);
@@ -187,11 +187,11 @@ test('четыре мишени вплотную в ряд: подписи ра�
   const { container } = render(<LayoutDiagram layout={four} />);
   const y = (id: string) => Number(container.querySelector(`[data-target="${id}"] .diagram-target-label`)?.getAttribute('y'));
   const shapeBottom = Number(container.querySelector('[data-target="T1"] .diagram-target-shape')?.getAttribute('y')) + 20;
-  // у дальней границы сверху помещается один ярус: T1 сверху, T2 снизу, T3 и T4 — ярусом ниже
+  // сверху помещается то, что не мешает соседям: T1 и T4 сверху, T2 снизу, T3 — ярусом ниже
   expect(y('T1')).toBeLessThan(shapeBottom - 20);
   expect(y('T2')).toBeGreaterThan(shapeBottom);
   expect(y('T3')).toBeGreaterThan(y('T2') + 10);
-  expect(y('T4')).toBeGreaterThan(y('T3') + 10);
+  expect(y('T4')).toBe(y('T1')); // четвёртой хватает места сверху, рядом с первой
   // подписи не выходят за нижнюю кромку схемы (высота = глубина × 20 + поля)
   expect(y('T4')).toBeLessThanOrEqual(6.4 * 20 + 60 + 10);
 });

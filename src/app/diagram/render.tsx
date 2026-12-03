@@ -39,38 +39,63 @@ export function LayoutDiagram(props: {
   const attached = (t: LayoutTargetRef): boolean =>
     layout.targets.some((s) => !isNoShoot(s) && dist(s, t) < 0.3);
 
-  // Подписи мишеней: текст по центру, ширина ~3 м схемы (у «ношота» ~1,2 м). На бланках
-  // классифайеров мишени стоят парами и четвёрками вплотную — подписи раскладываются
-  // сами: поочерёдно сверху и снизу, а когда и это занято — ярусом выше/ниже. Данные
-  // при этом хранят реальные координаты, раздвигать мишени ради подписей не нужно.
-  const rowOf = (t: LayoutTargetRef): number => Math.round(t.y * 2) / 2;
-  const labelWidth = (t: LayoutTargetRef): number => (isNoShoot(t) ? 1.2 : 3);
-  const labelY = new Map<string, number>();
-  const rows = new Map<number, LayoutTargetRef[]>();
+  // Подписи мишеней раскладываются сами: на бланках классифайеров мишени стоят парами и
+  // четвёрками вплотную и на разных глубинах. Подпись ищет место сверху, снизу, ярусом
+  // выше/ниже — там, где её рамка не задевает другую подпись, силуэт мишени (с контуром
+  // «ношота»), укрытие с его подписью или метку позиции; свободного места нет — берёт
+  // вариант с наименьшим пересечением. Данные хранят реальные координаты.
+  interface Box {
+    x0: number;
+    y0: number;
+    x1: number;
+    y1: number;
+  }
+  // ширина текста при кегле 11 px: узкие знаки (пробел, точка, разделитель) — 3 px, прочие — 6.5
+  const textWidth = (text: string): number => [...text].reduce((s, ch) => s + (/[ ·,.]/.test(ch) ? 3 : 6.5), 0);
+  const overlap = (a: Box, b: Box): number => Math.max(0, Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)) * Math.max(0, Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0));
+  const obstacles: Box[] = [];
   for (const t of layout.targets) {
-    if (isNoShoot(t) && attached(t)) continue;
-    rows.set(rowOf(t), [...(rows.get(rowOf(t)) ?? []), t]);
+    const steel = t.type.includes('steel');
+    const outline = !isNoShoot(t) && layout.targets.some((n) => isNoShoot(n) && dist(n, t) < 0.3);
+    const hw = steel ? 9 : outline ? 11 : 7;
+    const hh = steel ? 9 : outline ? 14 : 10;
+    obstacles.push({ x0: px(t.x) - hw, y0: py(t.y) - hh, x1: px(t.x) + hw, y1: py(t.y) + hh });
   }
-  for (const row of rows.values()) {
-    const placed: { side: 'top' | 'bottom'; level: number; x: number; w: number }[] = [];
-    for (const t of [...row].sort((a, b) => a.x - b.x)) {
-      const w = labelWidth(t);
-      const top = (level: number) => py(t.y) - 14 - 14 * level;
-      const bottom = (level: number) => py(t.y) + 24 + 14 * level;
-      const fits = (side: 'top' | 'bottom', level: number) =>
-        (side === 'top' ? top(level) >= 20 : bottom(level) <= H - 4) && // сверху — не выше подписи дальней границы
-        !placed.some((p) => p.side === side && p.level === level && Math.abs(p.x - t.x) < (p.w + w) / 2);
-      let side: 'top' | 'bottom' = 'top';
-      let level = 0;
-      for (; level < 8 && !fits(side, level); level++) {
-        side = 'bottom';
-        if (fits(side, level)) break;
-        side = 'top';
+  for (const b of layout.barriers ?? []) {
+    const half = Math.max(8, textWidth(String(b.kind)) / 2); // квадрат укрытия и подпись под ним
+    obstacles.push({ x0: px(b.x) - half, y0: py(b.y) - 9, x1: px(b.x) + half, y1: py(b.y) + 25 });
+  }
+  for (const p of layout.positions) {
+    obstacles.push({ x0: px(p.x) - 9, y0: py(p.y) - 8, x1: px(p.x) + 9, y1: py(p.y) + 24 }); // кружок и метка «P1»
+  }
+  const labelY = new Map<string, number>();
+  const rowOf = (t: LayoutTargetRef): number => Math.round(t.y * 2) / 2;
+  layout.targets
+    .filter((t) => !isNoShoot(t) || !attached(t))
+    .sort((a, b) => rowOf(b) - rowOf(a) || a.x - b.x)
+    .forEach((t) => {
+      // дистанция в подписи — до 0,1 м: точное значение живёт в данных, длинная подпись ложится на соседей
+      const half = textWidth(isNoShoot(t) ? t.id : `${t.id} · ${t.distance != null ? Math.round(t.distance * 10) / 10 : '?'} м`) / 2;
+      const x0 = Math.max(2, Math.min(px(t.x) - half, W - 2 - half * 2));
+      let best: Box | undefined;
+      let bestOverlap = Infinity;
+      search: for (let level = 0; level < 10; level++) {
+        for (const y of [py(t.y) - 14 - 14 * level, py(t.y) + 24 + 14 * level]) {
+          const box: Box = { x0, y0: y - 11, x1: x0 + half * 2, y1: y + 3 };
+          // сверху — не выше подписи дальней границы (занимает верхние ~16 px); снизу — не за нижнюю кромку
+          if (box.y0 < 14 || box.y1 > H - 4) continue;
+          const score = obstacles.reduce((sum, o) => sum + overlap(box, o), 0);
+          if (score < bestOverlap) {
+            best = box;
+            bestOverlap = score;
+          }
+          if (score === 0) break search;
+        }
       }
-      placed.push({ side, level, x: t.x, w });
-      labelY.set(t.id, side === 'top' ? top(level) : bottom(level));
-    }
-  }
+      const box: Box = best ?? { x0, y0: py(t.y) - 25, x1: x0 + half * 2, y1: py(t.y) - 11 };
+      obstacles.push(box);
+      labelY.set(t.id, box.y1 - 3);
+    });
 
   const shooterAt = (): { x: number; y: number } | null => {
     const move = playback?.activeMove;
@@ -159,12 +184,14 @@ export function LayoutDiagram(props: {
           отдельный — своим контуром и короткой подписью */}
       {layout.targets.filter((t) => !isNoShoot(t)).map((t) => {
         const near = nearestPos(t);
-        const d = t.distance ?? Math.round(dist(t, near));
+        // в подписи — до 0,1 м («8,2 м»): точное значение живёт в данных, длинная подпись ложится на соседей
+        const d = t.distance != null ? Math.round(t.distance * 10) / 10 : Math.round(dist(t, near));
         const shots = playback?.shotsDone?.[t.id] ?? 0;
         const active = playback?.activeTarget === t.id;
         const isSteel = t.type.includes('steel');
         const cls = 'diagram-target' + (active ? ' diagram-target--active' : '');
-        const labelX = Math.min(Math.max(px(t.x), (labelWidth(t) / 2) * S), W - (labelWidth(t) / 2) * S);
+        const labelHalf = textWidth(`${t.id} · ${d} м`) / 2;
+        const labelX = Math.min(Math.max(px(t.x), 2 + labelHalf), W - 2 - labelHalf);
         return (
           <g key={t.id} data-target={t.id} class={cls}>
             {layout.targets
@@ -209,7 +236,7 @@ export function LayoutDiagram(props: {
               rx="2"
               class="diagram-target-shape"
             />
-            <text x={Math.min(Math.max(px(t.x), 12), W - 12)} y={labelY.get(t.id) ?? py(t.y) - 14} class="diagram-target-label">
+            <text x={Math.min(Math.max(px(t.x), 15), W - 15)} y={labelY.get(t.id) ?? py(t.y) - 14} class="diagram-target-label">
               {t.id}
             </text>
           </g>
