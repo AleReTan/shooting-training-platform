@@ -1,45 +1,89 @@
 {
   "schemaVersion": 1,
   "id": "import-shootie-finalnoe",
-  "name": {
-    "ru": "Финальное"
-  },
-  "discipline": [
-    "carbine"
-  ],
+  "name": { "ru": "Финальное" },
+  "discipline": ["carbine"],
   "source": {
     "origin": "shootie.pro · muehehehehe.gif",
     "kind": "forum",
     "url": "https://shootie.pro/stages/97"
   },
-  "tags": [],
+  "tags": ["movement", "transitions"],
   "difficulty": 2,
-  "fireMode": [
-    "live"
-  ],
+  "fireMode": ["live"],
   "rounds": 30,
-  "distance": {
-    "min": 5,
-    "max": 5,
-    "unit": "m"
-  },
-  "targets": [
-    {
-      "type": "ipsc-metric",
-      "count": 1
-    }
-  ],
-  "scoring": {
-    "type": "none"
-  },
-  "goal": {
-    "ru": "Финальное"
+  "distance": { "min": 2, "max": 5, "unit": "m" },
+  "targets": [{ "type": "ipsc-metric", "count": 1 }, { "type": "ipsc-classic", "count": 8 }],
+  "scoring": { "type": "hit-factor", "points": 150 },
+  "goal": { "ru": "Пройти комнату по трём позициям и поразить все девять мишеней." },
+  "setup": {
+    "ru": "Мишенная обстановка: комната с тремя позициями: порт у задней стены слева, квадрат в середине комнаты у перегородки, порт у задней стены справа.\nБольшая метрическая мишень №7 и две маленькие №8, №9 прямо по курсу от левого порта, ~2–3 м.\nЧетыре маленькие картонные мишени №3, №4, №5, №6 у правого края комнаты (на схеме частично за кадром), от среднего квадрата ~2 м.\nМишени №1 и №2 справа, ~2 м от правого порта.\nПорядок мишеней автор не задан, расстановка по схеме планировщика."
   },
   "steps": {
     "ru": [
-      "Картиночка"
+      "Старт: стрелок расслабленно стоит в порту перед окном с мишенями №7–9 (левый порт), положение оружия №1, в оружии максимум 11 патронов, остальные магазины без ограничений.",
+      "По сигналу: поразить мишени №7–9, затем перезарядка и перемещение в средний квадрат, мишени №3–6, перезарядка и перемещение в правый порт, мишени №1 и №2.\nПорядок зон и число выстрелов автор не задаёт — это один из возможных вариантов: большая №7 — шесть выстрелов, остальные по три, зоны от ближней к дальней, перезарядки из-за лимита в 11 патронов в оружии.",
+      "Счёт: хит-фактор, все 30 выстрелов по девяти мишеням."
     ]
   },
-  "equipment": [],
-  "needsReview": true
+  "safety": {
+    "ru": "На перемещениях между позициями палец вне спуска, ствол направлен в сектор к мишеням."
+  },
+  "equipment": ["карабин", "2+ магазина (в оружии не больше 11 патронов)"],
+  "variants": { "ru": ["Автор этапа — muehehehehe.gif (shootie.pro)"] },
+  "layout": {
+    "unit": "m",
+    "width": 7,
+    "depth": 5,
+    "positions": [
+      { "id": "P1", "x": 1.1, "y": 0.2, "label": "порт с мишенями №7–9, слева (старт)" },
+      { "id": "P2", "x": 4.2, "y": 0.9, "label": "квадрат в середине комнаты, у перегородки" },
+      { "id": "P3", "x": 5.3, "y": 0.2, "label": "порт справа" }
+    ],
+    "targets": [
+      { "id": "T7", "x": 1.1, "y": 3, "type": "ipsc-metric", "distance": 2.8 },
+      { "id": "T8", "x": 0.8, "y": 2.3, "type": "ipsc-classic", "distance": 2.1 },
+      { "id": "T9", "x": 1.4, "y": 2.3, "type": "ipsc-classic", "distance": 2.1 },
+      { "id": "T4", "x": 5.9, "y": 1.2, "type": "ipsc-classic", "distance": 2.1 },
+      { "id": "T5", "x": 6.2, "y": 1.2, "type": "ipsc-classic", "distance": 2.4 },
+      { "id": "T3", "x": 5.9, "y": 0.8, "type": "ipsc-classic", "distance": 2 },
+      { "id": "T6", "x": 6.2, "y": 0.8, "type": "ipsc-classic", "distance": 2.4 },
+      { "id": "T1", "x": 5.2, "y": 2.4, "type": "ipsc-classic", "distance": 1.8 },
+      { "id": "T2", "x": 5.5, "y": 2.4, "type": "ipsc-classic", "distance": 2 }
+    ],
+    "barriers": [
+      { "x": 0.4, "y": 0.25, "kind": "wall" },
+      { "x": 3.5, "y": 0.25, "kind": "wall" },
+      { "x": 2, "y": 1.1, "kind": "wall" },
+      { "x": 4.6, "y": 1.5, "kind": "wall" }
+    ],
+    "movement": [{ "from": "P1", "to": "P2" }, { "from": "P2", "to": "P3" }],
+    "sequence": [
+      { "action": "engage", "target": "T7", "shots": 6 },
+      { "action": "engage", "target": "T8", "shots": 3 },
+      { "action": "engage", "target": "T9", "shots": 2 },
+      { "action": "reload" },
+      { "action": "engage", "target": "T9", "shots": 1 },
+      { "action": "move", "from": "P1", "to": "P2" },
+      { "action": "engage", "target": "T3", "shots": 3 },
+      { "action": "engage", "target": "T4", "shots": 3 },
+      { "action": "engage", "target": "T5", "shots": 3 },
+      { "action": "reload" },
+      { "action": "engage", "target": "T6", "shots": 3 },
+      { "action": "move", "from": "P2", "to": "P3" },
+      { "action": "move", "from": "P2", "to": "P3" },
+      { "action": "engage", "target": "T1", "shots": 3 },
+      { "action": "engage", "target": "T2", "shots": 3 }
+    ]
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://shootie.pro/stages/97",
+        "credit": "muehehehehe.gif",
+        "caption": "Мишенная обстановка (планировщик автора)",
+        "file": "media/shootie/97-2.webp"
+      }
+    ]
+  }
 }

@@ -1,47 +1,78 @@
 {
   "schemaVersion": 1,
   "id": "import-shootie-gongovichi",
-  "name": {
-    "ru": "Гонговичи"
-  },
-  "discipline": [
-    "carbine"
-  ],
+  "name": { "ru": "Гонговичи" },
+  "discipline": ["carbine"],
   "source": {
     "origin": "shootie.pro · muehehehehe.gif",
     "kind": "forum",
     "url": "https://shootie.pro/stages/94"
   },
-  "tags": [
-    "precision-long"
-  ],
+  "tags": ["precision-long", "movement"],
   "difficulty": 2,
-  "fireMode": [
-    "live"
-  ],
+  "fireMode": ["live"],
   "rounds": 8,
-  "distance": {
-    "min": 40,
-    "max": 40,
-    "unit": "m"
-  },
-  "targets": [
-    {
-      "type": "ipsc-metric",
-      "count": 1
-    }
-  ],
-  "scoring": {
-    "type": "none"
-  },
+  "distance": { "min": 40, "max": 50, "unit": "m" },
+  "targets": [{ "type": "steel-circle", "count": 8 }],
+  "scoring": { "type": "hit-factor", "points": 40 },
   "goal": {
-    "ru": "Гонговичи"
+    "ru": "Восемь точных выстрелов по дальним гонгам: пара на 40 м из левого порта, пара за стенкой на 50 м, затем правый порт и четыре гонга напротив."
+  },
+  "setup": {
+    "ru": "Мишенная обстановка: стрелок стоит в левом порту перед стенкой с окошком.\nДва гонга прямо напротив порта, 40 м.\nДва гонга глубже за стенкой, 50 м, стрельба с использованием стенки как укрытия.\nИз правого порта напротив четыре гонга: пара ближе и пара в глубине.\nДистанции 40 и 50 м автор задаёт для левого порта; гонги правого порта не детализированы — пары «ближе/дальше» взяты со схемы планировщика."
   },
   "steps": {
     "ru": [
-      "Картиночка"
+      "Старт: в левом порту перед стенкой с окошком, оружие в положении №1.",
+      "По сигналу: по одному выстрелу в два гонга на 40 метрах напротив.\nЗатем поразить гонги на 50 метрах, используя стенку как укрытие.\nПереместиться в правый порт и сделать по одному выстрелу в гонги напротив себя.",
+      "Счёт: хит-фактор, все 8 выстрелов — по одному в каждый гонг."
     ]
   },
-  "equipment": [],
-  "needsReview": true
+  "safety": {
+    "ru": "Дальняя стрельба только по установленным гонгам, ствол в секторе, при перемещении в правый порт палец вне спуска."
+  },
+  "equipment": ["карабин"],
+  "variants": { "ru": ["Автор этапа — muehehehehe.gif (shootie.pro)"] },
+  "layout": {
+    "unit": "m",
+    "width": 26,
+    "depth": 52,
+    "positions": [
+      { "id": "P1", "x": 6, "y": 0.5, "label": "левый порт перед стенкой с окошком (старт)" },
+      { "id": "P2", "x": 16, "y": 0.5, "label": "правый порт" }
+    ],
+    "targets": [
+      { "id": "T8", "x": 3.5, "y": 40, "type": "steel-circle", "distance": 40 },
+      { "id": "T9", "x": 6.5, "y": 40, "type": "steel-circle", "distance": 40 },
+      { "id": "L1", "x": 0, "y": 50, "type": "steel-circle", "distance": 50.6 },
+      { "id": "L2", "x": 3, "y": 50, "type": "steel-circle", "distance": 50.1 },
+      { "id": "T1", "x": 14.5, "y": 40, "type": "steel-circle", "distance": 40 },
+      { "id": "T2", "x": 17, "y": 40, "type": "steel-circle", "distance": 40.4 },
+      { "id": "R1", "x": 14.5, "y": 50, "type": "steel-circle", "distance": 50.1 },
+      { "id": "R2", "x": 17.5, "y": 50, "type": "steel-circle", "distance": 50.5 }
+    ],
+    "barriers": [{ "x": 8, "y": 40, "kind": "wall" }],
+    "movement": [{ "from": "P1", "to": "P2" }],
+    "sequence": [
+      { "action": "engage", "target": "T8", "shots": 1 },
+      { "action": "engage", "target": "T9", "shots": 1 },
+      { "action": "engage", "target": "L1", "shots": 1 },
+      { "action": "engage", "target": "L2", "shots": 1 },
+      { "action": "move", "from": "P1", "to": "P2" },
+      { "action": "engage", "target": "T1", "shots": 1 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "R1", "shots": 1 },
+      { "action": "engage", "target": "R2", "shots": 1 }
+    ]
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://shootie.pro/stages/94",
+        "credit": "muehehehehe.gif",
+        "caption": "Мишенная обстановка (планировщик автора)",
+        "file": "media/shootie/94-2.webp"
+      }
+    ]
+  }
 }

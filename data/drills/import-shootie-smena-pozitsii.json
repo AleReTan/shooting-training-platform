@@ -1,49 +1,80 @@
 {
   "schemaVersion": 1,
   "id": "import-shootie-smena-pozitsii",
-  "name": {
-    "ru": "Смена позиции"
-  },
-  "discipline": [
-    "carbine",
-    "pistol-traumatic"
-  ],
+  "name": { "ru": "Смена позиции" },
+  "discipline": ["carbine", "pistol-traumatic"],
   "source": {
     "origin": "shootie.pro · muehehehehe.gif",
     "kind": "forum",
     "url": "https://shootie.pro/stages/93"
   },
-  "tags": [
-    "positions",
-    "movement"
-  ],
+  "tags": ["positions", "movement"],
   "difficulty": 2,
-  "fireMode": [
-    "live"
-  ],
+  "fireMode": ["live"],
   "rounds": 12,
-  "distance": {
-    "min": 5,
-    "max": 5,
-    "unit": "m"
-  },
-  "targets": [
-    {
-      "type": "ipsc-metric",
-      "count": 1
-    }
-  ],
-  "scoring": {
-    "type": "none"
-  },
+  "distance": { "min": 5, "max": 5, "unit": "m" },
+  "targets": [{ "type": "ipsc-metric", "count": 6 }],
+  "scoring": { "type": "hit-factor", "points": 60 },
   "goal": {
-    "ru": "Смена позиции"
+    "ru": "Поразить четыре картонные мишени через окошко из стартового порта и две картонные мишени напротив соседнего порта, по два выстрела в каждую."
+  },
+  "setup": {
+    "ru": "Мишенная обстановка: 6 картонных мишеней, две стенки с портами и окошком-декорацией.\nСтартовый порт у стенки с окошком в центре: за окошком справа четыре картонные мишени двумя парами (дальняя пара №4 и №5, ближняя №3 и №6).\nСоседний порт в передней стенке правее: напротив него две картонные мишени на 5 м (№1 и №2).\nОстальные картонные мишени на плане автора не задействованы (затемнены).\nСтрелок стоит в стартовом порту перед стенкой с окошком, оружие в положении №2 (магазин в оружии, патронник пуст)."
   },
   "steps": {
     "ru": [
-      "Картиночка"
+      "Старт: в порту перед стенкой с окошком, оружие в положении №2 (магазин в оружии, патронник пуст).",
+      "По сигналу:\nпоражает четыре картонные мишени за окошком, по два выстрела в каждую;\nперемещается в соседний порт;\nпоражает две картонные мишени напротив, по два выстрела в каждую.",
+      "Счёт: хит-фактор, 12 выстрелов, суммарные очки 60 (выстрел × 5)."
     ]
   },
-  "equipment": [],
-  "needsReview": true
+  "safety": {
+    "ru": "Ствол в секторе, палец вне спуска на перемещении между портами. Стрельба только через окошко и из порта, стволом стенку не перекрывать."
+  },
+  "equipment": ["пистолет или карабин (магазин в оружии, патронник пуст)"],
+  "variants": { "ru": ["Автор этапа — muehehehehe.gif (shootie.pro)"] },
+  "layout": {
+    "unit": "m",
+    "width": 12,
+    "depth": 10,
+    "positions": [
+      { "id": "P1", "x": 7.3, "y": 2.3, "label": { "ru": "стартовый порт у стенки с окошком" } },
+      { "id": "P2", "x": 10, "y": 0, "label": { "ru": "соседний порт в передней стенке" } }
+    ],
+    "targets": [
+      { "id": "T3", "x": 10.9, "y": 2, "type": "ipsc-metric", "distance": 4 },
+      { "id": "T4", "x": 10.9, "y": 2.6, "type": "ipsc-metric", "distance": 4 },
+      { "id": "T5", "x": 11.6, "y": 2.6, "type": "ipsc-metric", "distance": 4 },
+      { "id": "T6", "x": 11.6, "y": 2, "type": "ipsc-metric", "distance": 4 },
+      { "id": "T1", "x": 9.8, "y": 4.7, "type": "ipsc-metric", "distance": 5 },
+      { "id": "T2", "x": 10.4, "y": 4.7, "type": "ipsc-metric", "distance": 5 }
+    ],
+    "barriers": [
+      { "x": 8.4, "y": 5, "kind": "wall" },
+      { "x": 8.4, "y": 1.2, "kind": "wall" },
+      { "x": 4.1, "y": 2.5, "kind": "wall" },
+      { "x": 3, "y": 0.5, "kind": "wall" },
+      { "x": 9, "y": 0.5, "kind": "wall" }
+    ],
+    "movement": [{ "from": "P1", "to": "P2", "style": "run" }],
+    "sequence": [
+      { "action": "engage", "target": "T4", "shots": 2 },
+      { "action": "engage", "target": "T5", "shots": 2 },
+      { "action": "engage", "target": "T3", "shots": 2 },
+      { "action": "engage", "target": "T6", "shots": 2 },
+      { "action": "move", "from": "P1", "to": "P2" },
+      { "action": "engage", "target": "T1", "shots": 2 },
+      { "action": "engage", "target": "T2", "shots": 2 }
+    ]
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://shootie.pro/stages/93",
+        "credit": "muehehehehe.gif",
+        "caption": "Мишенная обстановка (планировщик автора)",
+        "file": "media/shootie/93-2.webp"
+      }
+    ]
+  }
 }

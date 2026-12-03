@@ -1,48 +1,68 @@
 {
   "schemaVersion": 1,
   "id": "import-shootie-blizhnie-dalnie",
-  "name": {
-    "ru": "Ближние/Дальние"
-  },
-  "discipline": [
-    "carbine"
-  ],
+  "name": { "ru": "Ближние/Дальние" },
+  "discipline": ["carbine"],
   "source": {
     "origin": "shootie.pro · muehehehehe.gif",
     "kind": "forum",
     "url": "https://shootie.pro/stages/92"
   },
-  "tags": [
-    "transitions",
-    "accuracy"
-  ],
+  "tags": ["transitions", "accuracy"],
   "difficulty": 2,
-  "fireMode": [
-    "live"
-  ],
+  "fireMode": ["live"],
   "rounds": 6,
-  "distance": {
-    "min": 5,
-    "max": 5,
-    "unit": "m"
-  },
-  "targets": [
-    {
-      "type": "ipsc-metric",
-      "count": 1
-    }
-  ],
-  "scoring": {
-    "type": "none"
-  },
+  "distance": { "min": 2, "max": 5, "unit": "m" },
+  "targets": [{ "type": "ipsc-classic", "count": 2 }, { "type": "steel-circle", "count": 2 }],
+  "scoring": { "type": "hit-factor", "points": 30 },
   "goal": {
-    "ru": "Ближние/Дальние"
+    "ru": "Два выстрела в каждую из двух ближних картонных мишеней и по одному в каждый дальний гонг."
+  },
+  "setup": {
+    "ru": "Мишенная обстановка: стрелок стоит в порту у задней стены, справа, стрельба в комнату.\nДве картонные мишени прямо по курсу, ~2 м (ближние).\nДва гонга у левой стены комнаты, ~4.5–5 м (дальние).\nУ левой стены на схеме автора видна ещё одна большая стальная мишень, в тексте она не упомянута."
   },
   "steps": {
     "ru": [
-      "Картиночка"
+      "Старт: положение оружия №1, стрелок в порту у задней стены справа.",
+      "По сигналу: поразить две картонные мишени.\nЗатем по одному выстрелу в каждый гонг.",
+      "Счёт: хит-фактор, картон и гонги, все 6 выстрелов."
     ]
   },
-  "equipment": [],
-  "needsReview": true
+  "safety": { "ru": "Ствол в секторе, на переходах между ближними и дальними мишенями палец вне спуска." },
+  "equipment": ["карабин"],
+  "variants": { "ru": ["Автор этапа — muehehehehe.gif (shootie.pro)"] },
+  "layout": {
+    "unit": "m",
+    "width": 7,
+    "depth": 5,
+    "positions": [{ "id": "P1", "x": 5.3, "y": 0.2, "label": "в порту у задней стены, справа" }],
+    "targets": [
+      { "id": "T1", "x": 5.2, "y": 2.4, "type": "ipsc-classic", "distance": 2.2 },
+      { "id": "T2", "x": 5.5, "y": 2.4, "type": "ipsc-classic", "distance": 2.2 },
+      { "id": "T8", "x": 0.8, "y": 2.3, "type": "steel-circle", "distance": 5 },
+      { "id": "T9", "x": 1.4, "y": 2.3, "type": "steel-circle", "distance": 4.5 }
+    ],
+    "barriers": [
+      { "x": 0.4, "y": 0.25, "kind": "wall" },
+      { "x": 4.2, "y": 0.25, "kind": "wall" },
+      { "x": 2, "y": 1.1, "kind": "wall" }
+    ],
+    "movement": [],
+    "sequence": [
+      { "action": "engage", "target": "T1", "shots": 2 },
+      { "action": "engage", "target": "T2", "shots": 2 },
+      { "action": "engage", "target": "T8", "shots": 1 },
+      { "action": "engage", "target": "T9", "shots": 1 }
+    ]
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://shootie.pro/stages/92",
+        "credit": "muehehehehe.gif",
+        "caption": "Мишенная обстановка (планировщик автора)",
+        "file": "media/shootie/92-2.webp"
+      }
+    ]
+  }
 }

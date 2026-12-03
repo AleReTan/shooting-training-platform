@@ -1,50 +1,110 @@
 {
   "schemaVersion": 1,
   "id": "import-shootie-bolshaya-drillnya",
-  "name": {
-    "ru": "Большая дрилльня"
-  },
-  "discipline": [
-    "carbine",
-    "pistol-traumatic"
-  ],
-  "source": {
-    "origin": "shootie.pro · Травма",
-    "kind": "forum",
-    "url": "https://shootie.pro/stages/398"
-  },
-  "tags": [
-    "recoil-control",
-    "speed",
-    "reload"
-  ],
+  "name": { "ru": "Большая дрилльня" },
+  "discipline": ["carbine", "pistol-traumatic"],
+  "source": { "origin": "shootie.pro · Травма", "kind": "forum", "url": "https://shootie.pro/stages/398" },
+  "tags": ["recoil-control", "speed", "reload"],
   "difficulty": 3,
-  "fireMode": [
-    "live"
-  ],
+  "fireMode": ["live"],
+  "needsReview": true,
   "rounds": 56,
-  "distance": {
-    "min": 10,
-    "max": 10,
-    "unit": "m"
-  },
+  "distance": { "min": 3, "max": 10, "unit": "m" },
   "targets": [
-    {
-      "type": "ipsc-metric",
-      "count": 1
-    }
+    { "type": "ipsc-metric", "count": 13 },
+    { "type": "steel-popper", "count": 2 },
+    { "type": "ipsc-no-shoot", "count": 4 }
   ],
-  "scoring": {
-    "type": "none"
-  },
+  "scoring": { "type": "hit-factor", "points": 280 },
   "goal": {
-    "ru": "Большая дрилльня"
+    "ru": "Большая дрилльня: перемещаясь между квадратами комнаты, поразить все мишени и попперы, не задевая штрафных."
+  },
+  "setup": {
+    "ru": "Мишенная обстановка: комната ~16×10 м, шесть красных квадратов: слева, у синих бочек, по центру у линии, в глубине по центру, справа в середине комнаты и справа у чёрных бочек.\n13 метрических мишеней тремя группами: левая в углу ~4–5 м, дальняя слева и в глубине по центру ~5 м, центральный ряд из пяти в линию ~5.5–7.5 м от переднего квадрата.\nДва поппера правее центрального ряда, ~7 м от переднего квадрата.\nШтрафные: на левой мишени угловой группы, на двух в центральном ряду и отдельный круглый штрафной на стойке за передним центральным квадратом.\nЧёрные и синяя бочки как укрытия.\nТекста автора нет, расстановка снята с 3D-скриншота площадки, число мишеней приблизительное."
   },
   "steps": {
     "ru": [
-      "Большая дрилльня"
+      "Старт: в квадрате слева, оружие заряжено (пистолет или карабин).",
+      "По сигналу: снять угловую группу, рывком на центральный квадрат — центральный ряд, затем в глубину и направо, добирая дальние мишени и попперы.\nПо мере необходимости перезарядки.\nПорядок и распределение выстрелов автором не заданы — это один из возможных вариантов: по 4 выстрела на картонную мишень, по 2 на поппер.",
+      "Счёт: хит-фактор, попадание в штрафную — штраф."
     ]
   },
-  "equipment": [],
-  "needsReview": true
+  "safety": {
+    "ru": "На перемещениях между квадратами ствол в секторе, палец вне спуска, на перезарядках ствол в секторе."
+  },
+  "equipment": ["пистолет или карабин", "3+ магазина"],
+  "variants": { "ru": ["Автор этапа — Травма (shootie.pro)"] },
+  "layout": {
+    "unit": "m",
+    "width": 16,
+    "depth": 11,
+    "positions": [
+      { "id": "P1", "x": 2.2, "y": 4.4, "label": "квадрат слева" },
+      { "id": "P2", "x": 8.1, "y": 0.2, "label": "квадрат по центру у линии" },
+      { "id": "P3", "x": 8.4, "y": 7.1, "label": "квадрат в глубине по центру" },
+      { "id": "P4", "x": 14.5, "y": 2.7, "label": "квадрат справа, у чёрных бочек" },
+      { "id": "P5", "x": 3.2, "y": 6, "label": "квадрат у синих бочек" },
+      { "id": "P6", "x": 11.2, "y": 6.5, "label": "квадрат справа в середине комнаты" }
+    ],
+    "targets": [
+      { "id": "T1", "x": 1.6, "y": 8.3, "type": "ipsc-metric", "distance": 3.9 },
+      { "id": "T2", "x": 2, "y": 8, "type": "ipsc-metric", "distance": 3.7 },
+      { "id": "T3", "x": 2.4, "y": 8.4, "type": "ipsc-metric", "distance": 4 },
+      { "id": "T4", "x": 2.7, "y": 9.6, "type": "ipsc-metric", "distance": 5.2 },
+      { "id": "T5", "x": 3.1, "y": 9.6, "type": "ipsc-metric", "distance": 4.9 },
+      { "id": "T6", "x": 3.5, "y": 9.7, "type": "ipsc-metric", "distance": 4.7 },
+      { "id": "T7", "x": 6, "y": 9.6, "type": "ipsc-metric", "distance": 3.5 },
+      { "id": "T8", "x": 6.5, "y": 9.5, "type": "ipsc-metric", "distance": 3 },
+      { "id": "T9", "x": 4.5, "y": 6.4, "type": "ipsc-metric", "distance": 7.3 },
+      { "id": "T10", "x": 4.9, "y": 6.3, "type": "ipsc-metric", "distance": 6.8 },
+      { "id": "T11", "x": 5.2, "y": 6.3, "type": "ipsc-metric", "distance": 6.3 },
+      { "id": "T12", "x": 5.5, "y": 6.2, "type": "ipsc-metric", "distance": 5.9 },
+      { "id": "T13", "x": 5.8, "y": 6.3, "type": "ipsc-metric", "distance": 5.5 },
+      { "id": "T14", "x": 6.6, "y": 6.9, "type": "steel-popper", "distance": 8.9 },
+      { "id": "T15", "x": 6.9, "y": 6.8, "type": "steel-popper", "distance": 9 },
+      { "id": "NS1", "x": 1.6, "y": 8.3, "type": "ipsc-no-shoot", "distance": 3.9 },
+      { "id": "NS2", "x": 5.2, "y": 6.3, "type": "ipsc-no-shoot", "distance": 6.3 },
+      { "id": "NS3", "x": 5.8, "y": 6.3, "type": "ipsc-no-shoot", "distance": 5.5 },
+      { "id": "NS4", "x": 8, "y": 2.5, "type": "ipsc-no-shoot", "distance": 2.6 }
+    ],
+    "barriers": [
+      { "x": 1.3, "y": 8, "kind": "barrel" },
+      { "x": 2.9, "y": 7.6, "kind": "barrel" },
+      { "x": 6.3, "y": 9.9, "kind": "barrel" },
+      { "x": 13.4, "y": 3.8, "kind": "barrel" }
+    ],
+    "movement": [{ "from": "P1", "to": "P2" }, { "from": "P2", "to": "P3" }, { "from": "P3", "to": "P4" }],
+    "sequence": [
+      { "action": "engage", "target": "T1", "shots": 4 },
+      { "action": "engage", "target": "T2", "shots": 4 },
+      { "action": "engage", "target": "T3", "shots": 4 },
+      { "action": "engage", "target": "T4", "shots": 4 },
+      { "action": "engage", "target": "T5", "shots": 4 },
+      { "action": "engage", "target": "T6", "shots": 4 },
+      { "action": "reload" },
+      { "action": "move", "from": "P1", "to": "P2" },
+      { "action": "engage", "target": "T9", "shots": 4 },
+      { "action": "engage", "target": "T10", "shots": 4 },
+      { "action": "engage", "target": "T11", "shots": 4 },
+      { "action": "engage", "target": "T12", "shots": 4 },
+      { "action": "engage", "target": "T13", "shots": 4 },
+      { "action": "reload" },
+      { "action": "move", "from": "P2", "to": "P3" },
+      { "action": "engage", "target": "T7", "shots": 4 },
+      { "action": "engage", "target": "T8", "shots": 4 },
+      { "action": "move", "from": "P3", "to": "P4" },
+      { "action": "engage", "target": "T14", "shots": 2 },
+      { "action": "engage", "target": "T15", "shots": 2 }
+    ]
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://shootie.pro/stages/398",
+        "credit": "Травма",
+        "caption": "Фото этапа (автор)",
+        "file": "media/shootie/398-1.webp"
+      }
+    ]
+  }
 }

@@ -1,50 +1,106 @@
 {
   "schemaVersion": 1,
   "id": "import-shootie-perebezhka-s-perekhodom",
-  "name": {
-    "ru": "Перебежка с переходом"
-  },
-  "discipline": [
-    "carbine",
-    "pistol-traumatic",
-    "shotgun"
-  ],
-  "source": {
-    "origin": "shootie.pro · Травма",
-    "kind": "forum",
-    "url": "https://shootie.pro/stages/101"
-  },
-  "tags": [
-    "movement",
-    "transitions"
-  ],
+  "name": { "ru": "Перебежка с переходом" },
+  "discipline": ["carbine", "pistol-traumatic", "shotgun"],
+  "source": { "origin": "shootie.pro · Травма", "kind": "forum", "url": "https://shootie.pro/stages/101" },
+  "tags": ["movement", "transitions"],
   "difficulty": 3,
-  "fireMode": [
-    "live"
-  ],
+  "fireMode": ["live"],
   "rounds": 38,
-  "distance": {
-    "min": 10,
-    "max": 10,
-    "unit": "m"
-  },
-  "targets": [
-    {
-      "type": "ipsc-metric",
-      "count": 1
-    }
-  ],
-  "scoring": {
-    "type": "none"
-  },
+  "distance": { "min": 10, "max": 15, "unit": "m" },
+  "targets": [{ "type": "ipsc-metric", "count": 10 }, { "type": "steel-circle", "count": 8 }],
+  "scoring": { "type": "hit-factor", "points": 190 },
   "goal": {
-    "ru": "Перебежка с переходом"
+    "ru": "Поразить 10 картонных мишеней по 2 выстрела в грудь и 1 в голову из карабина или пистолета и 8 тарелочек из ружья, перемещаясь между тремя положениями со сменой оружия."
+  },
+  "setup": {
+    "ru": "Мишенная обстановка: 10 картонных мишеней (метрические) и 8 стальных тарелочек, 3 положения стрелка, стенки-укрытия и бочка с ружьём.\nПоложение №1 (старт) за стенкой: впереди на 10-13 м картонные №1-№4 (передняя пара на 10 м, задняя на 13 м).\nПоложение №2 за стенкой: впереди на 10-12 м восемь тарелочек двумя рядами, глубже на 15 м картонные №5 и №6, рядом бочка с разряженным ружьём.\nПоложение №3 за стенкой: впереди на 10-13 м картонные №7-№10.\nСтрелок стартует из положения №1, карабин или пистолет в положении оружия №2 (патроны в магазине в оружии, патронник пуст), ружьё полностью разряжено в бочке."
   },
   "steps": {
     "ru": [
-      "Мишенная обстановка"
+      "Старт: из положения №1, карабин или пистолет в положении оружия №2 (магазин в оружии, патронник пуст).",
+      "По сигналу:\nиспользуя укрытие из удобного положения (слева или справа от стенки), поражает мишени №1-№4, по 2 выстрела в грудь и 1 в голову;\nперемещается в положение №2;\nпоражает мишени №5 и №6 по 3 выстрела и сменяет оружие на ружьё, либо сначала сменяет оружие на ружьё, а затем поражает мишени №5 и №6 — по усмотрению стрелка;\nпоражает тарелочки, по 1 выстрелу в каждую (без дострела);\nубедившись в безопасности оружия, убирает ружьё в бочку и перемещается в положение №3;\nпоражает мишени №7-№10, по 2 выстрела в грудь и 1 в голову.",
+      "Счёт: хит-фактор, 38 выстрелов, суммарные очки 190 (выстрел × 5). Каждая сбитая тарелочка — альфа, каждая не сбитая — мисс."
     ]
   },
-  "equipment": [],
-  "needsReview": true
+  "safety": {
+    "ru": "Ствол в секторе, палец вне спуска на переходах между положениями и при смене оружия. Ружьё убирается в бочку только убедившись в безопасности оружия."
+  },
+  "equipment": [
+    "карабин или пистолет (магазин в оружии, патронник пуст)",
+    "ружьё (разряжено, в бочке)",
+    "патроны к ружью на стрелке"
+  ],
+  "variants": { "ru": ["Автор этапа — Травма (shootie.pro)"] },
+  "layout": {
+    "unit": "m",
+    "width": 33,
+    "depth": 17,
+    "positions": [
+      { "id": "P1", "x": 4.8, "y": 0, "label": { "ru": "положение №1, старт" } },
+      { "id": "P2", "x": 17.4, "y": 0, "label": { "ru": "положение №2, смена на ружьё" } },
+      { "id": "P3", "x": 29.9, "y": 0, "label": { "ru": "положение №3" } }
+    ],
+    "targets": [
+      { "id": "T1", "x": 3.2, "y": 10, "type": "ipsc-metric", "distance": 10 },
+      { "id": "T2", "x": 6.3, "y": 10, "type": "ipsc-metric", "distance": 10 },
+      { "id": "T3", "x": 3.2, "y": 13, "type": "ipsc-metric", "distance": 13 },
+      { "id": "T4", "x": 6.3, "y": 13, "type": "ipsc-metric", "distance": 13 },
+      { "id": "T5", "x": 13.5, "y": 15, "type": "ipsc-metric", "distance": 15 },
+      { "id": "T6", "x": 21.4, "y": 15, "type": "ipsc-metric", "distance": 15 },
+      { "id": "PL1", "x": 13.3, "y": 12, "type": "steel-circle", "distance": 12 },
+      { "id": "PL2", "x": 16, "y": 12, "type": "steel-circle", "distance": 12 },
+      { "id": "PL3", "x": 18.7, "y": 12, "type": "steel-circle", "distance": 12 },
+      { "id": "PL4", "x": 21.4, "y": 12, "type": "steel-circle", "distance": 12 },
+      { "id": "PL5", "x": 13.3, "y": 10, "type": "steel-circle", "distance": 10 },
+      { "id": "PL6", "x": 16, "y": 10, "type": "steel-circle", "distance": 10 },
+      { "id": "PL7", "x": 18.7, "y": 10, "type": "steel-circle", "distance": 10 },
+      { "id": "PL8", "x": 21.4, "y": 10, "type": "steel-circle", "distance": 10 },
+      { "id": "T7", "x": 28.3, "y": 10, "type": "ipsc-metric", "distance": 10 },
+      { "id": "T8", "x": 31.4, "y": 10, "type": "ipsc-metric", "distance": 10 },
+      { "id": "T9", "x": 28.3, "y": 13, "type": "ipsc-metric", "distance": 13 },
+      { "id": "T10", "x": 31.4, "y": 13, "type": "ipsc-metric", "distance": 13 }
+    ],
+    "barriers": [
+      { "x": 4.8, "y": 2.7, "kind": "wall" },
+      { "x": 17.4, "y": 2.7, "kind": "wall" },
+      { "x": 30, "y": 2.7, "kind": "wall" },
+      { "x": 20.3, "y": 0.4, "kind": "barrel" }
+    ],
+    "movement": [{ "from": "P1", "to": "P2", "style": "run" }, { "from": "P2", "to": "P3", "style": "run" }],
+    "sequence": [
+      { "action": "engage", "target": "T1", "shots": 3 },
+      { "action": "engage", "target": "T2", "shots": 3 },
+      { "action": "engage", "target": "T3", "shots": 3 },
+      { "action": "engage", "target": "T4", "shots": 3 },
+      { "action": "move", "from": "P1", "to": "P2" },
+      { "action": "engage", "target": "T5", "shots": 3 },
+      { "action": "engage", "target": "T6", "shots": 3 },
+      { "action": "reload" },
+      { "action": "engage", "target": "PL1", "shots": 1 },
+      { "action": "engage", "target": "PL2", "shots": 1 },
+      { "action": "engage", "target": "PL3", "shots": 1 },
+      { "action": "engage", "target": "PL4", "shots": 1 },
+      { "action": "engage", "target": "PL5", "shots": 1 },
+      { "action": "engage", "target": "PL6", "shots": 1 },
+      { "action": "engage", "target": "PL7", "shots": 1 },
+      { "action": "engage", "target": "PL8", "shots": 1 },
+      { "action": "move", "from": "P2", "to": "P3" },
+      { "action": "engage", "target": "T7", "shots": 3 },
+      { "action": "engage", "target": "T8", "shots": 3 },
+      { "action": "engage", "target": "T9", "shots": 3 },
+      { "action": "engage", "target": "T10", "shots": 3 }
+    ]
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://shootie.pro/stages/101",
+        "credit": "Травма",
+        "caption": "Мишенная обстановка (планировщик автора)",
+        "file": "media/shootie/101-2.webp"
+      }
+    ]
+  }
 }

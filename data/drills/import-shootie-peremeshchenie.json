@@ -1,48 +1,86 @@
 {
   "schemaVersion": 1,
   "id": "import-shootie-peremeshchenie",
-  "name": {
-    "ru": "Перемещение"
-  },
-  "discipline": [
-    "carbine"
-  ],
+  "name": { "ru": "Перемещение" },
+  "discipline": ["carbine"],
   "source": {
     "origin": "shootie.pro · muehehehehe.gif",
     "kind": "forum",
     "url": "https://shootie.pro/stages/96"
   },
-  "tags": [
-    "movement",
-    "positions"
-  ],
+  "tags": ["movement", "positions"],
   "difficulty": 2,
-  "fireMode": [
-    "live"
-  ],
+  "fireMode": ["live"],
   "rounds": 18,
-  "distance": {
-    "min": 5,
-    "max": 5,
-    "unit": "m"
-  },
+  "distance": { "min": 5, "max": 5, "unit": "m" },
   "targets": [
-    {
-      "type": "ipsc-metric",
-      "count": 1
-    }
+    { "type": "ipsc-classic", "count": 3 },
+    { "type": "ipsc-metric", "count": 2 },
+    { "type": "steel-circle", "count": 2 }
   ],
-  "scoring": {
-    "type": "none"
-  },
+  "scoring": { "type": "hit-factor", "points": 90 },
   "goal": {
-    "ru": "Перемещение"
+    "ru": "Поразить большую и маленькие мишени из левого порта, центральные гонги из-за стенки-укрытия и картонные мишени из правого порта, имея в первом магазине не больше 11 патронов."
+  },
+  "setup": {
+    "ru": "Мишенная обстановка: большая картонная мишень по центру с двумя маленькими под ней, две картонные перед правым портом, вертикальная стенка-укрытие между портами и центральные гонги.\nСтартовый (левый) порт в передней стенке: большая мишень примерно в 5-6 м, маленькие чуть ближе по бокам от неё.\nЦентральные гонги примерно в 5 м, по ним стреляют из-за стенки-укрытия.\nПравый порт: перед ним на 5 м две картонные мишени.\nСтрелок стоит расслабленно в левом порту перед окном, положение оружия №1, в оружии не больше 11 патронов, остальные магазины без ограничений."
   },
   "steps": {
     "ru": [
-      "Картиночка"
+      "Старт: в левом порту перед окном, положение оружия №1 (патрон в патроннике), в оружии не больше 11 патронов.",
+      "По сигналу:\nпоражает большую мишень по центру 6 выстрелами;\nпоражает маленькие мишени по краям от неё, по 2 выстрела в каждую;\nперезаряжает магазин (первого магазина в 11 патронов на все 18 выстрелов не хватает);\nиспользуя стенку как укрытие, поражает центральные гонги, по 2 выстрела в каждый;\nперемещается в правый порт;\nпоражает картонные мишени перед ним, по 2 выстрела в каждую.",
+      "Счёт: хит-фактор, 18 выстрелов, суммарные очки 90 (выстрел × 5)."
     ]
   },
-  "equipment": [],
-  "needsReview": true
+  "safety": {
+    "ru": "Ствол в секторе, палец вне спуска на переходе между портами и на перезарядке. Стрельба по гонгам только из-за стенки-укрытия."
+  },
+  "equipment": ["карабин", "2+ магазина (в первом не больше 11 патронов)"],
+  "variants": { "ru": ["Автор этапа — muehehehehe.gif (shootie.pro)"] },
+  "layout": {
+    "unit": "m",
+    "width": 12,
+    "depth": 10,
+    "positions": [
+      { "id": "P1", "x": 2.4, "y": 0, "label": { "ru": "левый порт, старт" } },
+      { "id": "P2", "x": 10, "y": 0, "label": { "ru": "правый порт" } }
+    ],
+    "targets": [
+      { "id": "T7", "x": 2.4, "y": 5.9, "type": "ipsc-classic", "distance": 5 },
+      { "id": "T8", "x": 2, "y": 4.7, "type": "ipsc-classic", "distance": 5 },
+      { "id": "T9", "x": 2.9, "y": 4.7, "type": "ipsc-classic", "distance": 5 },
+      { "id": "G1", "x": 6, "y": 5, "type": "steel-circle", "distance": 5 },
+      { "id": "G2", "x": 7.5, "y": 5, "type": "steel-circle", "distance": 5 },
+      { "id": "T1", "x": 9.8, "y": 4.7, "type": "ipsc-metric", "distance": 5 },
+      { "id": "T2", "x": 10.4, "y": 4.7, "type": "ipsc-metric", "distance": 5 }
+    ],
+    "barriers": [
+      { "x": 4.1, "y": 2.5, "kind": "wall" },
+      { "x": 8.4, "y": 4, "kind": "wall" },
+      { "x": 3, "y": 0.5, "kind": "wall" },
+      { "x": 9, "y": 0.5, "kind": "wall" }
+    ],
+    "movement": [{ "from": "P1", "to": "P2", "style": "run" }],
+    "sequence": [
+      { "action": "engage", "target": "T7", "shots": 6 },
+      { "action": "engage", "target": "T8", "shots": 2 },
+      { "action": "engage", "target": "T9", "shots": 2 },
+      { "action": "reload" },
+      { "action": "engage", "target": "G1", "shots": 2 },
+      { "action": "engage", "target": "G2", "shots": 2 },
+      { "action": "move", "from": "P1", "to": "P2" },
+      { "action": "engage", "target": "T1", "shots": 2 },
+      { "action": "engage", "target": "T2", "shots": 2 }
+    ]
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://shootie.pro/stages/96",
+        "credit": "muehehehehe.gif",
+        "caption": "Мишенная обстановка (планировщик автора)",
+        "file": "media/shootie/96-2.webp"
+      }
+    ]
+  }
 }

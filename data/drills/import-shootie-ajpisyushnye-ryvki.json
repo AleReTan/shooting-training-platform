@@ -1,49 +1,109 @@
 {
   "schemaVersion": 1,
   "id": "import-shootie-ajpisyushnye-ryvki",
-  "name": {
-    "ru": "Айписюшные рывки"
-  },
-  "discipline": [
-    "carbine",
-    "pistol-traumatic"
-  ],
-  "source": {
-    "origin": "shootie.pro · Травма",
-    "kind": "forum",
-    "url": "https://shootie.pro/stages/399"
-  },
-  "tags": [
-    "movement",
-    "transitions"
-  ],
+  "name": { "ru": "Айписюшные рывки" },
+  "discipline": ["carbine", "pistol-traumatic"],
+  "source": { "origin": "shootie.pro · Травма", "kind": "forum", "url": "https://shootie.pro/stages/399" },
+  "tags": ["movement", "transitions"],
   "difficulty": 3,
-  "fireMode": [
-    "live"
-  ],
+  "fireMode": ["live"],
+  "needsReview": true,
   "rounds": 40,
-  "distance": {
-    "min": 12,
-    "max": 12,
-    "unit": "m"
-  },
+  "distance": { "min": 4, "max": 12, "unit": "m" },
   "targets": [
-    {
-      "type": "ipsc-metric",
-      "count": 1
-    }
+    { "type": "ipsc-metric", "count": 10 },
+    { "type": "ipsc-classic", "count": 6 },
+    { "type": "ipsc-no-shoot", "count": 6 }
   ],
-  "scoring": {
-    "type": "none"
-  },
+  "scoring": { "type": "hit-factor", "points": 200 },
   "goal": {
-    "ru": "Айписюшные рывки"
+    "ru": "Рывками двигаться между четырьмя квадратами комнаты и поражать все мишени, не задевая штрафных."
+  },
+  "setup": {
+    "ru": "Мишенная обстановка: комната ~13×12 м, четыре красных квадрата: три у входной стены (слева у синих бочек, в центре, справа) и один в глубине у двери-рамки.\n16 картонных мишеней (10 метрических и 6 маленьких) в несколько линий: передняя ~6–7 м, средняя ~8–9 м, дальняя у задней стены ~11–12 м.\nШтрафные (белые восьмиугольники) на нескольких мишенях: на левой мини и левой метрической, на обеих за чёрными бочками, на двух в правой группе.\nСиние и чёрные бочки как укрытия, дверь-рамка в центре комнаты.\nТекста автора нет, расстановка снята с 3D-скриншота площадки, число мишеней приблизительное."
   },
   "steps": {
     "ru": [
-      "Айписюшные рывки"
+      "Старт: в одном из передних квадратов, оружие заряжено (пистолет или карабин).",
+      "По сигналу: рывками перемещаться между квадратами и поражать все картонные мишени, штрафные не задевать.\nПорядок обстрела и распределение выстрелов автором не заданы — это один из возможных вариантов: по 2–3 выстрела на мишень.",
+      "Счёт: хит-фактор, попадание в штрафную — штраф."
     ]
   },
-  "equipment": [],
-  "needsReview": true
+  "safety": { "ru": "На рывках ствол в секторе и палец вне спуска, оружие направлено в сторону мишеней." },
+  "equipment": ["пистолет или карабин"],
+  "variants": { "ru": ["Автор этапа — Травма (shootie.pro)"] },
+  "layout": {
+    "unit": "m",
+    "width": 13,
+    "depth": 13,
+    "positions": [
+      { "id": "P1", "x": 1.4, "y": 0.8, "label": "квадрат слева, у синих бочек" },
+      { "id": "P2", "x": 5.2, "y": 0.8, "label": "центральный передний квадрат" },
+      { "id": "P3", "x": 9.4, "y": 0.8, "label": "квадрат справа" },
+      { "id": "P4", "x": 5.5, "y": 8.2, "label": "квадрат в глубине, у двери" }
+    ],
+    "targets": [
+      { "id": "T1", "x": 3, "y": 7, "type": "ipsc-classic", "distance": 6.4 },
+      { "id": "T2", "x": 4, "y": 9.3, "type": "ipsc-metric", "distance": 8.6 },
+      { "id": "T3", "x": 5, "y": 6.8, "type": "ipsc-metric", "distance": 6 },
+      { "id": "T4", "x": 6.2, "y": 7, "type": "ipsc-classic", "distance": 6.2 },
+      { "id": "T5", "x": 6.9, "y": 6.9, "type": "ipsc-metric", "distance": 6.1 },
+      { "id": "T6", "x": 7.2, "y": 7.6, "type": "ipsc-metric", "distance": 6.8 },
+      { "id": "T7", "x": 5.6, "y": 11.9, "type": "ipsc-metric", "distance": 3.7 },
+      { "id": "T8", "x": 7.7, "y": 11.7, "type": "ipsc-metric", "distance": 4.1 },
+      { "id": "T9", "x": 4.8, "y": 12.4, "type": "ipsc-classic", "distance": 11.6 },
+      { "id": "T10", "x": 7.5, "y": 12.4, "type": "ipsc-classic", "distance": 11.6 },
+      { "id": "T11", "x": 8.8, "y": 12, "type": "ipsc-classic", "distance": 11.2 },
+      { "id": "T12", "x": 8.7, "y": 8.7, "type": "ipsc-metric", "distance": 7.9 },
+      { "id": "T13", "x": 9.3, "y": 8.8, "type": "ipsc-metric", "distance": 8 },
+      { "id": "T14", "x": 9.9, "y": 8.8, "type": "ipsc-metric", "distance": 8.2 },
+      { "id": "T15", "x": 10.5, "y": 8.9, "type": "ipsc-metric", "distance": 8.1 },
+      { "id": "T16", "x": 9.6, "y": 9.4, "type": "ipsc-classic", "distance": 8.6 },
+      { "id": "NS1", "x": 3, "y": 7, "type": "ipsc-no-shoot", "distance": 6.4 },
+      { "id": "NS2", "x": 4, "y": 9.3, "type": "ipsc-no-shoot", "distance": 8.6 },
+      { "id": "NS3", "x": 5.6, "y": 11.9, "type": "ipsc-no-shoot", "distance": 3.7 },
+      { "id": "NS4", "x": 7.7, "y": 11.7, "type": "ipsc-no-shoot", "distance": 4.1 },
+      { "id": "NS5", "x": 9.3, "y": 8.8, "type": "ipsc-no-shoot", "distance": 8 },
+      { "id": "NS6", "x": 9.9, "y": 8.8, "type": "ipsc-no-shoot", "distance": 8.2 }
+    ],
+    "barriers": [
+      { "x": 4.7, "y": 8.6, "kind": "wall" },
+      { "x": 1.7, "y": 4, "kind": "barrel" },
+      { "x": 4.4, "y": 3.8, "kind": "barrel" },
+      { "x": 5.6, "y": 10.8, "kind": "barrel" },
+      { "x": 7.1, "y": 10, "kind": "barrel" }
+    ],
+    "movement": [{ "from": "P1", "to": "P2" }, { "from": "P2", "to": "P4" }, { "from": "P4", "to": "P3" }],
+    "sequence": [
+      { "action": "engage", "target": "T1", "shots": 2 },
+      { "action": "engage", "target": "T2", "shots": 3 },
+      { "action": "move", "from": "P1", "to": "P2" },
+      { "action": "engage", "target": "T3", "shots": 2 },
+      { "action": "engage", "target": "T4", "shots": 2 },
+      { "action": "engage", "target": "T5", "shots": 3 },
+      { "action": "engage", "target": "T6", "shots": 2 },
+      { "action": "engage", "target": "T9", "shots": 2 },
+      { "action": "engage", "target": "T10", "shots": 2 },
+      { "action": "move", "from": "P2", "to": "P4" },
+      { "action": "engage", "target": "T7", "shots": 3 },
+      { "action": "engage", "target": "T8", "shots": 3 },
+      { "action": "move", "from": "P4", "to": "P3" },
+      { "action": "engage", "target": "T11", "shots": 2 },
+      { "action": "engage", "target": "T12", "shots": 3 },
+      { "action": "engage", "target": "T13", "shots": 3 },
+      { "action": "engage", "target": "T14", "shots": 3 },
+      { "action": "engage", "target": "T15", "shots": 3 },
+      { "action": "engage", "target": "T16", "shots": 2 }
+    ]
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://shootie.pro/stages/399",
+        "credit": "Травма",
+        "caption": "Фото этапа (автор)",
+        "file": "media/shootie/399-1.webp"
+      }
+    ]
+  }
 }

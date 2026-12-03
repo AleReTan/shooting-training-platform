@@ -1,50 +1,85 @@
 {
   "schemaVersion": 1,
   "id": "import-shootie-g-i-strelba-v-perem-s-perekhodom",
-  "name": {
-    "ru": "«Г» и стрельба в перем. с переходом"
-  },
-  "discipline": [
-    "carbine",
-    "pistol-traumatic",
-    "shotgun"
-  ],
-  "source": {
-    "origin": "shootie.pro · Травма",
-    "kind": "forum",
-    "url": "https://shootie.pro/stages/102"
-  },
-  "tags": [
-    "movement",
-    "transitions"
-  ],
+  "name": { "ru": "«Г» и стрельба в перем. с переходом" },
+  "discipline": ["carbine", "pistol-traumatic", "shotgun"],
+  "source": { "origin": "shootie.pro · Травма", "kind": "forum", "url": "https://shootie.pro/stages/102" },
+  "tags": ["movement", "transitions", "reload"],
   "difficulty": 4,
-  "fireMode": [
-    "live"
-  ],
+  "fireMode": ["live"],
   "rounds": 32,
-  "distance": {
-    "min": 10,
-    "max": 10,
-    "unit": "m"
-  },
-  "targets": [
-    {
-      "type": "ipsc-metric",
-      "count": 1
-    }
-  ],
-  "scoring": {
-    "type": "none"
-  },
+  "distance": { "min": 10, "max": 15, "unit": "m" },
+  "targets": [{ "type": "ipsc-metric", "count": 4 }, { "type": "steel-circle", "count": 8 }],
+  "scoring": { "type": "hit-factor", "points": 160 },
   "goal": {
-    "ru": "«Г» и стрельба в перем. с переходом"
+    "ru": "В движении поразить четыре мишени по 6 выстрелов, на ходу сменить оружие на ружьё и добить восемь тарелок до финишной позиции."
+  },
+  "setup": {
+    "ru": "Мишенная обстановка: старт в положении №1 слева у линии огня.\nЧетыре метрические мишени №1–4 в ряд слева в глубине, 15 м от положения №1.\nПоложение №2 в середине маршрута, рядом бочка с ружьём, в нём смена оружия.\nВосемь стальных тарелок в ряд в глубине правее мишеней, ~10 м.\nПоложение №3 справа на одной линии с №2, финиш."
   },
   "steps": {
     "ru": [
-      "Мишенная обстановка"
+      "Старт: в положении №1, положение оружия №1 (оружие полностью заряжено, патрон в патроннике).",
+      "По сигналу: двигаясь вперёд к положению №2, поразить мишени №1, 2, 3 и 4 по 6 выстрелов в каждую (автор пишет «6 в грудь и 2 в голову», но на его же обложке 24 патрона на 4 мишени — по 6 выстрелов, деление грудь/голова условное).\nВ положении №2 сменить оружие на ружьё.\nДвигаясь из положения №2 к положению №3, поразить все стальные тарелки.",
+      "Счёт: хит-фактор, картон и тарелки, все 32 выстрела. В положении №3 упражнение закончено."
     ]
   },
-  "equipment": [],
-  "needsReview": true
+  "safety": {
+    "ru": "Ствол в секторе на всём маршруте, палец вне спуска на ходу, при смене оружия ружьё проверено на разряжение."
+  },
+  "equipment": ["пистолет или карабин", "ружьё (дробь, 8 патронов)", "2+ магазина основного оружия"],
+  "variants": { "ru": ["Автор этапа — Травма (shootie.pro)"] },
+  "layout": {
+    "unit": "m",
+    "width": 14,
+    "depth": 18,
+    "positions": [
+      { "id": "P1", "x": 2, "y": 0.5, "label": "старт, положение №1" },
+      { "id": "P2", "x": 2, "y": 6.5, "label": "смена оружия на ружьё" },
+      { "id": "P3", "x": 12.5, "y": 6.5, "label": "финиш, положение №3" }
+    ],
+    "targets": [
+      { "id": "T1", "x": 0.8, "y": 15.5, "type": "ipsc-metric", "distance": 15 },
+      { "id": "T2", "x": 2, "y": 15.5, "type": "ipsc-metric", "distance": 15 },
+      { "id": "T3", "x": 3.2, "y": 15.5, "type": "ipsc-metric", "distance": 15.1 },
+      { "id": "T4", "x": 4.4, "y": 15.5, "type": "ipsc-metric", "distance": 15.2 },
+      { "id": "G1", "x": 3.6, "y": 16.5, "type": "steel-circle", "distance": 10.1 },
+      { "id": "G2", "x": 4.5, "y": 16.5, "type": "steel-circle", "distance": 10.2 },
+      { "id": "G3", "x": 5.3, "y": 16.5, "type": "steel-circle", "distance": 10.4 },
+      { "id": "G4", "x": 6.2, "y": 16.5, "type": "steel-circle", "distance": 10.6 },
+      { "id": "G5", "x": 7, "y": 16.5, "type": "steel-circle", "distance": 10.8 },
+      { "id": "G6", "x": 7.9, "y": 16.5, "type": "steel-circle", "distance": 11.1 },
+      { "id": "G7", "x": 8.7, "y": 16.5, "type": "steel-circle", "distance": 11.4 },
+      { "id": "G8", "x": 9.6, "y": 16.5, "type": "steel-circle", "distance": 11.8 }
+    ],
+    "barriers": [{ "x": 2.6, "y": 6.5, "kind": "barrel" }],
+    "movement": [{ "from": "P1", "to": "P2" }, { "from": "P2", "to": "P3" }],
+    "sequence": [
+      { "action": "move", "from": "P1", "to": "P2" },
+      { "action": "engage", "target": "T1", "shots": 6 },
+      { "action": "engage", "target": "T2", "shots": 6 },
+      { "action": "engage", "target": "T3", "shots": 6 },
+      { "action": "engage", "target": "T4", "shots": 6 },
+      { "action": "reload" },
+      { "action": "move", "from": "P2", "to": "P3" },
+      { "action": "engage", "target": "G1", "shots": 1 },
+      { "action": "engage", "target": "G2", "shots": 1 },
+      { "action": "engage", "target": "G3", "shots": 1 },
+      { "action": "engage", "target": "G4", "shots": 1 },
+      { "action": "engage", "target": "G5", "shots": 1 },
+      { "action": "engage", "target": "G6", "shots": 1 },
+      { "action": "engage", "target": "G7", "shots": 1 },
+      { "action": "engage", "target": "G8", "shots": 1 }
+    ]
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://shootie.pro/stages/102",
+        "credit": "Травма",
+        "caption": "Мишенная обстановка (планировщик автора)",
+        "file": "media/shootie/102-2.webp"
+      }
+    ]
+  }
 }

@@ -1,48 +1,75 @@
 {
   "schemaVersion": 1,
   "id": "import-shootie-billdrilovoe",
-  "name": {
-    "ru": "Биллдриловое"
-  },
-  "discipline": [
-    "carbine"
-  ],
+  "name": { "ru": "Биллдриловое" },
+  "discipline": ["carbine"],
   "source": {
     "origin": "shootie.pro · muehehehehe.gif",
     "kind": "forum",
     "url": "https://shootie.pro/stages/95"
   },
-  "tags": [
-    "recoil-control",
-    "speed"
-  ],
+  "tags": ["recoil-control", "speed"],
   "difficulty": 2,
-  "fireMode": [
-    "live"
-  ],
+  "fireMode": ["live"],
   "rounds": 12,
-  "distance": {
-    "min": 5,
-    "max": 5,
-    "unit": "m"
-  },
+  "distance": { "min": 2, "max": 5, "unit": "m" },
   "targets": [
-    {
-      "type": "ipsc-metric",
-      "count": 1
-    }
+    { "type": "ipsc-metric", "count": 1 },
+    { "type": "ipsc-classic", "count": 2 },
+    { "type": "steel-circle", "count": 2 }
   ],
-  "scoring": {
-    "type": "none"
-  },
+  "scoring": { "type": "hit-factor", "points": 60 },
   "goal": {
-    "ru": "Биллдриловое"
+    "ru": "Шесть выстрелов в большую мишень как в билл-дрилле, затем маленькие мишени по краям и гонги."
+  },
+  "setup": {
+    "ru": "Мишенная обстановка: стрелок стоит расслабленно в порту перед окном у задней стены, слева, стрельба в комнату.\nБольшая метрическая мишень прямо по курсу, ~3 м.\nДве маленькие картонные мишени по краям от неё, ~2 м.\nДва гонга дальше вправо, у середины комнаты, ~4.5–5 м.\nСоседний порт справа не используется."
   },
   "steps": {
     "ru": [
-      "Картиночка"
+      "Старт: стрелок расслабленно стоит в порту перед окном, положение оружия №1, в оружии максимум 11 патронов, остальные магазины без ограничений.",
+      "По сигналу: шесть выстрелов в большую мишень по центру.\nПо два выстрела в каждую маленькую мишень по краям.\nПерезарядка (в оружии было не больше 11 патронов).\nПо одному выстрелу в каждый гонг.",
+      "Счёт: хит-фактор, все 12 выстрелов по картону и гонгам."
     ]
   },
-  "equipment": [],
-  "needsReview": true
+  "safety": { "ru": "Ствол всё время направлен в сектор через порт, на перезарядке палец вне спуска." },
+  "equipment": ["карабин", "2+ магазина (в оружии не больше 11 патронов)"],
+  "variants": { "ru": ["Автор этапа — muehehehehe.gif (shootie.pro)"] },
+  "layout": {
+    "unit": "m",
+    "width": 7,
+    "depth": 5,
+    "positions": [{ "id": "P1", "x": 1.1, "y": 0.2, "label": "в порту у задней стены, слева" }],
+    "targets": [
+      { "id": "T7", "x": 1.1, "y": 3, "type": "ipsc-metric", "distance": 2.8 },
+      { "id": "T8", "x": 0.8, "y": 2.3, "type": "ipsc-classic", "distance": 2.1 },
+      { "id": "T9", "x": 1.4, "y": 2.3, "type": "ipsc-classic", "distance": 2.1 },
+      { "id": "T1", "x": 5.2, "y": 2.4, "type": "steel-circle", "distance": 4.6 },
+      { "id": "T2", "x": 5.5, "y": 2.4, "type": "steel-circle", "distance": 4.9 }
+    ],
+    "barriers": [
+      { "x": 0.4, "y": 0.25, "kind": "wall" },
+      { "x": 3.5, "y": 0.25, "kind": "wall" },
+      { "x": 2, "y": 1.1, "kind": "wall" }
+    ],
+    "movement": [],
+    "sequence": [
+      { "action": "engage", "target": "T7", "shots": 6 },
+      { "action": "engage", "target": "T8", "shots": 2 },
+      { "action": "engage", "target": "T9", "shots": 2 },
+      { "action": "reload" },
+      { "action": "engage", "target": "T1", "shots": 1 },
+      { "action": "engage", "target": "T2", "shots": 1 }
+    ]
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://shootie.pro/stages/95",
+        "credit": "muehehehehe.gif",
+        "caption": "Мишенная обстановка (планировщик автора)",
+        "file": "media/shootie/95-2.webp"
+      }
+    ]
+  }
 }

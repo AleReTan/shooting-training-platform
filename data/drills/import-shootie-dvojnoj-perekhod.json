@@ -1,49 +1,106 @@
 {
   "schemaVersion": 1,
   "id": "import-shootie-dvojnoj-perekhod",
-  "name": {
-    "ru": "Двойной переход"
-  },
-  "discipline": [
-    "carbine",
-    "pistol-traumatic",
-    "shotgun"
-  ],
-  "source": {
-    "origin": "shootie.pro · Травма",
-    "kind": "forum",
-    "url": "https://shootie.pro/stages/98"
-  },
-  "tags": [
-    "transitions"
-  ],
+  "name": { "ru": "Двойной переход" },
+  "discipline": ["carbine", "pistol-traumatic", "shotgun"],
+  "source": { "origin": "shootie.pro · Травма", "kind": "forum", "url": "https://shootie.pro/stages/98" },
+  "tags": ["transitions", "movement", "reload"],
   "difficulty": 3,
-  "fireMode": [
-    "live"
-  ],
+  "fireMode": ["live"],
   "rounds": 32,
-  "distance": {
-    "min": 5,
-    "max": 5,
-    "unit": "m"
-  },
-  "targets": [
-    {
-      "type": "ipsc-metric",
-      "count": 1
-    }
-  ],
-  "scoring": {
-    "type": "none"
-  },
+  "distance": { "min": 5, "max": 15, "unit": "m" },
+  "targets": [{ "type": "ipsc-metric", "count": 8 }, { "type": "steel-circle", "count": 8 }],
+  "scoring": { "type": "hit-factor", "points": 160 },
   "goal": {
-    "ru": "Двойной переход"
+    "ru": "Этап со сменой оружия: картон из пистолета или карабина, восемь тарелок из ружья через дверь и укрытия, снова картон от ближних к дальним."
+  },
+  "setup": {
+    "ru": "Мишенная обстановка: старт за столом в центре у линии огня (положение №1).\nМишени №1 и 2 в центре, 5–8 м.\nМишени №3 и 4 в глубине по центру, 5 м от положения №3, перед ними белая стенка.\nМишени №5 и 6 дальше по тому же направлению, 10 м.\nМишени №7 и 8 на правом фланге в глубине, 10–15 м от положения №4, перед ним белая стенка.\nВосемь стальных тарелок в два ряда по четыре на левом фланге, 10 м от положения №2.\nПоложение №2 слева у стола, рядом бочка с ружьём и дверь, стрельба по тарелкам с укрытием."
   },
   "steps": {
     "ru": [
-      "Мишенная обстановка"
+      "Старт: стрелок сидит за столом, положение третье (оружие не заряжено, патроны отдельно).",
+      "По сигналу: из положения №1 взять оружие, зарядить и поразить мишени №1 и 2.\nПереместиться в положение №2, достать из бочки ружьё.\nОткрыв дверь и используя укрытие, поразить 8 стальных тарелок из ружья.\nУбрать ружьё в бочку, убедившись в безопасности оружия (магазин пуст, патрона в патроннике нет), сменить его на пистолет или карабин.\nПереместиться на позицию №3 и поразить мишени №3, 4, 5 и 6 от ближних к дальним.\nПереместиться в положение №4 и поразить мишени №7 и 8.",
+      "Счёт: хит-фактор. Тарелки стреляются без дострела: каждая сбитая — альфа, каждая не сбитая — мисс."
     ]
   },
-  "equipment": [],
-  "needsReview": true
+  "safety": {
+    "ru": "Ружьё возвращается в бочку разряженным (магазин пуст, патрона в патроннике нет), на перемещениях и смене оружия палец вне спуска, ствол в секторе."
+  },
+  "equipment": ["пистолет или карабин", "ружьё (дробь, 8 патронов)", "2+ магазина основного оружия"],
+  "variants": { "ru": ["Автор этапа — Травма (shootie.pro)"] },
+  "layout": {
+    "unit": "m",
+    "width": 23,
+    "depth": 21,
+    "positions": [
+      {
+        "id": "P1",
+        "x": 9.7,
+        "y": 0,
+        "label": "старт, сидя за столом (оружие в положении №3, не заряжено)"
+      },
+      { "id": "P2", "x": 4, "y": 5.4, "label": "у стола с бочкой ружья, у двери" },
+      { "id": "P3", "x": 14.9, "y": 6, "label": "за белой стенкой, правее центра" },
+      { "id": "P4", "x": 20.2, "y": 9.4, "label": "за белой стенкой, правый фланг" }
+    ],
+    "targets": [
+      { "id": "T1", "x": 8.9, "y": 6.9, "type": "ipsc-metric", "distance": 6.9 },
+      { "id": "T2", "x": 10.2, "y": 7.2, "type": "ipsc-metric", "distance": 7.3 },
+      { "id": "T3", "x": 13.7, "y": 11.1, "type": "ipsc-metric", "distance": 5.2 },
+      { "id": "T4", "x": 16, "y": 11.1, "type": "ipsc-metric", "distance": 5.9 },
+      { "id": "T5", "x": 14, "y": 15.6, "type": "ipsc-metric", "distance": 9.6 },
+      { "id": "T6", "x": 15.9, "y": 15.6, "type": "ipsc-metric", "distance": 10 },
+      { "id": "T7", "x": 19.3, "y": 19.6, "type": "ipsc-metric", "distance": 10.2 },
+      { "id": "T8", "x": 21, "y": 19.6, "type": "ipsc-metric", "distance": 11.2 },
+      { "id": "G1", "x": 1.3, "y": 14, "type": "steel-circle", "distance": 9 },
+      { "id": "G2", "x": 3.1, "y": 14, "type": "steel-circle", "distance": 8.8 },
+      { "id": "G3", "x": 4.8, "y": 14, "type": "steel-circle", "distance": 8.7 },
+      { "id": "G4", "x": 6.5, "y": 14, "type": "steel-circle", "distance": 9 },
+      { "id": "G5", "x": 1.3, "y": 15.3, "type": "steel-circle", "distance": 10.2 },
+      { "id": "G6", "x": 3.1, "y": 15.3, "type": "steel-circle", "distance": 10 },
+      { "id": "G7", "x": 4.8, "y": 15.3, "type": "steel-circle", "distance": 9.9 },
+      { "id": "G8", "x": 6.5, "y": 15.3, "type": "steel-circle", "distance": 10.2 }
+    ],
+    "barriers": [
+      { "x": 9.6, "y": 2.9, "kind": "wall" },
+      { "x": 14.8, "y": 7.8, "kind": "wall" },
+      { "x": 20, "y": 11.2, "kind": "wall" },
+      { "x": 3.2, "y": 5.2, "kind": "barrel" }
+    ],
+    "movement": [{ "from": "P1", "to": "P2" }, { "from": "P2", "to": "P3" }, { "from": "P3", "to": "P4" }],
+    "sequence": [
+      { "action": "engage", "target": "T1", "shots": 3 },
+      { "action": "engage", "target": "T2", "shots": 3 },
+      { "action": "move", "from": "P1", "to": "P2" },
+      { "action": "reload" },
+      { "action": "engage", "target": "G1", "shots": 1 },
+      { "action": "engage", "target": "G2", "shots": 1 },
+      { "action": "engage", "target": "G3", "shots": 1 },
+      { "action": "engage", "target": "G4", "shots": 1 },
+      { "action": "engage", "target": "G5", "shots": 1 },
+      { "action": "engage", "target": "G6", "shots": 1 },
+      { "action": "engage", "target": "G7", "shots": 1 },
+      { "action": "engage", "target": "G8", "shots": 1 },
+      { "action": "reload" },
+      { "action": "move", "from": "P2", "to": "P3" },
+      { "action": "engage", "target": "T3", "shots": 3 },
+      { "action": "engage", "target": "T4", "shots": 3 },
+      { "action": "engage", "target": "T5", "shots": 3 },
+      { "action": "engage", "target": "T6", "shots": 3 },
+      { "action": "move", "from": "P3", "to": "P4" },
+      { "action": "engage", "target": "T7", "shots": 3 },
+      { "action": "engage", "target": "T8", "shots": 3 }
+    ]
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://shootie.pro/stages/98",
+        "credit": "Травма",
+        "caption": "Мишенная обстановка (планировщик автора)",
+        "file": "media/shootie/98-2.webp"
+      }
+    ]
+  }
 }

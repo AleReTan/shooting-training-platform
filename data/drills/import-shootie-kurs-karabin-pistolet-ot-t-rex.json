@@ -1,50 +1,81 @@
 {
   "schemaVersion": 1,
   "id": "import-shootie-kurs-karabin-pistolet-ot-t-rex",
-  "name": {
-    "ru": "Курс карабин / пистолет от T-rex"
-  },
-  "discipline": [
-    "carbine",
-    "pistol-traumatic"
-  ],
-  "source": {
-    "origin": "shootie.pro · Травма",
-    "kind": "forum",
-    "url": "https://shootie.pro/stages/256"
-  },
-  "tags": [
-    "speed",
-    "accuracy"
-  ],
+  "name": { "ru": "Курс карабин / пистолет от T-rex" },
+  "discipline": ["carbine", "pistol-traumatic"],
+  "source": { "origin": "shootie.pro · Травма", "kind": "forum", "url": "https://shootie.pro/stages/256" },
+  "tags": ["speed", "accuracy", "reload"],
   "difficulty": 3,
-  "fireMode": [
-    "live"
-  ],
+  "fireMode": ["live"],
   "rounds": 50,
-  "distance": {
-    "min": 10,
-    "max": 10,
-    "unit": "m"
-  },
-  "targets": [
-    {
-      "type": "ipsc-metric",
-      "count": 1
-    }
-  ],
-  "scoring": {
-    "type": "none"
-  },
+  "distance": { "min": 5, "max": 25, "unit": "m" },
+  "targets": [{ "type": "ipsc-metric", "count": 3 }],
+  "scoring": { "type": "hit-factor", "points": 250 },
   "goal": {
-    "ru": "Курс карабин / пистолет от T-rex"
+    "ru": "Курс огневой подготовки T-Rex Arms: 50 выстрелов по трём мишеням с линии, разворотом на 180 градусов, перезарядкой с пустым патронником и движением до отметки на 5 метрах."
+  },
+  "setup": {
+    "ru": "Мишенная обстановка: три картонные мишени в ряд — левая, центральная, правая, в 5 м друг от друга.\nДистанция до мишеней: 25 м для карабина, 20 м для пистолета.\nДве позиции для стрельбы по краям, в 10 м друг от друга, мишени напротив центра линии.\nДве отметки на земле по центральной оси: на 5 и 10 м от линии.\nОценка выстрелов: альфа = 5 баллов, чарли = 3, дельта = 0, промах = минус 10.\nКурс даётся автором в двух вариантах (карабин и пистолет); схема и шаги — вариант для карабина."
   },
   "steps": {
     "ru": [
-      "Курс огневой подготовки для пистолета",
-      "Курс огневой подготовки для карабина"
+      "Старт: на позиции для стрельбы в 25 м от мишеней, карабин в положении «ствол вниз» (Low-Ready или «Супл»).",
+      "По сигналу: 1 выстрел в голову центральной мишени из «ствола вниз».\n1 выстрел в голову центральной из «ствола вверх» (High-Ready).\nПоразить мишени в порядке: 1 в центральную, 2 в левую, 3 в правую и 4 выстрела в центральную.\nСтоя спиной к мишеням, развернуться на 180° — 5 выстрелов в левую мишень, перезарядка с пустым патронником, 5 выстрелов в правую.\n2 выстрела в голову левой мишени — отбежать на 25 метров — 2 выстрела в голову правой.\nИз левой позиции по 2 выстрела в каждую мишень, перебежать на правую позицию, по 2 выстрела в каждую.\nПо 4 выстрела в каждую мишень, двигаясь от 25 метров до отметки на 5 метрах.",
+      "Счёт: всего 50 выстрелов, максимум 250 баллов, без дострелов; итог — хит-фактор (сумма баллов на общее время).\nВариант для пистолета: линия 20 м; начало — 2 выстрела в голову левой (оружие у груди), центральной (из кобуры) и правой (удерживая сильной рукой); в развороте 3 + 3 выстрела; отбежать на 20 метров; остальное так же."
     ]
   },
-  "equipment": [],
-  "needsReview": true
+  "safety": {
+    "ru": "Разворот на 180° выполняется со стволом в секторе, перезарядка с пустым патронником и всё движение — с пальцем вне спуска."
+  },
+  "equipment": ["пистолет или карабин", "2+ магазина (перезарядка с пустым патронником)"],
+  "variants": { "ru": ["Автор этапа — Травма (shootie.pro)"] },
+  "layout": {
+    "unit": "m",
+    "width": 14,
+    "depth": 26,
+    "positions": [
+      { "id": "P1", "x": 2, "y": 0.5, "label": "левая позиция для стрельбы" },
+      { "id": "P2", "x": 12, "y": 0.5, "label": "правая позиция для стрельбы" }
+    ],
+    "targets": [
+      { "id": "T1", "x": 2, "y": 25, "type": "ipsc-metric", "distance": 25 },
+      { "id": "T2", "x": 7, "y": 25, "type": "ipsc-metric", "distance": 25 },
+      { "id": "T3", "x": 12, "y": 25, "type": "ipsc-metric", "distance": 25 }
+    ],
+    "barriers": [{ "x": 7, "y": 5, "kind": "wall" }, { "x": 7, "y": 10, "kind": "wall" }],
+    "movement": [{ "from": "P1", "to": "P2" }],
+    "sequence": [
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T1", "shots": 2 },
+      { "action": "engage", "target": "T3", "shots": 3 },
+      { "action": "engage", "target": "T2", "shots": 4 },
+      { "action": "engage", "target": "T1", "shots": 5 },
+      { "action": "reload" },
+      { "action": "engage", "target": "T3", "shots": 5 },
+      { "action": "engage", "target": "T1", "shots": 2 },
+      { "action": "engage", "target": "T3", "shots": 2 },
+      { "action": "engage", "target": "T1", "shots": 2 },
+      { "action": "engage", "target": "T2", "shots": 2 },
+      { "action": "engage", "target": "T3", "shots": 2 },
+      { "action": "move", "from": "P1", "to": "P2" },
+      { "action": "engage", "target": "T1", "shots": 2 },
+      { "action": "engage", "target": "T2", "shots": 2 },
+      { "action": "engage", "target": "T3", "shots": 2 },
+      { "action": "engage", "target": "T1", "shots": 4 },
+      { "action": "engage", "target": "T2", "shots": 4 },
+      { "action": "engage", "target": "T3", "shots": 4 }
+    ]
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://shootie.pro/stages/256",
+        "credit": "Травма",
+        "caption": "Мишенная обстановка (планировщик автора)",
+        "file": "media/shootie/256-2.webp"
+      }
+    ]
+  }
 }

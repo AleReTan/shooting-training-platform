@@ -1,46 +1,89 @@
 {
   "schemaVersion": 1,
   "id": "import-shootie-slava-gde-brifingi",
-  "name": {
-    "ru": "Слава, где брифинги?!"
-  },
-  "discipline": [
-    "carbine",
-    "pistol-traumatic"
-  ],
-  "source": {
-    "origin": "shootie.pro · Травма",
-    "kind": "forum",
-    "url": "https://shootie.pro/stages/311"
-  },
-  "tags": [],
+  "name": { "ru": "Слава, где брифинги?!" },
+  "discipline": ["carbine", "pistol-traumatic"],
+  "source": { "origin": "shootie.pro · Травма", "kind": "forum", "url": "https://shootie.pro/stages/311" },
+  "tags": ["movement", "positions"],
   "difficulty": 3,
-  "fireMode": [
-    "live"
-  ],
+  "fireMode": ["live"],
   "rounds": 24,
-  "distance": {
-    "min": 10,
-    "max": 10,
-    "unit": "m"
-  },
-  "targets": [
-    {
-      "type": "ipsc-metric",
-      "count": 1
-    }
-  ],
-  "scoring": {
-    "type": "none"
-  },
+  "distance": { "min": 10, "max": 10, "unit": "m" },
+  "targets": [{ "type": "ipsc-metric", "count": 12 }],
+  "scoring": { "type": "hit-factor", "points": 120 },
   "goal": {
-    "ru": "Слава, где брифинги?!"
+    "ru": "Поразить каждую мишень двумя выстрелами в корпус, начав с любой из обозначенных позиций, с перезарядкой после первых 10 выстрелов; мишень №12 — только для карабина."
+  },
+  "setup": {
+    "ru": "Мишенная обстановка: 12 картонных мишеней в лабиринте из стен-декораций и 3-4 позиции стрелка (белые квадраты на плане автора).\nБлижняя зона: пара мишеней №1 и №2 справа и группа слева, где большая мишень №5 с маленькими №3 и №4 по бокам.\nСредняя зона: мишень №6 за диагональной стенкой.\nДальняя зона: пара №7 и №8, большая мишень №9 с маленькими №10 и №11 под ней, за отдельной стенкой в глубине большая мишень №12 (только для карабина).\nВ стенах розовые вставки — декорации.\nСтартовое положение №1, на старте в оружии 10 патронов, стартовую позицию стрелок выбирает сам из обозначенных на плане."
   },
   "steps": {
     "ru": [
-      "См. описание во вложениях"
+      "Старт: в выбранной обозначенной позиции, положение оружия №1 (на старте 10 патронов).",
+      "По сигналу:\nизвлекает оружие и поражает каждую мишень двумя выстрелами в корпус, перемещаясь по обстановке (порядок и стартовая позиция на выбор стрелка);\nпосле первых 10 выстрелов — перезарядка;\nкарабинщик дополнительно поражает мишень №12 в глубине, пистолетчик её не стреляет.",
+      "Счёт: хит-фактор, 22 выстрела для пистолета и 24 для карабина, суммарные очки 120 (24 выстрела × 5)."
     ]
   },
-  "equipment": [],
-  "needsReview": true
+  "safety": {
+    "ru": "Ствол в секторе, палец вне спуска на перемещениях и перезарядке. Стенки-декорации не перекрывать стволом при стрельбе из-за укрытий."
+  },
+  "equipment": ["пистолет или карабин", "2+ магазина (на старте 10 патронов в оружии)"],
+  "variants": { "ru": ["Автор этапа — Травма (shootie.pro)"] },
+  "layout": {
+    "unit": "m",
+    "width": 12,
+    "depth": 18.5,
+    "positions": [
+      { "id": "P1", "x": 3.5, "y": 0, "label": { "ru": "позиция старта (белый квадрат, низ слева)" } },
+      { "id": "P2", "x": 8.4, "y": 6.4, "label": { "ru": "обозначенная позиция (белый квадрат)" } },
+      { "id": "P3", "x": 8.6, "y": 4.5, "label": { "ru": "обозначенная позиция (белый квадрат)" } }
+    ],
+    "targets": [
+      { "id": "T1", "x": 10.2, "y": 7.6, "type": "ipsc-metric", "distance": 10 },
+      { "id": "T2", "x": 10.8, "y": 7.6, "type": "ipsc-metric", "distance": 10 },
+      { "id": "T3", "x": 0.9, "y": 6.8, "type": "ipsc-metric", "distance": 10 },
+      { "id": "T4", "x": 2.9, "y": 6.8, "type": "ipsc-metric", "distance": 10 },
+      { "id": "T5", "x": 1.9, "y": 6.9, "type": "ipsc-metric", "distance": 10 },
+      { "id": "T6", "x": 3.1, "y": 10.4, "type": "ipsc-metric", "distance": 10 },
+      { "id": "T7", "x": 8.6, "y": 12.8, "type": "ipsc-metric", "distance": 10 },
+      { "id": "T8", "x": 11, "y": 12.8, "type": "ipsc-metric", "distance": 10 },
+      { "id": "T9", "x": 8.8, "y": 16.3, "type": "ipsc-metric", "distance": 10 },
+      { "id": "T10", "x": 8.6, "y": 15.1, "type": "ipsc-metric", "distance": 10 },
+      { "id": "T11", "x": 9.5, "y": 15.1, "type": "ipsc-metric", "distance": 10 },
+      { "id": "T12", "x": 5.6, "y": 18, "type": "ipsc-metric", "distance": 10 }
+    ],
+    "barriers": [
+      { "x": 2, "y": 5, "kind": "wall" },
+      { "x": 10.1, "y": 6.6, "kind": "wall" },
+      { "x": 4.2, "y": 10, "kind": "wall" },
+      { "x": 10, "y": 12, "kind": "wall" },
+      { "x": 5.5, "y": 16.9, "kind": "wall" }
+    ],
+    "movement": [],
+    "sequence": [
+      { "action": "engage", "target": "T1", "shots": 2 },
+      { "action": "engage", "target": "T2", "shots": 2 },
+      { "action": "engage", "target": "T3", "shots": 2 },
+      { "action": "engage", "target": "T4", "shots": 2 },
+      { "action": "engage", "target": "T5", "shots": 2 },
+      { "action": "reload" },
+      { "action": "engage", "target": "T6", "shots": 2 },
+      { "action": "engage", "target": "T7", "shots": 2 },
+      { "action": "engage", "target": "T8", "shots": 2 },
+      { "action": "engage", "target": "T9", "shots": 2 },
+      { "action": "engage", "target": "T10", "shots": 2 },
+      { "action": "engage", "target": "T11", "shots": 2 },
+      { "action": "engage", "target": "T12", "shots": 2 }
+    ]
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://shootie.pro/stages/311",
+        "credit": "Травма",
+        "caption": "Фото этапа (автор)",
+        "file": "media/shootie/311-1.webp"
+      }
+    ]
+  }
 }

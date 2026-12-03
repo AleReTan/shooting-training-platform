@@ -1,47 +1,29 @@
 {
   "schemaVersion": 1,
   "id": "import-shootie-omerzitelnaya-vosmerka",
-  "name": {
-    "ru": "Омерзительная восьмерка"
-  },
-  "discipline": [
-    "shotgun"
-  ],
-  "source": {
-    "origin": "shootie.pro · Howdy",
-    "kind": "forum",
-    "url": "https://shootie.pro/stages/89"
-  },
-  "tags": [
-    "movement"
-  ],
+  "name": { "ru": "Омерзительная восьмерка" },
+  "discipline": ["shotgun"],
+  "source": { "origin": "shootie.pro · Howdy", "kind": "forum", "url": "https://shootie.pro/stages/89" },
+  "tags": [],
   "difficulty": 2,
-  "fireMode": [
-    "live"
-  ],
+  "fireMode": ["live"],
+  "needsReview": true,
   "rounds": 8,
-  "distance": {
-    "min": 6,
-    "max": 6,
-    "unit": "m"
-  },
-  "targets": [
-    {
-      "type": "ipsc-metric",
-      "count": 1
-    }
-  ],
-  "scoring": {
-    "type": "none"
-  },
-  "goal": {
-    "ru": "Омерзительная восьмерка"
+  "distance": { "min": 6, "max": 6, "unit": "m" },
+  "targets": [{ "type": "steel-circle", "count": 8 }],
+  "scoring": { "type": "hit-factor", "points": 40 },
+  "goal": { "ru": "Поразить 8 стальных тарелок по порядку нумерации от 1 до 8 со статичной позиции." },
+  "setup": {
+    "ru": "Мишенная обстановка: 8 стальных тарелок (IPSC тарелки) на 6 м от стрелка.\nФото схемы мишеней с площадки не сохранилось, расположение тарелок на схеме не показано.\nСтрелок статичен, перемещения по этапу нет."
   },
   "steps": {
     "ru": [
-      "Схема мишеней"
+      "Старт: положение оружия №1, оружие заряжено, патрон в патроннике.",
+      "По сигналу:\nпоражает мишени по порядку нумерации 1, 2, 3, 4, 5, 6, 7, 8, по одному выстрелу в каждую.",
+      "Счёт: хит-фактор, 8 выстрелов, суммарные очки 40 (выстрел × 5)."
     ]
   },
-  "equipment": [],
-  "needsReview": true
+  "safety": { "ru": "Ствол в секторе, палец вне спуска до сигнала. Стрелок стреляет со статичной позиции." },
+  "equipment": ["ружьё (патрон в патроннике)"],
+  "variants": { "ru": ["Автор этапа — Howdy (shootie.pro)"] }
 }
