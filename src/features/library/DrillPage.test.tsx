@@ -96,7 +96,10 @@ test('«Цель», «Условия» и «Техника безопаснос�
 });
 
 test('needsReview: на карточке видна пометка «на проверке»', () => {
-  render(<DrillPage id="import-shootie-zmejkoj-begit" data={data} />);
+  // фикстура не зависит от данных: помечаем сверенное упражнение, не трогая общий набор
+  const drill = { ...data.drillById.get('the-wall')!, needsReview: true };
+  const flagged = { ...data, drillById: new Map(data.drillById).set(drill.id, drill) };
+  render(<DrillPage id={drill.id} data={flagged} />);
   expect(screen.getByText('на проверке')).toBeTruthy();
   expect(
     document.querySelector('.drill-page__review')?.textContent,
