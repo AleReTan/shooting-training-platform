@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "id": "no-need-to-believe-in-either-side-uspsa",
-  "name": { "ru": "Ноу Нид Ту Белив Ин Иезер Сайд (USPSA 18-05)", "en": "No Need To Believe In Either Side (USPSA 18-05)" },
-  "discipline": ["carbine"],
+  "name": { "ru": "No Need To Believe In Either Side (USPSA 18-05)" },
+  "discipline": ["carbine", "pistol-traumatic"],
   "source": {
     "origin": "USPSA",
     "kind": "uspsa-classifier",
@@ -12,34 +12,87 @@
   "difficulty": 4,
   "fireMode": ["live"],
   "rounds": 16,
-  "needsReview": true,
-  "distance": { "min": 10, "max": 12, "unit": "m" },
+  "distance": { "min": 9.7, "max": 12.2, "unit": "m" },
   "targets": [
     { "type": "ipsc-metric", "count": 6 },
-    { "type": "steel-popper", "count": 4 }
+    { "type": "steel-popper", "count": 4 },
+    { "type": "ipsc-no-shoot", "count": 2 }
   ],
   "parTimes": [
-    { "level": "novice", "time": 22.0 },
-    { "level": "intermediate", "time": 17.0 },
-    { "level": "advanced", "time": 14.0 },
-    { "level": "master", "time": 11.0 }
+    { "level": "novice", "time": 22 },
+    { "level": "intermediate", "time": 17 },
+    { "level": "advanced", "time": 14 },
+    { "level": "master", "time": 11 }
   ],
-  "scoring": { "type": "par-time" },
+  "scoring": { "type": "hit-factor", "points": 80 },
   "goal": {
-    "ru": "Скоростной Comstock: своя связка картонов плюс четыре мини-поппера, перезарядка и вторая связка",
-    "en": "Comstock speed shoot: your paper array plus four mini-poppers, reload, then the other array"
+    "ru": "Скоростное упражнение Comstock на выбор связки: четыре картонных мишени в глубине или набор из двух картонов и четырёх мини-попперов, после обязательной перезарядки — оставшиеся мишени. Бумага в зачёт по лучшим 2 пробоинам, сталь засчитывается только при падении. Автор — дизайн-команда Nationals."
+  },
+  "setup": {
+    "ru": "Разметка: связка T3–T6 сзади на 12,2 м (40 футах): зазоры между краями 0,6 м (2 фута) между T3 и T4 и между T5 и T6, между T4 и T5 0,1 м (4 дюйма)\nПеред T4 и T5 ношоты вплотную, зазор между ношотами 0,05 м (2 дюйма)\nT1 и мини-попперы P1 и P2 на 11 м (36 футах): край T1 в 2,7 м (9 футах) слева от осевой, P1 и P2 с зазором 0,6 м (2 фута), P2 в 1,8 м (6 футах) слева от осевой\nT2 справа от осевой на 9,7 м (32 футах), краем в 2,7 м (9 футах) от осевой, мини-попперы P3 и P4 справа от осевой на 11 м (36 футах)\nУ T1 и T2 жёсткое укрытие до обоих краёв зоны A\nБокс 0,9×0,9 м (3×3 фута) на осевой\nВерх мишеней на 1,5 м (5 футах)\nСтарт: в боксе лицом в сторону мишеней\nПистолет заряжен и в кобуре, карабин — приклад у пояса, ствол в сторону мишеней"
   },
   "steps": {
     "ru": [
-      "Дистанция ~10–12 м (прикидка по 32–40 футам на диаграмме) — сверить по официальной диаграмме USPSA; шесть картонов и четыре мини-поппера, верх мишеней 5 футов; T1/T2 перекрыты укрытием по обоим краям зоны A",
-      "Старт: в зоне стрельбы; для карабина — приклад у пояса, ствол в сторону мишеней",
-      "Поразить T1–T2 и P1–P4 или T3–T6 (связка на выбор); порядок связок свободный",
-      "Обязательная перезарядка между связками, затем поразить оставшиеся мишени",
-      "Засчитываются лучшие 2 пробоины с бумаги; сталь засчитывается только при падении; попадание в укрытие/но-шут — штраф"
+      "По сигналу: из бокса поразить связку на выбор — T3–T6 по два выстрела или T1 и T2 по два выстрела плюс P1–P4 по одному\nПорядок связок на выбор стрелка",
+      "Обязательная перезарядка и поразить оставшиеся мишени — по два выстрела в бумагу и по одному в сталь",
+      "Мишени: перед T4 и T5 ношоты вплотную, у T1 и T2 открыта только полоса зоны A",
+      "Счёт: Comstock, 16 выстрелов, 80 очков, лучшие 2 пробоины на бумагу, сталь — только упавшая"
     ]
   },
-  "safety": { "ru": "Мини-попперы рядом с картонами — держать ствол в секторе своей связки, не выносить за фолт-линии при перезарядке" },
-  "equipment": ["карабин", "2 магазина на 10+ патронов", "подсумок для магазинов"],
+  "safety": {
+    "ru": "Сталь стоит рядом с картонами — ствол только в секторе своей связки. Палец вне спусковой скобы на перезарядке."
+  },
+  "equipment": [
+    "пистолет или карабин под пистолетный патрон (PCC)",
+    "2 магазина (в каждом не меньше 8 патронов)",
+    "кобура и подсумок для магазинов"
+  ],
   "variants": { "ru": ["Авторы — дизайн-команда Nationals"] },
+  "layout": {
+    "unit": "m",
+    "width": 7,
+    "depth": 13,
+    "realDepth": 13,
+    "positions": [{ "id": "S1", "x": 3.5, "y": 0.3, "label": { "ru": "бокс" } }],
+    "targets": [
+      { "id": "T3", "type": "ipsc-metric", "x": 2.16, "y": 12.2, "distance": 12.2 },
+      { "id": "T4", "type": "ipsc-metric", "x": 3.22, "y": 12.2, "distance": 12.2 },
+      { "id": "T5", "type": "ipsc-metric", "x": 3.78, "y": 12.2, "distance": 12.2 },
+      { "id": "T6", "type": "ipsc-metric", "x": 4.84, "y": 12.2, "distance": 12.2 },
+      { "id": "NS1", "type": "ipsc-no-shoot", "x": 3.22, "y": 12.2, "distance": 12.2 },
+      { "id": "NS2", "type": "ipsc-no-shoot", "x": 3.78, "y": 12.2, "distance": 12.2 },
+      { "id": "T1", "type": "ipsc-metric", "x": 0.53, "y": 11, "distance": 11 },
+      { "id": "P1", "type": "steel-popper", "x": 0.61, "y": 11, "distance": 11 },
+      { "id": "P2", "type": "steel-popper", "x": 1.52, "y": 11, "distance": 11 },
+      { "id": "T2", "type": "ipsc-metric", "x": 6.47, "y": 9.75, "distance": 9.7 },
+      { "id": "P3", "type": "steel-popper", "x": 5.48, "y": 11, "distance": 11 },
+      { "id": "P4", "type": "steel-popper", "x": 6.39, "y": 11, "distance": 11 }
+    ],
+    "barriers": [],
+    "movement": [],
+    "sequence": [
+      { "action": "engage", "target": "T3", "shots": 2 },
+      { "action": "engage", "target": "T4", "shots": 2 },
+      { "action": "engage", "target": "T5", "shots": 2 },
+      { "action": "engage", "target": "T6", "shots": 2 },
+      { "action": "reload" },
+      { "action": "engage", "target": "P1", "shots": 1 },
+      { "action": "engage", "target": "P2", "shots": 1 },
+      { "action": "engage", "target": "T1", "shots": 2 },
+      { "action": "engage", "target": "T2", "shots": 2 },
+      { "action": "engage", "target": "P3", "shots": 1 },
+      { "action": "engage", "target": "P4", "shots": 1 }
+    ]
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://uspsa.org/resources/classifiers/18-05.pdf",
+        "credit": "USPSA",
+        "caption": "Схема из бланка",
+        "file": "media/uspsa/18-05-diag.webp"
+      }
+    ]
+  },
   "related": ["what-is-with-you-people-uspsa"]
 }

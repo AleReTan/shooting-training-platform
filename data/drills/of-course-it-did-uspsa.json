@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "id": "of-course-it-did-uspsa",
-  "name": { "ru": "Оф Корс Ит Дид (USPSA 18-01)", "en": "Of Course It Did (USPSA 18-01)" },
-  "discipline": ["carbine"],
+  "name": { "ru": "Of Course It Did (USPSA 18-01)" },
+  "discipline": ["carbine", "pistol-traumatic"],
   "source": {
     "origin": "USPSA",
     "kind": "uspsa-classifier",
@@ -12,32 +12,100 @@
   "difficulty": 4,
   "fireMode": ["live"],
   "rounds": 24,
-  "needsReview": true,
-  "distance": { "min": 12, "max": 14, "unit": "m" },
+  "distance": { "min": 13.7, "max": 13.7, "unit": "m" },
   "targets": [{ "type": "ipsc-metric", "count": 6 }],
   "parTimes": [
-    { "level": "novice", "time": 44.0 },
-    { "level": "intermediate", "time": 33.0 },
-    { "level": "advanced", "time": 27.0 },
-    { "level": "master", "time": 22.0 }
+    { "level": "novice", "time": 44 },
+    { "level": "intermediate", "time": 33 },
+    { "level": "advanced", "time": 27 },
+    { "level": "master", "time": 22 }
   ],
-  "scoring": { "type": "par-time" },
+  "scoring": { "type": "hit-factor", "points": 120, "strings": 2 },
   "goal": {
-    "ru": "Стандарт: по выстрелу на мишень из стартового бокса, перезарядка и добор из противоположного — сильной, потом слабой рукой",
-    "en": "Standard: one shot per target from the start box, reload and repeat from the opposite box — strong hand, then weak hand"
+    "ru": "Стандарт с переносом между двумя боксами: две серии по 12 выстрелов, по одному в каждую из шести мишеней из стартового бокса, затем обязательная перезарядка и добор из противоположного бокса. В первой серии добор только с сильной руки, во второй — только со слабой. Virginia Count, в зачёт лучшие 4 пробоины на мишень. Автор — дизайн-команда Nationals."
   },
   "setup": {
-    "ru": "Дистанция ~12–14 м (прикидка по 45 футам на диаграмме) — сверить по официальной диаграмме USPSA; два бокса 3×3 фута, верх мишеней на 5 футах, бошутов нет. Старт: для карабина — в боксе A или B, пятки у задней линии бокса, лицо в сторону мишеней, приклад у пояса, ствол в сторону мишеней"
+    "ru": "Разметка: шесть картонных мишеней (Metric) в один ряд на 13,7 м (45 футах) от линии боксов\nЗазоры между краями мишеней по 0,9 м (3 фута), осевая проходит посередине зазора между T3 и T4\nДва бокса 0,9×0,9 м (3×3 фута) по разные стороны осевой, ближние края в 2,3 м (7,5 футах) от осевой\nВерх мишеней на 1,5 м (5 футах)\nСтарт: в стартовом боксе A или B на выбор стрелка, пятки у задней линии бокса, лицом в сторону мишеней (пистолет — лицом в сторону старта, запястья выше плеч)\nПистолет заряжен и в кобуре, карабин — приклад у пояса, ствол в сторону мишеней"
   },
   "steps": {
     "ru": [
-      "Серия 1: по одному выстрелу в каждую мишень из стартового бокса, обязательная перезарядка, затем по одному выстрелу в каждую мишень из противоположного бокса — только с сильного плеча",
-      "Серия 2 (новый стартовый сигнал): та же схема — свой бокс, перезарядка, противоположный бокс — только со слабого плеча",
-      "Засчитываются лучшие 4 пробоины с бумаги; лишние выстрелы, пробоины и процедурные нарушения — штраф"
+      "Серия 1 · перенос и добор: по сигналу поразить каждую мишень одним выстрелом из стартового бокса\nОбязательная перезарядка, перейти в противоположный бокс и поразить каждую мишень одним выстрелом только с сильной руки",
+      "Серия 2 · новый стартовый сигнал: снова из стартового бокса поразить каждую мишень одним выстрелом\nОбязательная перезарядка, перейти в противоположный бокс и поразить каждую мишень одним выстрелом только со слабой руки",
+      "Мишени: T1–T6 в один ряд, порядок стрельбы на выбор стрелка",
+      "Счёт: Virginia Count, 24 выстрела, 120 очков, в зачёт лучшие 4 пробоины на мишень, лишний выстрел и лишнее попадание — штраф"
     ]
   },
-  "safety": { "ru": "Переход между боксами только со стволом в сторону мишеней; стрельба с одного плеча — палец вне спуска вне сектора" },
-  "equipment": ["карабин", "3 магазина на 10+ патронов", "подсумок для магазинов"],
+  "safety": {
+    "ru": "Ствол в сторону мишеней, на переносе между боксами палец вне спусковой скобы. При стрельбе с одной руки вторая рука не касается оружия."
+  },
+  "equipment": [
+    "пистолет или карабин под пистолетный патрон (PCC)",
+    "3 магазина (в каждом не меньше 6 патронов)",
+    "кобура и подсумок для магазинов"
+  ],
   "variants": { "ru": ["Авторы — дизайн-команда Nationals"] },
+  "layout": {
+    "unit": "m",
+    "width": 8,
+    "depth": 14.5,
+    "realDepth": 14.5,
+    "positions": [
+      { "id": "P1", "x": 1.26, "y": 0.45, "label": { "ru": "старт · бокс A" } },
+      { "id": "P2", "x": 6.74, "y": 0.45, "label": { "ru": "бокс B" } }
+    ],
+    "targets": [
+      { "id": "T1", "type": "ipsc-metric", "x": 0.57, "y": 13.7, "distance": 13.7 },
+      { "id": "T2", "type": "ipsc-metric", "x": 1.94, "y": 13.7, "distance": 13.7 },
+      { "id": "T3", "type": "ipsc-metric", "x": 3.31, "y": 13.7, "distance": 13.7 },
+      { "id": "T4", "type": "ipsc-metric", "x": 4.69, "y": 13.7, "distance": 13.7 },
+      { "id": "T5", "type": "ipsc-metric", "x": 6.06, "y": 13.7, "distance": 13.7 },
+      { "id": "T6", "type": "ipsc-metric", "x": 7.43, "y": 13.7, "distance": 13.7 }
+    ],
+    "barriers": [],
+    "movement": [
+      { "from": "P1", "to": "P2", "style": "lateral" },
+      { "from": "P1", "to": "P2", "style": "lateral" }
+    ],
+    "sequence": [
+      { "action": "engage", "target": "T1", "shots": 1 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 },
+      { "action": "engage", "target": "T6", "shots": 1 },
+      { "action": "reload" },
+      { "action": "move", "from": "P1", "to": "P2" },
+      { "action": "engage", "target": "T1", "shots": 1 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 },
+      { "action": "engage", "target": "T6", "shots": 1 },
+      { "action": "engage", "target": "T1", "shots": 1, "string": 2, "at": "P1" },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 },
+      { "action": "engage", "target": "T6", "shots": 1 },
+      { "action": "reload" },
+      { "action": "move", "from": "P1", "to": "P2" },
+      { "action": "engage", "target": "T1", "shots": 1 },
+      { "action": "engage", "target": "T2", "shots": 1 },
+      { "action": "engage", "target": "T3", "shots": 1 },
+      { "action": "engage", "target": "T4", "shots": 1 },
+      { "action": "engage", "target": "T5", "shots": 1 },
+      { "action": "engage", "target": "T6", "shots": 1 }
+    ]
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://uspsa.org/resources/classifiers/18-01.pdf",
+        "credit": "USPSA",
+        "caption": "Схема из бланка",
+        "file": "media/uspsa/18-01-diag.webp"
+      }
+    ]
+  },
   "related": ["baseball-standards-uspsa"]
 }

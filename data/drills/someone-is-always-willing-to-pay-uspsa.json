@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "id": "someone-is-always-willing-to-pay-uspsa",
-  "name": { "ru": "Самуан Из Олвэйс Виллин Ту Пей (USPSA 18-07)", "en": "Someone Is Always Willing To Pay (USPSA 18-07)" },
-  "discipline": ["carbine"],
+  "name": { "ru": "Someone Is Always Willing To Pay (USPSA 18-07)" },
+  "discipline": ["carbine", "pistol-traumatic"],
   "source": {
     "origin": "USPSA",
     "kind": "uspsa-classifier",
@@ -12,34 +12,76 @@
   "difficulty": 3,
   "fireMode": ["live"],
   "rounds": 8,
-  "needsReview": true,
-  "distance": { "min": 7, "max": 11, "unit": "m" },
+  "distance": { "min": 6.4, "max": 11, "unit": "m" },
   "targets": [
     { "type": "ipsc-metric", "count": 3 },
-    { "type": "steel-popper", "count": 2 }
+    { "type": "steel-popper", "count": 2 },
+    { "type": "ipsc-no-shoot", "count": 1 }
   ],
   "parTimes": [
-    { "level": "novice", "time": 14.0 },
-    { "level": "intermediate", "time": 11.0 },
-    { "level": "advanced", "time": 9.0 },
-    { "level": "master", "time": 7.0 }
+    { "level": "novice", "time": 14 },
+    { "level": "intermediate", "time": 11 },
+    { "level": "advanced", "time": 9 },
+    { "level": "master", "time": 7 }
   ],
-  "scoring": { "type": "par-time" },
+  "scoring": { "type": "hit-factor", "points": 40 },
   "goal": {
-    "ru": "Скоростная связка: три картона или два мини-поппера, перезарядка и остальные мишени",
-    "en": "Speed shoot: three paper or two mini-poppers first, reload, then the rest"
+    "ru": "Скоростное упражнение Comstock на выбор группы: три картонных мишени по два выстрела или два мини-поппера, после обязательной перезарядки — оставшиеся мишени. Бумага в зачёт по лучшим 2 пробоинам, сталь засчитывается только при падении. Автор — дизайн-команда Nationals."
+  },
+  "setup": {
+    "ru": "Разметка: T1 и T2 сзади на 11 м (36 футах), зазор между краями 0,6 м (2 фута), T2 в 0,9 м (3 футах) слева от осевой\nПеред T1 ношот вплотную — левый край по левому краю зоны A, верх по низу надписи мишени\nМини-попперы P1 и P2 на 9,1 м (30 футах) с зазором 0,3 м (1 фут), P1 в 0,6 м (2 футах) от T2\nT3 впереди на 6,4 м (21 футах) в 0,9 м (3 футах) справа от осевой\nБокс 0,9×0,9 м (3×3 фута) на осевой\nВерх мишеней на 1,5 м (5 футах)\nСтарт: в боксе лицом в сторону мишеней\nПистолет заряжен и в кобуре, карабин — приклад у пояса, ствол в сторону мишеней"
   },
   "steps": {
     "ru": [
-      "Дистанция ~6,5–11 м (прикидка по 21–36 футам на диаграмме) — сверить по официальной диаграмме USPSA; три картона T1–T3 и два мини-поппера P1–P2, верх мишеней 5 футов; но-шут выровнен с краем зоны A",
-      "Старт: в зоне стрельбы лицом в сторону мишеней; для карабина — приклад у пояса, ствол в сторону мишеней",
-      "Поразить T1–T3 или P1–P2 (группа на выбор)",
-      "Обязательная перезарядка, затем поразить оставшиеся мишени",
-      "Засчитываются лучшие 2 пробоины с бумаги; сталь засчитывается только при падении"
+      "По сигналу: из бокса поразить T1–T3 по два выстрела в каждую или P1 и P2 по одному\nПорядок групп на выбор стрелка",
+      "Обязательная перезарядка и поразить оставшиеся мишени",
+      "Мишени: перед T1 ношот вплотную, T3 впереди справа от осевой, сталь засчитывается только при падении",
+      "Счёт: Comstock, 8 выстрелов, 40 очков, лучшие 2 пробоины на бумагу"
     ]
   },
-  "safety": { "ru": "Сталь рядом с картонами — ствол только в секторе своей группы, перезарядка без разворота" },
-  "equipment": ["карабин", "2 магазина на 8+ патронов", "подсумок для магазинов"],
+  "safety": {
+    "ru": "Сталь стоит рядом с картонами — ствол только в секторе своей группы. Палец вне спусковой скобы на перезарядке."
+  },
+  "equipment": [
+    "пистолет или карабин под пистолетный патрон (PCC)",
+    "2 магазина (в каждом не меньше 6 патронов)",
+    "кобура и подсумок для магазинов"
+  ],
   "variants": { "ru": ["Авторы — дизайн-команда Nationals"] },
+  "layout": {
+    "unit": "m",
+    "width": 6,
+    "depth": 11.5,
+    "realDepth": 11.5,
+    "positions": [{ "id": "S1", "x": 3, "y": 0.3, "label": { "ru": "бокс" } }],
+    "targets": [
+      { "id": "T1", "type": "ipsc-metric", "x": 0.8, "y": 11, "distance": 11 },
+      { "id": "T2", "type": "ipsc-metric", "x": 1.86, "y": 11, "distance": 11 },
+      { "id": "NS1", "type": "ipsc-no-shoot", "x": 0.8, "y": 11, "distance": 11 },
+      { "id": "P1", "type": "steel-popper", "x": 2.85, "y": 9.1, "distance": 9.1 },
+      { "id": "P2", "type": "steel-popper", "x": 3.46, "y": 9.1, "distance": 9.1 },
+      { "id": "T3", "type": "ipsc-metric", "x": 4.14, "y": 6.4, "distance": 6.4 }
+    ],
+    "barriers": [],
+    "movement": [],
+    "sequence": [
+      { "action": "engage", "target": "T1", "shots": 2 },
+      { "action": "engage", "target": "T2", "shots": 2 },
+      { "action": "engage", "target": "T3", "shots": 2 },
+      { "action": "reload" },
+      { "action": "engage", "target": "P1", "shots": 1 },
+      { "action": "engage", "target": "P2", "shots": 1 }
+    ]
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://uspsa.org/resources/classifiers/18-07.pdf",
+        "credit": "USPSA",
+        "caption": "Схема из бланка",
+        "file": "media/uspsa/18-07-diag.webp"
+      }
+    ]
+  },
   "related": ["double-deal-2-uspsa"]
 }
