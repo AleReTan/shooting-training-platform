@@ -205,3 +205,25 @@ const twoShotsLayout: Layout = {
     { action: 'engage', target: 'T2', shots: 1 },
   ],
 };
+
+// Шесть выстрелов по одной мишени в три подхода — как серия «GO TO PRONE».
+const sixShotsLayout: Layout = {
+  ...tinyLayout,
+  sequence: [
+    { action: 'engage', target: 'T1', shots: 2 },
+    { action: 'engage', target: 'T1', shots: 2 },
+    { action: 'engage', target: 'T1', shots: 2 },
+  ],
+};
+
+test('после конца проигрывания над мишенью остаётся полный счёт — 2+2+2, а не на один меньше', () => {
+  const { tick } = manualClock();
+  render(<SequencePlayer layout={sixShotsLayout} />);
+  const label = () =>
+    document.querySelector('[data-target="T1"] .diagram-target-label')?.textContent ?? '';
+  fireEvent.click(screen.getByText('Проиграть'));
+  for (let t = 0; t < 6000; t += 50) tick(50);
+  expect(screen.getByText('Проиграть')).toBeTruthy(); // проигрывание закончилось само
+  expect(label()).toBe('T1 · 8 м · ×6');
+  expect(document.querySelector('.diagram-target--active')).toBeNull();
+});

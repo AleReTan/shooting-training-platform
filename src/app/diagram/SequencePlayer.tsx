@@ -119,8 +119,10 @@ function StringPlayer(props: {
     rafRef.current = nextFrame(loop);
   };
 
-  // по часам — пока играем и на паузе (картинка замирает); иначе — выбранный шаг
-  const onClock = playing || resume;
+  // по часам — пока играем, на паузе (картинка замирает) и после конца: финальный кадр
+  // остаётся с полным счётом (сброс оставлял над мишенью на один выстрел меньше);
+  // иначе — выбранный шаг
+  const onClock = stepIndex < 0 && (playing || t > 0);
   const playback: PlaybackState | undefined = onClock
     ? stateAt(timeline, t, { snapMoves: reducedMotion })
     : states[stepIndex];
