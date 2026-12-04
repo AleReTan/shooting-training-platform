@@ -143,13 +143,13 @@
       { "action": "move", "from": "L25R", "to": "L50" },
       { "action": "engage", "target": "FL", "shots": 2, "string": 5 },
       { "action": "engage", "target": "FR", "shots": 2 },
-      { "action": "engage", "target": "CL", "shots": 2 },
-      { "action": "engage", "target": "CR", "shots": 2 },
+      { "action": "engage", "target": "CL", "shots": 2 , "posture": "prone"},
+      { "action": "engage", "target": "CR", "shots": 2 , "posture": "prone"},
       { "action": "move", "from": "L50", "to": "L25" },
       { "action": "engage", "target": "FL", "shots": 2 },
       { "action": "engage", "target": "FR", "shots": 2 },
-      { "action": "engage", "target": "CL", "shots": 2 },
-      { "action": "engage", "target": "CR", "shots": 2 },
+      { "action": "engage", "target": "CL", "shots": 2 , "posture": "kneeling"},
+      { "action": "engage", "target": "CR", "shots": 2 , "posture": "kneeling"},
       { "action": "move", "from": "L25", "to": "L10", "string": 6, "engage": [
         { "target": "FL", "shots": 5 },
         { "target": "FR", "shots": 5 }

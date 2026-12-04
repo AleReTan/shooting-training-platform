@@ -66,13 +66,13 @@
     "barriers": [{ "kind": "table", "x": 4, "y": 0.8 }, { "kind": "chair", "x": 4, "y": 0.3 }],
     "movement": [],
     "sequence": [
-      { "action": "engage", "target": "T1", "shots": 2 },
-      { "action": "engage", "target": "T2", "shots": 2 },
-      { "action": "engage", "target": "T3", "shots": 2 },
+      { "action": "engage", "target": "T1", "shots": 2 , "posture": "sitting"},
+      { "action": "engage", "target": "T2", "shots": 2 , "posture": "sitting"},
+      { "action": "engage", "target": "T3", "shots": 2 , "posture": "sitting"},
       { "action": "reload" },
-      { "action": "engage", "target": "T4", "shots": 2 },
-      { "action": "engage", "target": "T5", "shots": 2 },
-      { "action": "engage", "target": "T6", "shots": 2 }
+      { "action": "engage", "target": "T4", "shots": 2 , "posture": "sitting"},
+      { "action": "engage", "target": "T5", "shots": 2 , "posture": "sitting"},
+      { "action": "engage", "target": "T6", "shots": 2 , "posture": "sitting"}
     ]
   },
   "media": {

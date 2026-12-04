@@ -34,9 +34,9 @@
     "positions": [{ "id": "P1", "x": 4, "y": 1, "label": { "ru": "позиция" } }],
     "targets": [{ "id": "T1", "x": 4, "y": 26, "type": "ipsc-metric" }],
     "sequence": [
-      { "action": "engage", "target": "T1", "shots": 2 },
-      { "action": "engage", "target": "T1", "shots": 2 },
-      { "action": "engage", "target": "T1", "shots": 2 }
+      { "action": "engage", "target": "T1", "shots": 2 , "posture": "standing"},
+      { "action": "engage", "target": "T1", "shots": 2 , "posture": "kneeling"},
+      { "action": "engage", "target": "T1", "shots": 2 , "posture": "prone"}
     ]
   },
   "related": ["position-flow", "armor-baseline-standard", "position-standard-kneeling"]

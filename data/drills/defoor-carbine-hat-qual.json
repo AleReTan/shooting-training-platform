@@ -39,7 +39,7 @@
     "depth": 10,
     "positions": [{ "id": "P1", "x": 4, "y": 1, "label": { "ru": "старт, стоя" } }],
     "targets": [{ "id": "T1", "x": 4, "y": 8, "type": "b8", "distance": 91 }],
-    "sequence": [{ "action": "engage", "target": "T1", "shots": 10 }]
+    "sequence": [{ "action": "engage", "target": "T1", "shots": 10 , "posture": "prone"}]
   },
   "related": ["bill-drill-carbine", "defoor-carbine-test-1"]
 }

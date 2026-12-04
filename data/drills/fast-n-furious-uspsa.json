@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "fast-n-furious-uspsa",
-  "name": { "ru": "Fast'n Furious", "en": "Fast'n Furious" },
+  "name": { "ru": "Fast'n Furious (USPSA 99-42)", "en": "Fast'n Furious (USPSA 99-42)" },
   "discipline": ["carbine", "pistol-traumatic"],
   "source": {
     "origin": "USPSA",

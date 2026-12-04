@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "tight-squeeze-uspsa",
-  "name": { "ru": "Tight Squeeze", "en": "Tight Squeeze" },
+  "name": { "ru": "Tight Squeeze (USPSA 99-48)", "en": "Tight Squeeze (USPSA 99-48)" },
   "discipline": ["carbine", "pistol-traumatic"],
   "source": {
     "origin": "USPSA",

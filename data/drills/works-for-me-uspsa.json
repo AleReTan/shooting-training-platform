@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "works-for-me-uspsa",
   "name": {
-    "ru": "Works For Me",
-    "en": "Works For Me"
+    "ru": "Works For Me (USPSA 99-41)",
+    "en": "Works For Me (USPSA 99-41)"
   },
   "discipline": [
     "carbine",

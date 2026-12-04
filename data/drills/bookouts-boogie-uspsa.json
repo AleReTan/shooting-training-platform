@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "bookouts-boogie-uspsa",
-  "name": { "ru": "Bookout's Boogie", "en": "Bookout's Boogie" },
+  "name": { "ru": "Bookout's Boogie (USPSA 99-57)", "en": "Bookout's Boogie (USPSA 99-57)" },
   "discipline": ["carbine", "pistol-traumatic"],
   "source": {
     "origin": "USPSA",

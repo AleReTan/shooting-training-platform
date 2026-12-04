@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "lazy-man-standards-uspsa",
-  "name": { "ru": "Lazy Man Standards", "en": "Lazy Man Standards" },
+  "name": { "ru": "Lazy Man Standards (USPSA 99-59)", "en": "Lazy Man Standards (USPSA 99-59)" },
   "discipline": ["carbine", "pistol-traumatic"],
   "source": {
     "origin": "USPSA",

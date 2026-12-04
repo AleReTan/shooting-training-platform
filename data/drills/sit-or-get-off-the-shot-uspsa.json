@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "sit-or-get-off-the-shot-uspsa",
-  "name": { "ru": "Sit Or Get Off The Shot", "en": "Sit Or Get Off The Shot" },
+  "name": { "ru": "Sit Or Get Off The Shot (USPSA 99-61)", "en": "Sit Or Get Off The Shot (USPSA 99-61)" },
   "discipline": ["carbine", "pistol-traumatic"],
   "source": {
     "origin": "USPSA",

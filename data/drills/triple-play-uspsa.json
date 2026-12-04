@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "triple-play-uspsa",
   "name": {
-    "ru": "Triple Play",
-    "en": "Triple Play"
+    "ru": "Triple Play (USPSA 99-53)",
+    "en": "Triple Play (USPSA 99-53)"
   },
   "discipline": [
     "carbine",

@@ -232,3 +232,25 @@ test('без положений цепочки нет, и схема не ста
   expect(none.container.querySelector('.diagram-posture')).toBeNull();
   expect(none.container.querySelector('svg')?.getAttribute('viewBox')).toBe(box);
 });
+
+// Позиции вплотную друг над другом (тесты Дифура: зигзаг с шагом около метра)
+const tight: Layout = {
+  unit: 'm',
+  width: 8,
+  depth: 12,
+  positions: [
+    { id: 'P1', x: 4, y: 10 },
+    { id: 'P2', x: 3, y: 9 },
+  ],
+  targets: [{ id: 'T1', x: 4, y: 12, type: 'ipsc-metric' }],
+};
+const twoChains = new Map([
+  ['P1', [{ posture: 'kneeling' as const, from: 0, to: 0 }]],
+  ['P2', [{ posture: 'prone' as const, from: 1, to: 1 }]],
+]);
+
+test('позиции вплотную друг над другом: цепочка верхней не рисуется — легла бы на нижнюю', () => {
+  const { container } = render(<LayoutDiagram layout={tight} postures={twoChains} />);
+  expect(container.querySelector('[data-position="P1"] .diagram-posture')).toBeNull();
+  expect(container.querySelector('[data-position="P2"] .diagram-posture')?.textContent).toBe('лёжа');
+});

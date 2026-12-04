@@ -94,7 +94,8 @@
       {
         "action": "engage",
         "target": "T1",
-        "shots": 6
+        "shots": 6,
+        "posture": "prone"
       }
     ]
   },

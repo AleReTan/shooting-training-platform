@@ -39,7 +39,11 @@
     "depth": 28,
     "positions": [{ "id": "P1", "x": 5, "y": 1, "label": { "ru": "старт" } }],
     "targets": [{ "id": "T1", "x": 5, "y": 26, "type": "ipsc-metric" }],
-    "sequence": [{ "action": "engage", "target": "T1", "shots": 3 }]
+    "sequence": [
+      { "action": "engage", "target": "T1", "shots": 1, "posture": "standing" },
+      { "action": "engage", "target": "T1", "shots": 1, "posture": "kneeling" },
+      { "action": "engage", "target": "T1", "shots": 1, "posture": "prone" }
+    ]
   },
   "related": ["position-standard-standing", "position-standard-kneeling", "position-standard-prone"]
 }

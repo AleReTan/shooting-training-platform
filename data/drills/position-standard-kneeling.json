@@ -38,7 +38,7 @@
     "depth": 28,
     "positions": [{ "id": "P1", "x": 5, "y": 1, "label": { "ru": "старт, с колена" } }],
     "targets": [{ "id": "T1", "x": 5, "y": 26, "type": "ipsc-metric" }],
-    "sequence": [{ "action": "engage", "target": "T1", "shots": 5 }]
+    "sequence": [{ "action": "engage", "target": "T1", "shots": 5 , "posture": "kneeling"}]
   },
   "related": ["position-standard-standing", "barricade-kneeling"]
 }

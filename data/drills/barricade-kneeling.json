@@ -43,8 +43,8 @@
     ],
     "barriers": [{ "x": 7, "y": 4, "kind": "wall" }],
     "sequence": [
-      { "action": "engage", "target": "T1", "shots": 2 },
-      { "action": "engage", "target": "T2", "shots": 2 }
+      { "action": "engage", "target": "T1", "shots": 2 , "posture": "kneeling"},
+      { "action": "engage", "target": "T2", "shots": 2 , "posture": "kneeling"}
     ]
   },
   "related": ["position-standard-kneeling", "bilateral-barrier-switch"]

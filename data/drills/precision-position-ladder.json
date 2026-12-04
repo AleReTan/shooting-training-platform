@@ -96,17 +96,20 @@
       {
         "action": "engage",
         "target": "T1",
-        "shots": 3
+        "shots": 3,
+        "posture": "prone"
       },
       {
         "action": "engage",
         "target": "T1",
-        "shots": 3
+        "shots": 3,
+        "posture": "kneeling"
       },
       {
         "action": "engage",
         "target": "T1",
-        "shots": 3
+        "shots": 3,
+        "posture": "standing"
       }
     ]
   },

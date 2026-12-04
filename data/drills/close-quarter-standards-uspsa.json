@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "close-quarter-standards-uspsa",
-  "name": { "ru": "Close Quarter Standards", "en": "Close Quarter Standards" },
+  "name": { "ru": "Close Quarter Standards (USPSA 99-46)", "en": "Close Quarter Standards (USPSA 99-46)" },
   "discipline": ["carbine", "pistol-traumatic"],
   "source": {
     "origin": "USPSA",

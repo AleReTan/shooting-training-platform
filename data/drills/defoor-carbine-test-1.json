@@ -55,15 +55,15 @@
     ],
     "sequence": [
       { "action": "move", "from": "P1", "to": "P2" },
-      { "action": "engage", "target": "T1", "shots": 10 },
+      { "action": "engage", "target": "T1", "shots": 10 , "posture": "prone"},
       { "action": "move", "from": "P2", "to": "P3" },
-      { "action": "engage", "target": "T1", "shots": 8 },
+      { "action": "engage", "target": "T1", "shots": 8 , "posture": "kneeling"},
       { "action": "move", "from": "P3", "to": "P4" },
-      { "action": "engage", "target": "T1", "shots": 6 },
+      { "action": "engage", "target": "T1", "shots": 6 , "posture": "standing"},
       { "action": "move", "from": "P4", "to": "P5" },
-      { "action": "engage", "target": "T1", "shots": 4 },
+      { "action": "engage", "target": "T1", "shots": 4 , "posture": "standing"},
       { "action": "move", "from": "P5", "to": "P6" },
-      { "action": "engage", "target": "T1", "shots": 2 }
+      { "action": "engage", "target": "T1", "shots": 2 , "posture": "standing"}
     ]
   },
   "related": ["defoor-carbine-test-2", "defoor-carbine-hat-qual"]

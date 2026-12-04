@@ -54,9 +54,9 @@
       { "action": "move", "from": "PL-T", "to": "PR-T" },
       { "action": "engage", "target": "T2", "shots": 2 },
       { "action": "move", "from": "PR-T", "to": "PR-B" },
-      { "action": "engage", "target": "T3", "shots": 2 },
+      { "action": "engage", "target": "T3", "shots": 2 , "posture": "kneeling"},
       { "action": "move", "from": "PR-B", "to": "PL-B" },
-      { "action": "engage", "target": "T4", "shots": 2 }
+      { "action": "engage", "target": "T4", "shots": 2 , "posture": "kneeling"}
     ]
   },
   "related": ["transition-window-window", "offset-behind-barricade", "position-flow"]

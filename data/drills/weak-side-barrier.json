@@ -39,7 +39,7 @@
     "barriers": [{ "x": 7, "y": 4, "kind": "wall" }],
     "sequence": [
       { "action": "engage", "target": "T1", "shots": 4 },
-      { "action": "engage", "target": "T2", "shots": 4 }
+      { "action": "engage", "target": "T2", "shots": 4 , "posture": "kneeling"}
     ]
   },
   "related": ["offset-behind-barricade", "bilateral-barrier-switch", "transition-window-window"]

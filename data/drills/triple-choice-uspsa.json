@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "triple-choice-uspsa",
-  "name": { "ru": "Triple Choice", "en": "Triple Choice" },
+  "name": { "ru": "Triple Choice (USPSA 99-47)", "en": "Triple Choice (USPSA 99-47)" },
   "discipline": ["carbine", "pistol-traumatic"],
   "source": {
     "origin": "USPSA",

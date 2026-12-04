@@ -33,7 +33,6 @@ export function LayoutDiagram(props: {
   const chainText = (chain: PostureLink[]): string => chain.map((l) => POSTURE_LABELS[l.posture]).join(' → ');
   const CHAIN = 16; // полоса под меткой позиции под цепочку положений
   const W = layout.width * S + 2 * M;
-  const H = layout.depth * S + 2 * M + CAP + (postures?.size ? CHAIN : 0);
   const px = (x: number) => x * S + M;
   const py = (y: number) => (layout.depth - y) * S + M + CAP;
 
@@ -59,6 +58,23 @@ export function LayoutDiagram(props: {
   // ширина текста при кегле 11 px: узкие знаки (пробел, точка, разделитель) — 3 px, прочие — 6.5
   const textWidth = (text: string): number => [...text].reduce((s, ch) => s + (/[ ·,.]/.test(ch) ? 3 : 6.5), 0);
   const overlap = (a: Box, b: Box): number => Math.max(0, Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)) * Math.max(0, Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0));
+
+  // Цепочка положений рисуется под меткой позиции. Когда снизу вплотную стоит другая
+  // позиция (тесты Дифура: зигзаг с шагом около метра), текст лёг бы на её кружок —
+  // там цепочка не рисуется: одно положение и так названо в легенде.
+  // shortcut: в тесном месте не рисуется и цепочка из 2+ положений; when to upgrade — если появится такая карточка, размещать цепочку сбоку от метки.
+  const chainOf = (p: LayoutPosition): PostureLink[] | undefined => {
+    const chain = postures?.get(p.id);
+    if (!chain?.length) return undefined;
+    const half = Math.max(9, textWidth(chainText(chain)) / 2);
+    const crowded = layout.positions.some((q) => {
+      const below = py(q.y) - py(p.y); // экранные координаты: > 0, когда q ниже p
+      const w = Math.max(9, textWidth(q.id) / 2);
+      return q !== p && below > 0 && below <= 44 && px(q.x) + w > px(p.x) - half && px(q.x) - w < px(p.x) + half;
+    });
+    return crowded ? undefined : chain;
+  };
+  const H = layout.depth * S + 2 * M + CAP + (layout.positions.some((p) => chainOf(p)) ? CHAIN : 0);
   const obstacles: Box[] = [];
   for (const t of layout.targets) {
     const steel = t.type.includes('steel') && !t.type.includes('steel-square');
@@ -73,9 +89,9 @@ export function LayoutDiagram(props: {
   }
   for (const p of layout.positions) {
     // кружок и метка «P1», а под ними — цепочка положений, когда она есть
-    const chain = postures?.get(p.id);
-    const half = chain?.length ? Math.max(9, textWidth(chainText(chain)) / 2) : 9;
-    obstacles.push({ x0: px(p.x) - half, y0: py(p.y) - 8, x1: px(p.x) + half, y1: py(p.y) + (chain?.length ? 38 : 24) });
+    const chain = chainOf(p);
+    const half = chain ? Math.max(9, textWidth(chainText(chain)) / 2) : 9;
+    obstacles.push({ x0: px(p.x) - half, y0: py(p.y) - 8, x1: px(p.x) + half, y1: py(p.y) + (chain ? 38 : 24) });
   }
   const labelY = new Map<string, number>();
   const rowOf = (t: LayoutTargetRef): number => Math.round(t.y * 2) / 2;
@@ -257,8 +273,8 @@ export function LayoutDiagram(props: {
       {/* Позиции стрелка; смена положений на месте — цепочкой под меткой,
           текущий шаг (activeStep) подсвечен */}
       {layout.positions.map((p) => {
-        const chain = postures?.get(p.id);
-        const half = chain?.length ? textWidth(chainText(chain)) / 2 : 0;
+        const chain = chainOf(p);
+        const half = chain ? textWidth(chainText(chain)) / 2 : 0;
         const step = playback?.activeStep;
         return (
           <g key={p.id} data-position={p.id} class={off(p.id) ? 'diagram--dim' : undefined}>
