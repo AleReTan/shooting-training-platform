@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
-import { localized, FIRE_LABELS_PLURAL, SOURCE_KIND_LABELS } from '../../app/i18n';
+import { localized, FIRE_LABELS_PLURAL } from '../../app/i18n';
 import {
   filterDrills,
   hasActiveFilters,
@@ -10,7 +10,7 @@ import {
   type CatalogState,
 } from './filters';
 import { DrillCard } from './DrillCard';
-import { CourseCard } from './CourseCard';
+import { sortAuthors, touchAuthor } from './authors';
 import { TagChip } from '../../ui/TagChip';
 import { Segmented } from '../../ui/Segmented';
 import { navigate } from '../../app/router';
@@ -26,7 +26,7 @@ import type { Discipline, FireMode } from '../../data/types';
 const LIST_STEP = 100;
 
 export default function CatalogPage({ data }: { data: AppData }) {
-  const { drills, drillById, courses, taxonomy } = data;
+  const { drills, taxonomy } = data;
 
   // Фильтры — один объект (CatalogState): сброс, «есть активные» и мемо
   // зависят только от него, новое поле не требует правок в пяти местах.
@@ -47,22 +47,13 @@ export default function CatalogPage({ data }: { data: AppData }) {
     [taxonomy],
   );
 
-  // Источники для фильтра: тип источника → origin'ы по убыванию количества.
-  const sourceGroups = useMemo(() => {
-    const byKind = new Map<string, Map<string, number>>();
-    for (const d of drills) {
-      const origins = byKind.get(d.source.kind) ?? new Map();
-      origins.set(d.source.origin, (origins.get(d.source.origin) ?? 0) + 1);
-      byKind.set(d.source.kind, origins);
-    }
-    return [...byKind.entries()]
-      .map(([kind, origins]) => ({
-        kind,
-        origins: [...origins.entries()].sort((a, b) => b[1] - a[1]).map(([o]) => o),
-        size: [...origins.values()].reduce((s, n) => s + n, 0),
-      }))
-      .sort((a, b) => b.size - a.size);
-  }, [drills]);
+  // Авторы для фильтра — одним списком, без рубрик по типу: T-Rex Arms стоит в
+  // общем ряду, как CLIFF. Выше те, кем пользовались чаще, равный счёт — по алфавиту;
+  // после смены фильтра счётчик автора уже вырос — порядок пересчитывается с ним.
+  const origins = useMemo(
+    () => sortAuthors([...new Set(drills.map((d) => d.source.origin))]),
+    [drills, state.source],
+  );
 
   const filters = useMemo(() => toCatalogFilters(state, favorites), [state, favorites]);
   const visible = useMemo(() => filterDrills(drills, filters), [drills, filters]);
@@ -160,17 +151,18 @@ export default function CatalogPage({ data }: { data: AppData }) {
           <select
             aria-label="Источник"
             value={state.source}
-            onChange={(e) => patch({ source: (e.target as HTMLSelectElement).value })}
+            onChange={(e) => {
+              const v = (e.target as HTMLSelectElement).value;
+              // отбор по автору — обращение к нему: в следующий раз он стоит выше
+              if (v) touchAuthor(v);
+              patch({ source: v });
+            }}
           >
             <option value="">любой источник</option>
-            {sourceGroups.map((g) => (
-              <optgroup key={g.kind} label={SOURCE_KIND_LABELS[g.kind as keyof typeof SOURCE_KIND_LABELS] ?? g.kind}>
-                {g.origins.map((o) => (
-                  <option key={o} value={o}>
-                    {o}
-                  </option>
-                ))}
-              </optgroup>
+            {origins.map((o) => (
+              <option key={o} value={o}>
+                {o}
+              </option>
             ))}
           </select>
 
@@ -247,17 +239,6 @@ export default function CatalogPage({ data }: { data: AppData }) {
           </>
         ) : null}
       </p>
-
-      {courses.length ? (
-        <section class="courses">
-          <h3>Курсы</h3>
-          <div class="drill-list">
-            {courses.map((c) => (
-              <CourseCard key={c.id} course={c} drillById={drillById} />
-            ))}
-          </div>
-        </section>
-      ) : null}
 
       {visible.length === 0 ? (
         <div class="empty">

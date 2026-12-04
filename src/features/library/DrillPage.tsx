@@ -1,11 +1,12 @@
 // Карточка упражнения: все разделы схемы Drill (спека §8 п.2).
 
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import { localized, localizedList, PAR_LABELS, FIRE_LABELS } from '../../app/i18n';
 import { SequencePlayer } from '../../app/diagram/SequencePlayer';
 import { HitFactorSheet } from '../calc/HitFactorSheet';
 import { TimerPanel } from '../../features/timer/TimerPanel';
 import { useFavorites } from './favorites';
+import { touchAuthor } from './authors';
 import { presentText, type PresentedText } from './stepText';
 import { distanceText } from './DrillCard';
 import type { AppData } from '../../data/load';
@@ -43,6 +44,11 @@ export function DrillPage({ id, data }: { id: string; data: AppData }) {
   const [favorites, toggleFav] = useFavorites();
   const [copied, setCopied] = useState(false);
   const drill = drillById.get(id);
+
+  // открытие упражнения — обращение к автору: в фильтре каталога он поднимается
+  useEffect(() => {
+    if (drill) touchAuthor(drill.source.origin);
+  }, [drill]);
 
   if (!drill) {
     return (

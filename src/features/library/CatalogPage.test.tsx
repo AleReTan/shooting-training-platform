@@ -131,21 +131,42 @@ test('тренировка дня выбирается из видимого с�
   expect(window.location.hash).toBe(`#/drill/${expected}`);
 });
 
-test('фильтр «Источник»: варианты сгруппированы по типу, выбор сужает список', () => {
+test('фильтр «Источник»: авторы одним списком по алфавиту, без рубрик; выбор сужает список', () => {
   render(<CatalogPage data={data} />);
   const select = screen.getByLabelText('Источник') as HTMLSelectElement;
-  expect(select.textContent).toContain('Общая практика карабинных курсов');
-  expect(select.textContent).toContain('shootie.pro · Травма');
+  // рубрик «курс», «классика», «форум» нет: T-Rex Arms стоит в общем ряду, как CLIFF
+  expect(select.querySelectorAll('optgroup')).toHaveLength(0);
+  const options = Array.from(select.options).map((o) => o.textContent);
+  expect(options.slice(0, 4)).toEqual(['любой источник', 'Ben Stoeger', 'Bill Wilson', 'CLIFF']);
+  // латиница впереди кириллицы: T-Rex Arms и USPSA — перед тремя русскими названиями источников
+  expect(options.slice(-5)).toEqual([
+    'T-Rex Arms',
+    'USPSA',
+    'карабинная адаптация',
+    'Общая практика карабинных курсов',
+    'Пистолетная классика',
+  ]);
 
-  fireEvent.change(select, { target: { value: 'Steel Challenge' } });
-  expect(screen.queryByText('1-to-5')).toBeNull(); // Kyle Lamb, классика
-  expect(document.querySelectorAll('.drill-card').length).toBeGreaterThan(0);
+  fireEvent.change(select, { target: { value: 'T-Rex Arms' } });
+  const trex = data.drills.filter((d) => d.source.origin === 'T-Rex Arms').length;
+  expect(screen.getByText(`Найдено ${trex} из ${data.drills.length}`)).toBeTruthy();
+  expect(document.querySelectorAll('.drill-card')).toHaveLength(trex);
 });
 
-test('курсы показаны карточками с агрегатами', () => {
+test('автор, по которому фильтровали, в следующий раз стоит первым; остальные — по алфавиту', () => {
+  const { unmount } = render(<CatalogPage data={data} />);
+  fireEvent.change(screen.getByLabelText('Источник'), { target: { value: 'T-Rex Arms' } });
+  unmount();
   render(<CatalogPage data={data} />);
-  expect(screen.getByText('10 упражнений')).toBeTruthy();
-  expect(screen.getByRole('link', { name: /карабинный путь/ })).toBeTruthy();
+  const options = Array.from((screen.getByLabelText('Источник') as HTMLSelectElement).options).map((o) => o.textContent);
+  expect(options.slice(0, 5)).toEqual(['любой источник', 'T-Rex Arms', 'Ben Stoeger', 'Bill Wilson', 'CLIFF']);
+});
+
+test('рубрики «Курсы» в каталоге нет: упражнения курса идут в общем списке', () => {
+  const { container } = render(<CatalogPage data={data} />);
+  expect(container.querySelector('.courses')).toBeNull();
+  expect(screen.queryByRole('link', { name: /карабинный путь/ })).toBeNull();
+  expect(document.querySelectorAll('.drill-card')).toHaveLength(100);
 });
 
 test('счётчик показывает «N из M» и сбрасывает фильтры', () => {

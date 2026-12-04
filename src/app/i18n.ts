@@ -1,6 +1,6 @@
 // RU первичен, EN — fallback (спека §1, §8).
 
-import type { FireMode, Localized, LocalizedList, ParLevel, SourceKind } from '../data/types';
+import type { FireMode, Localized, LocalizedList, ParLevel } from '../data/types';
 
 /** Подписи уровней пар-таймов — одни на карточку упражнения и таймер. */
 export const PAR_LABELS: Record<ParLevel, string> = {
@@ -20,17 +20,6 @@ export const FIRE_LABELS: Record<FireMode, string> = {
 export const FIRE_LABELS_PLURAL: Record<FireMode, string> = {
   live: 'огневые',
   dry: 'холостые',
-};
-
-/** Тип источника упражнения (фильтр каталога, группы в select). */
-export const SOURCE_KIND_LABELS: Record<SourceKind, string> = {
-  classic: 'классика',
-  'uspsa-classifier': 'USPSA классифаер',
-  'steel-challenge': 'Steel Challenge',
-  book: 'книга',
-  forum: 'форум',
-  adaptation: 'адаптация',
-  course: 'курс',
 };
 
 /** Русская плюрализация: plural(2, 'фаза', 'фазы', 'фаз'). */

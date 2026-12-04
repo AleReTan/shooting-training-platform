@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { render, screen, fireEvent, cleanup, waitFor } from '@testing-library/preact';
 import { DrillPage } from './DrillPage';
+import { sortAuthors } from './authors';
 import { loadData, type AppData } from '../../data/load';
 import { shortId } from '../../data/shortId';
 
@@ -14,6 +15,18 @@ beforeAll(async () => {
 afterEach(cleanup);
 
 const text = (sel: string) => document.querySelector(sel)?.textContent ?? '';
+
+test('открытое упражнение засчитывается своему автору — в фильтре каталога он поднимется', () => {
+  window.localStorage.clear();
+  window.localStorage.setItem('shooting-authors-v1', '{"USPSA": 3}');
+  render(<DrillPage id="go-to-prone-nods" data={data} />);
+  expect(sortAuthors(['USPSA', 'CLIFF'])).toEqual(['USPSA', 'CLIFF']); // одно открытие — ещё не обгон
+
+  cleanup();
+  render(<DrillPage id="the-wall" data={data} />);
+  render(<DrillPage id="one-target-nods" data={data} />); // три упражнения CLIFF против трёх обращений к USPSA — равный счёт не в её пользу
+  expect(sortAuthors(['USPSA', 'CLIFF'])[0]).toBe('CLIFF');
+});
 
 test('карточка Bill Drill: имя, шаги, пар-таймы, курс, схема', () => {
   render(<DrillPage id="bill-drill-carbine" data={data} />);

@@ -3,9 +3,19 @@
 
 import { localized, plural } from '../../app/i18n';
 import type { AppData } from '../../data/load';
-import type { CourseItem, Localized } from '../../data/types';
+import type { Course, CourseItem, Drill, Localized } from '../../data/types';
 import { DifficultyTicks, distanceText } from './DrillCard';
-import { courseStats } from './CourseCard';
+
+/** Итоги курса по его упражнениям: список, патроны и диапазон сложности. */
+function courseStats(course: Course, drillById: Map<string, Drill>) {
+  const drills = course.items.map((it) => drillById.get(it.drillId)).filter((d): d is Drill => !!d);
+  return {
+    drills,
+    rounds: drills.reduce((s, d) => s + d.rounds, 0),
+    dmin: drills.length ? Math.min(...drills.map((d) => d.difficulty)) : 1,
+    dmax: drills.length ? Math.max(...drills.map((d) => d.difficulty)) : 5,
+  };
+}
 
 export function CoursePage({ id, data }: { id: string; data: AppData }) {
   const { courseById, drillById } = data;
