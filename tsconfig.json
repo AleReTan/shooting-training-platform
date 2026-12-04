@@ -15,9 +15,7 @@
     "forceConsistentCasingInFileNames": true,
     "useDefineForClassFields": true,
     "types": ["node", "vite/client", "vite-plugin-pwa/client"],
-    "resolveJsonModule": true,
-    "baseUrl": ".",
-    "paths": { "@/*": ["src/*"] }
+    "resolveJsonModule": true
   },
   "include": ["src", "tools", "vite.config.ts"]
 }
