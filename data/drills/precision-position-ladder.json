@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "precision-position-ladder",
   "name": {
-    "ru": "100 м: лесенка позиций",
+    "ru": "100 m Position Ladder",
     "en": "100 m Position Ladder"
   },
   "discipline": [

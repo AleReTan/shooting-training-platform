@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "reload-tactical-par",
-  "name": { "ru": "Тактическая перезарядка на пар", "en": "Tactical Reload on Par" },
+  "name": { "ru": "Tactical Reload on Par", "en": "Tactical Reload on Par" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["reload", "reload-tactical", "accuracy"],

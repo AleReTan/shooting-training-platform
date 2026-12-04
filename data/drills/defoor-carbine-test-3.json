@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "defoor-carbine-test-3",
-  "name": { "ru": "Тест №3 Дифура — карабин (200 ярдов)", "en": "Defoor Carbine Test 3" },
+  "name": { "ru": "Defoor Carbine Test 3", "en": "Defoor Carbine Test 3" },
   "discipline": ["carbine"],
   "source": {
     "origin": "Kyle Defoor / Defoor Proformance Shooting",

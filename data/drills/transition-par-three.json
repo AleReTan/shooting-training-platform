@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "transition-par-three",
-  "name": { "ru": "Три цели на жёсткий пар", "en": "Three Targets, Hard Par" },
+  "name": { "ru": "Three Targets, Hard Par", "en": "Three Targets, Hard Par" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["transitions", "speed", "accuracy", "first-shot"],

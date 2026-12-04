@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "move-retreat-single",
-  "name": { "ru": "Отход: одна цель", "en": "Moving Back: Single Target" },
+  "name": { "ru": "Moving Back: Single Target", "en": "Moving Back: Single Target" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["movement", "movement-retreat", "recoil-control", "accuracy"],

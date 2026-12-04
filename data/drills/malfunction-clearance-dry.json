@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "malfunction-clearance-dry",
   "name": {
-    "ru": "Устранение задержек (холостая)",
+    "ru": "Malfunction Clearance (Dry)",
     "en": "Malfunction Clearance (Dry)"
   },
   "discipline": [

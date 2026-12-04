@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "armor-march-shoot",
-  "name": { "ru": "Броня: марш и серия", "en": "Armor: March Then Shoot" },
+  "name": { "ru": "Armor: March Then Shoot", "en": "Armor: March Then Shoot" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["armor", "stress", "accuracy", "speed"],

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "defoor-pistol-test-5",
-  "name": { "ru": "Тест №5 Дифура — пистолет (билл-лестница)", "en": "Defoor Pistol Test 5" },
+  "name": { "ru": "Defoor Pistol Test 5", "en": "Defoor Pistol Test 5" },
   "discipline": ["pistol-traumatic"],
   "source": {
     "origin": "Kyle Defoor / Defoor Proformance Shooting",

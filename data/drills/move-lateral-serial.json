@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "move-lateral-serial",
-  "name": { "ru": "Боковой коридор: три цели", "en": "Lateral Corridor: Three Targets" },
+  "name": { "ru": "Lateral Corridor: Three Targets", "en": "Lateral Corridor: Three Targets" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["movement", "movement-lateral", "transitions", "accuracy"],

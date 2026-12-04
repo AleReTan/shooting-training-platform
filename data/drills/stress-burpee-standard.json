@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "stress-burpee-standard",
-  "name": { "ru": "Бёрпи и стандарт", "en": "Burpees Then Standard" },
+  "name": { "ru": "Burpees Then Standard", "en": "Burpees Then Standard" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["stress", "accuracy", "speed", "recoil-control"],

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "bilateral-switch-par",
-  "name": { "ru": "Смена плеча на пар", "en": "Shoulder Switch on Par" },
+  "name": { "ru": "Shoulder Switch on Par", "en": "Shoulder Switch on Par" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["bilateral", "speed", "accuracy"],

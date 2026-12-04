@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "move-forward-steel",
-  "name": { "ru": "Вперёд по сталям", "en": "Advance on Steel" },
+  "name": { "ru": "Advance on Steel", "en": "Advance on Steel" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["movement", "movement-forward", "transitions", "accuracy"],

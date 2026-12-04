@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "defoor-pistol-test-3",
-  "name": { "ru": "Тест №3 Дифура — пистолет (B-8, 23 м)", "en": "Defoor Pistol Test 3" },
+  "name": { "ru": "Defoor Pistol Test 3", "en": "Defoor Pistol Test 3" },
   "discipline": ["pistol-traumatic"],
   "source": {
     "origin": "Kyle Defoor / Defoor Proformance Shooting",

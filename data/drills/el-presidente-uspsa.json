@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "el-presidente-uspsa",
-  "name": { "ru": "Эль Президенте (USPSA 99-11)", "en": "El Presidente (USPSA 99-11)" },
+  "name": { "ru": "El Presidente (USPSA 99-11)", "en": "El Presidente (USPSA 99-11)" },
   "discipline": ["carbine", "pistol-traumatic"],
   "source": {
     "origin": "USPSA",

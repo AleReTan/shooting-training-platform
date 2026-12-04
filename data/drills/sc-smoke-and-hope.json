@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "sc-smoke-and-hope",
-  "name": { "ru": "Steel Challenge: Дым и надежда", "en": "Steel Challenge: Smoke & Hope" },
+  "name": { "ru": "Steel Challenge: Smoke & Hope", "en": "Steel Challenge: Smoke & Hope" },
   "discipline": ["carbine"],
   "source": {
     "origin": "Steel Challenge",

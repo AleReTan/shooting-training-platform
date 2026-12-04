@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "transition-with-move",
-  "name": { "ru": "Перенос с шагом", "en": "Transition with a Step" },
+  "name": { "ru": "Transition with a Step", "en": "Transition with a Step" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["transitions", "movement", "movement-lateral", "speed"],

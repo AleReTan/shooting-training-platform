@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "sc-pendulum",
-  "name": { "ru": "Steel Challenge: Пендулум", "en": "Steel Challenge: Pendulum" },
+  "name": { "ru": "Steel Challenge: Pendulum", "en": "Steel Challenge: Pendulum" },
   "discipline": ["carbine"],
   "source": {
     "origin": "Steel Challenge",

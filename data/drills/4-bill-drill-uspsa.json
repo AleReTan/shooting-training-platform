@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "4-bill-drill-uspsa",
-  "name": { "ru": "4 Билл Дрилл (USPSA 08-01)", "en": "4 Bill Drill (USPSA 08-01)" },
+  "name": { "ru": "4 Bill Drill (USPSA 08-01)", "en": "4 Bill Drill (USPSA 08-01)" },
   "discipline": ["carbine", "pistol-traumatic"],
   "source": {
     "origin": "USPSA",

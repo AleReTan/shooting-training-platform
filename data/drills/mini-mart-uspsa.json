@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "mini-mart-uspsa",
-  "name": { "ru": "Мини-Март (USPSA 99-21)", "en": "Mini-Mart (USPSA 99-21)" },
+  "name": { "ru": "Mini-Mart (USPSA 99-21)", "en": "Mini-Mart (USPSA 99-21)" },
   "discipline": ["carbine", "pistol-traumatic"],
   "source": {
     "origin": "USPSA",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "barricade-kneeling",
-  "name": { "ru": "С колена из-за баррикады", "en": "Kneeling Behind Barricade" },
+  "name": { "ru": "Kneeling Behind Barricade", "en": "Kneeling Behind Barricade" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["positions", "kneeling", "barricade", "cover"],

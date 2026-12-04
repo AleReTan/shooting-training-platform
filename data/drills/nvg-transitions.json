@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "nvg-transitions",
-  "name": { "ru": "ПНВ: перенос по трём целям", "en": "NVG: Three-Target Transitions" },
+  "name": { "ru": "NVG: Three-Target Transitions", "en": "NVG: Three-Target Transitions" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["nvg", "transitions", "speed", "accuracy"],

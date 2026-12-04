@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "sc-roundabout",
-  "name": { "ru": "Steel Challenge: Раундэбаут", "en": "Steel Challenge: Roundabout" },
+  "name": { "ru": "Steel Challenge: Roundabout", "en": "Steel Challenge: Roundabout" },
   "discipline": ["carbine"],
   "source": {
     "origin": "Steel Challenge",

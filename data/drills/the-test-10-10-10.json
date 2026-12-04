@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "the-test-10-10-10",
-  "name": { "ru": "Тест 10-10-10 (карабин)", "en": "The Test 10-10-10 (carbine)" },
+  "name": { "ru": "The Test 10-10-10 (carbine)", "en": "The Test 10-10-10 (carbine)" },
   "discipline": ["carbine"],
   "source": {
     "origin": "Gabe White",

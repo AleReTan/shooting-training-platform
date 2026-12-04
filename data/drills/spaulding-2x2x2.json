@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "spaulding-2x2x2",
-  "name": { "ru": "2×2×2 (Споулдинг)", "en": "2x2x2 (Spaulding)" },
+  "name": { "ru": "2x2x2 (Spaulding)", "en": "2x2x2 (Spaulding)" },
   "discipline": ["pistol-traumatic"],
   "source": {
     "origin": "Dave Spaulding",

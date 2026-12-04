@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "position-standard-kneeling",
-  "name": { "ru": "Стандарт с колена: 5 в «А»", "en": "Kneeling Standard: 5 in A" },
+  "name": { "ru": "Kneeling Standard: 5 in A", "en": "Kneeling Standard: 5 in A" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["positions", "kneeling", "accuracy"],

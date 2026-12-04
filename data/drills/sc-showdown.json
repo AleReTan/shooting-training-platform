@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "sc-showdown",
-  "name": { "ru": "Steel Challenge: Шоудаун", "en": "Steel Challenge: Showdown" },
+  "name": { "ru": "Steel Challenge: Showdown", "en": "Steel Challenge: Showdown" },
   "discipline": ["carbine"],
   "source": {
     "origin": "Steel Challenge",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "reload-emergency-steel",
-  "name": { "ru": "Перезарядка по стали", "en": "Reload on Steel" },
+  "name": { "ru": "Reload on Steel", "en": "Reload on Steel" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["reload", "reload-emergency", "speed"],

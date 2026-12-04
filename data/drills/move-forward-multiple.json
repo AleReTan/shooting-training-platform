@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "move-forward-multiple",
-  "name": { "ru": "Движение вперёд: три цели", "en": "Moving Forward: Three Targets" },
+  "name": { "ru": "Moving Forward: Three Targets", "en": "Moving Forward: Three Targets" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["movement", "movement-forward", "transitions", "recoil-control"],

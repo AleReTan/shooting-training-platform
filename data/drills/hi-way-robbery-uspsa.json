@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "hi-way-robbery-uspsa",
-  "name": { "ru": "Ограбление на шоссе (USPSA 19-02)", "en": "Hi-Way Robbery (USPSA 19-02)" },
+  "name": { "ru": "Hi-Way Robbery (USPSA 19-02)", "en": "Hi-Way Robbery (USPSA 19-02)" },
   "discipline": ["carbine", "pistol-traumatic"],
   "source": {
     "origin": "USPSA",

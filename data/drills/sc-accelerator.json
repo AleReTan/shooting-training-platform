@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "sc-accelerator",
-  "name": { "ru": "Steel Challenge: Акселератор", "en": "Steel Challenge: Accelerator" },
+  "name": { "ru": "Steel Challenge: Accelerator", "en": "Steel Challenge: Accelerator" },
   "discipline": ["carbine"],
   "source": {
     "origin": "Steel Challenge",

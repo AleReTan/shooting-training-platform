@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "defoor-pistol-test-4",
-  "name": { "ru": "Тест №4 Дифура — пистолет (сближение, 10 с)", "en": "Defoor Pistol Test 4" },
+  "name": { "ru": "Defoor Pistol Test 4", "en": "Defoor Pistol Test 4" },
   "discipline": ["pistol-traumatic"],
   "source": {
     "origin": "Kyle Defoor / Defoor Proformance Shooting",

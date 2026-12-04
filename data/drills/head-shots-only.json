@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "head-shots-only",
-  "name": { "ru": "Только головная зона", "en": "Head Shots Only" },
+  "name": { "ru": "Head Shots Only", "en": "Head Shots Only" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["accuracy", "speed"],

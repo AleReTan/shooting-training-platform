@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "sc-outer-limits",
-  "name": { "ru": "Steel Challenge: Аутер лимитс", "en": "Steel Challenge: Outer Limits" },
+  "name": { "ru": "Steel Challenge: Outer Limits", "en": "Steel Challenge: Outer Limits" },
   "discipline": ["carbine"],
   "source": {
     "origin": "Steel Challenge",

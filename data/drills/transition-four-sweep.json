@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "transition-four-sweep",
-  "name": { "ru": "Свип по четырём", "en": "Four-Target Sweep" },
+  "name": { "ru": "Four-Target Sweep", "en": "Four-Target Sweep" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["transitions", "speed", "accuracy", "recoil-control"],

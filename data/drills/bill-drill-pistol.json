@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "bill-drill-pistol",
-  "name": { "ru": "Билл Дрилл (пистолет)", "en": "Bill Drill (pistol)" },
+  "name": { "ru": "Bill Drill (pistol)", "en": "Bill Drill (pistol)" },
   "discipline": ["pistol-traumatic"],
   "source": {
     "origin": "Bill Wilson",

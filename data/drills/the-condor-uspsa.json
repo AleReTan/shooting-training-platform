@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "the-condor-uspsa",
-  "name": { "ru": "Кондор (USPSA 18-08)", "en": "The Condor (USPSA 18-08)" },
+  "name": { "ru": "The Condor (USPSA 18-08)", "en": "The Condor (USPSA 18-08)" },
   "discipline": ["carbine", "pistol-traumatic"],
   "source": {
     "origin": "USPSA",

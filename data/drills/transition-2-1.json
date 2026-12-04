@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "transition-2-1",
-  "name": { "ru": "Перенос 2+1", "en": "Transition 2+1" },
+  "name": { "ru": "Transition 2+1", "en": "Transition 2+1" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["transitions", "speed", "accuracy"],

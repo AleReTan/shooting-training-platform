@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "paper-poppers-uspsa",
-  "name": { "ru": "Бумажные попперы (USPSA 03-05)", "en": "Paper Poppers (USPSA 03-05)" },
+  "name": { "ru": "Paper Poppers (USPSA 03-05)", "en": "Paper Poppers (USPSA 03-05)" },
   "discipline": ["carbine", "pistol-traumatic"],
   "source": {
     "origin": "USPSA",

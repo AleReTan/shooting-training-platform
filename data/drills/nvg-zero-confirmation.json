@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "nvg-zero-confirmation",
   "name": {
-    "ru": "ПНВ: подтверждение нуля",
+    "ru": "NVG: Zero Confirmation",
     "en": "NVG: Zero Confirmation"
   },
   "discipline": [

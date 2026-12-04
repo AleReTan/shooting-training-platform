@@ -18,28 +18,28 @@ afterEach(() => {
 
 test('каталог показывает упражнения (первый экран списка)', () => {
   render(<CatalogPage data={data} />);
-  expect(screen.getByText('Билл Дрилл (карабин)')).toBeTruthy();
-  expect(screen.getByText('Билл Дрилл (пистолет)')).toBeTruthy();
+  expect(screen.getByText('Bill Drill (carbine)')).toBeTruthy();
+  expect(screen.getByText('Bill Drill (pistol)')).toBeTruthy();
 });
 
 test('фильтры переживают возврат из упражнения в каталог', () => {
   const { unmount } = render(<CatalogPage data={data} />);
   fireEvent.click(screen.getByRole('radio', { name: 'холостые' }));
-  fireEvent.input(screen.getByLabelText('Поиск'), { target: { value: 'стена' } });
+  fireEvent.input(screen.getByLabelText('Поиск'), { target: { value: 'wall' } });
   unmount(); // ушли на страницу упражнения — каталог размонтировался
 
   render(<CatalogPage data={data} />);
-  expect((screen.getByLabelText('Поиск') as HTMLInputElement).value).toBe('стена');
+  expect((screen.getByLabelText('Поиск') as HTMLInputElement).value).toBe('wall');
   expect(screen.getByRole('radio', { name: 'холостые' }).getAttribute('aria-checked')).toBe('true');
-  expect(screen.getByText('Стена (холостая)')).toBeTruthy();
-  expect(screen.queryByText('Билл Дрилл (карабин)')).toBeNull();
+  expect(screen.getByText('Wall Drill (dry)')).toBeTruthy();
+  expect(screen.queryByText('Bill Drill (carbine)')).toBeNull();
 });
 
 test('поиск фильтрует карточки', () => {
   render(<CatalogPage data={data} />);
   fireEvent.input(screen.getByLabelText('Поиск'), { target: { value: '1-to-5' } });
-  expect(screen.getByText('От 1 до 5')).toBeTruthy();
-  expect(screen.queryByText('Билл Дрилл (карабин)')).toBeNull();
+  expect(screen.getByText('1-to-5')).toBeTruthy();
+  expect(screen.queryByText('Bill Drill (carbine)')).toBeNull();
 });
 
 test('фильтр «тип тренировки»: варианты «огневые» и «холостые»', () => {
@@ -54,21 +54,21 @@ test('фильтр «тип тренировки»: варианты «огне�
 test('фильтр fireMode «холостые» оставляет только dry', () => {
   render(<CatalogPage data={data} />);
   fireEvent.click(screen.getByRole('radio', { name: 'холостые' }));
-  expect(screen.getByText('Стена (холостая)')).toBeTruthy();
-  expect(screen.queryByText('От 1 до 5')).toBeNull();
+  expect(screen.getByText('Wall Drill (dry)')).toBeTruthy();
+  expect(screen.queryByText('1-to-5')).toBeNull();
 });
 
 test('фильтр «Оружие: пистолет» оставляет пистолетные упражнения', () => {
   render(<CatalogPage data={data} />);
   fireEvent.change(screen.getByLabelText('Оружие'), { target: { value: 'pistol-traumatic' } });
-  expect(screen.getByText('Билл Дрилл (пистолет)')).toBeTruthy();
-  expect(screen.queryByText('Билл Дрилл (карабин)')).toBeNull();
+  expect(screen.getByText('Bill Drill (pistol)')).toBeTruthy();
+  expect(screen.queryByText('Bill Drill (carbine)')).toBeNull();
 });
 
 test('сложность «лёгкая» (1–2) прячет третью и выше', () => {
   render(<CatalogPage data={data} />);
   fireEvent.click(screen.getByRole('radio', { name: 'лёгкая' }));
-  expect(screen.getByText('Билл Дрилл (карабин)')).toBeTruthy(); // сложность 2
+  expect(screen.getByText('Bill Drill (carbine)')).toBeTruthy(); // сложность 2
   expect(screen.queryByText('3-V (USPSA 03-04)')).toBeNull(); // сложность 3
 });
 
@@ -76,14 +76,14 @@ test('сложность «средняя» (3) прячет и лёгкие, и
   render(<CatalogPage data={data} />);
   fireEvent.click(screen.getByRole('radio', { name: 'средняя' }));
   expect(screen.getByText('3-V (USPSA 03-04)')).toBeTruthy(); // сложность 3, ранний по сортировке
-  expect(screen.queryByText('Билл Дрилл (карабин)')).toBeNull(); // сложность 2
-  expect(screen.queryByText('Броня: марш и серия')).toBeNull(); // сложность 4
+  expect(screen.queryByText('Bill Drill (carbine)')).toBeNull(); // сложность 2
+  expect(screen.queryByText('Armor: March Then Shoot')).toBeNull(); // сложность 4
 });
 
 test('сложность «сложная» (4–5) прячет всё легче четвёртой', () => {
   render(<CatalogPage data={data} />);
   fireEvent.click(screen.getByRole('radio', { name: 'сложная' }));
-  expect(screen.getByText('Броня: марш и серия')).toBeTruthy(); // сложность 4
+  expect(screen.getByText('Armor: March Then Shoot')).toBeTruthy(); // сложность 4
   expect(screen.queryByText('3-V (USPSA 03-04)')).toBeNull(); // сложность 3
 });
 
@@ -96,22 +96,22 @@ test('ряды тегов подписаны как группы (навыки, 
 test('чип тега «Первый выстрел» оставляет одно упражнение', () => {
   render(<CatalogPage data={data} />);
   fireEvent.click(screen.getByRole('button', { name: 'Первый выстрел' }));
-  expect(screen.getByText('От 1 до 5')).toBeTruthy();
-  expect(screen.queryByText('Билл Дрилл (карабин)')).toBeNull();
+  expect(screen.getByText('1-to-5')).toBeTruthy();
+  expect(screen.queryByText('Bill Drill (carbine)')).toBeNull();
 });
 
 test('второй тап по чипу исключает тег (−режим), третий снимает', () => {
   render(<CatalogPage data={data} />);
   const chip = () => screen.getByRole('button', { name: /Первый выстрел/ });
 
-  fireEvent.click(chip()); // фильтр: только «От 1 до 5»
-  expect(screen.queryByText('Билл Дрилл (карабин)')).toBeNull();
+  fireEvent.click(chip()); // фильтр: только «1-to-5»
+  expect(screen.queryByText('Bill Drill (carbine)')).toBeNull();
 
   fireEvent.click(chip()); // исключение: всё, кроме тега
   expect(chip().textContent).toContain('−');
   expect(chip().getAttribute('aria-pressed')).toBe('true');
-  expect(screen.getByText('Билл Дрилл (карабин)')).toBeTruthy();
-  expect(screen.queryByText('От 1 до 5')).toBeNull();
+  expect(screen.getByText('Bill Drill (carbine)')).toBeTruthy();
+  expect(screen.queryByText('1-to-5')).toBeNull();
 
   fireEvent.click(chip()); // снят: счётчик снова полный
   expect(chip().getAttribute('aria-pressed')).toBe('false');
@@ -138,7 +138,7 @@ test('фильтр «Источник»: варианты сгруппирова
   expect(select.textContent).toContain('shootie.pro · Травма');
 
   fireEvent.change(select, { target: { value: 'Steel Challenge' } });
-  expect(screen.queryByText('От 1 до 5')).toBeNull(); // Kyle Lamb, классика
+  expect(screen.queryByText('1-to-5')).toBeNull(); // Kyle Lamb, классика
   expect(document.querySelectorAll('.drill-card').length).toBeGreaterThan(0);
 });
 
@@ -158,7 +158,7 @@ test('счётчик показывает «N из M» и сбрасывает �
 
   fireEvent.click(screen.getByText('сбросить фильтры'));
   expect(screen.getByText(`Найдено ${total} из ${total}`)).toBeTruthy();
-  expect(screen.getByText('Билл Дрилл (карабин)')).toBeTruthy();
+  expect(screen.getByText('Bill Drill (carbine)')).toBeTruthy();
 });
 
 test('тренировка дня: кнопка ведёт на страницу упражнения', () => {
@@ -169,14 +169,14 @@ test('тренировка дня: кнопка ведёт на страницу
 
 test('избранное: звезда сохраняет в localStorage, чип сужает список', () => {
   render(<CatalogPage data={data} />);
-  const card = screen.getByText('Билл Дрилл (карабин)').closest('.drill-card') as HTMLElement;
+  const card = screen.getByText('Bill Drill (carbine)').closest('.drill-card') as HTMLElement;
   fireEvent.click(card.querySelector('.drill-card__star') as HTMLElement);
   expect(JSON.parse(window.localStorage.getItem('shooting-favorites-v1') ?? '[]')).toContain(
     'bill-drill-carbine',
   );
 
   fireEvent.click(screen.getByRole('button', { name: 'избранное' }));
-  expect(screen.getByText('Билл Дрилл (карабин)')).toBeTruthy();
+  expect(screen.getByText('Bill Drill (carbine)')).toBeTruthy();
   expect(screen.queryByText('3-V (USPSA 03-04)')).toBeNull();
 });
 
@@ -184,7 +184,7 @@ test('избранное из соседней вкладки не затира�
   render(<CatalogPage data={data} />);
   // пока каталог открыт, другая вкладка добавила своё избранное
   window.localStorage.setItem('shooting-favorites-v1', JSON.stringify(['one-to-five']));
-  const card = screen.getByText('Билл Дрилл (карабин)').closest('.drill-card') as HTMLElement;
+  const card = screen.getByText('Bill Drill (carbine)').closest('.drill-card') as HTMLElement;
   fireEvent.click(card.querySelector('.drill-card__star') as HTMLElement);
   const stored = JSON.parse(window.localStorage.getItem('shooting-favorites-v1') ?? '[]');
   expect(stored).toContain('one-to-five'); // не затёрт
@@ -196,7 +196,7 @@ test('пустой результат: «Ничего не найдено» + к
   fireEvent.input(screen.getByLabelText('Поиск'), { target: { value: 'квантовая баллистика' } });
   expect(screen.getByText('Ничего не найдено')).toBeTruthy();
   fireEvent.click(screen.getByText('Сбросить'));
-  expect(screen.getByText('Билл Дрилл (карабин)')).toBeTruthy();
+  expect(screen.getByText('Bill Drill (carbine)')).toBeTruthy();
 });
 
 test('длинный список рендерится шагом: 100 карточек + «показать ещё»', () => {

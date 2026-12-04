@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "deja-vu-uspsa",
-  "name": { "ru": "Дежа Вю (USPSA 20-02)", "en": "Deja Vu (USPSA 20-02)" },
+  "name": { "ru": "Deja Vu (USPSA 20-02)", "en": "Deja Vu (USPSA 20-02)" },
   "discipline": ["carbine", "pistol-traumatic"],
   "source": {
     "origin": "USPSA",

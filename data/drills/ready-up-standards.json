@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "ready-up-standards",
-  "name": { "ru": "Ready-Up: выход в цель", "en": "Ready-Up Standards" },
+  "name": { "ru": "Ready-Up Standards", "en": "Ready-Up Standards" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["first-shot", "speed", "standing", "accuracy"],

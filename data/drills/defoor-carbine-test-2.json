@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "defoor-carbine-test-2",
-  "name": { "ru": "Тест №2 Дифура — карабин (рандаун 100 ярдов)", "en": "Defoor Carbine Test 2" },
+  "name": { "ru": "Defoor Carbine Test 2", "en": "Defoor Carbine Test 2" },
   "discipline": ["carbine"],
   "source": {
     "origin": "Kyle Defoor / Defoor Proformance Shooting",

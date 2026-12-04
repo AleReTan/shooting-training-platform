@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "stress-breath-control",
   "name": {
-    "ru": "Сброс пульса перед выстрелом",
+    "ru": "Heart-Rate Reset Before the Shot",
     "en": "Heart-Rate Reset Before the Shot"
   },
   "discipline": [

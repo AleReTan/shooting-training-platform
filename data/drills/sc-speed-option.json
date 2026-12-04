@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "sc-speed-option",
-  "name": { "ru": "Steel Challenge: Спид опшн", "en": "Steel Challenge: Speed Option" },
+  "name": { "ru": "Steel Challenge: Speed Option", "en": "Steel Challenge: Speed Option" },
   "discipline": ["carbine"],
   "source": {
     "origin": "Steel Challenge",

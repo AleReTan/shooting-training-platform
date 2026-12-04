@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "six-chickens-uspsa",
-  "name": { "ru": "Шесть цыплят (USPSA 03-02)", "en": "Six Chickens (USPSA 03-02)" },
+  "name": { "ru": "Six Chickens (USPSA 03-02)", "en": "Six Chickens (USPSA 03-02)" },
   "discipline": ["carbine", "pistol-traumatic"],
   "source": {
     "origin": "USPSA",

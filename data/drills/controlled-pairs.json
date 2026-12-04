@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "controlled-pairs",
-  "name": { "ru": "Контролируемые пары", "en": "Controlled Pairs" },
+  "name": { "ru": "Controlled Pairs", "en": "Controlled Pairs" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["recoil-control", "speed", "accuracy"],

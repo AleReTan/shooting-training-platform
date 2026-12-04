@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "slice-the-pie",
-  "name": { "ru": "Срезание угла", "en": "Slice the Pie" },
+  "name": { "ru": "Slice the Pie", "en": "Slice the Pie" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["cover", "accuracy", "first-shot", "movement"],

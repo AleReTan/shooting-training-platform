@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "box-drill",
-  "name": { "ru": "Бокс-дрилл: квадрат", "en": "Box Drill" },
+  "name": { "ru": "Box Drill", "en": "Box Drill" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["movement", "movement-lateral", "transitions", "reload", "reload-tactical"],

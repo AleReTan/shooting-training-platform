@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "five-by-five",
-  "name": { "ru": "Пять-на-пять", "en": "5x5" },
+  "name": { "ru": "5x5", "en": "5x5" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["accuracy", "speed", "standing"],

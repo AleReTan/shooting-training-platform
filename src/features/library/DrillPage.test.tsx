@@ -18,7 +18,7 @@ const text = (sel: string) => document.querySelector(sel)?.textContent ?? '';
 test('карточка Bill Drill: имя, шаги, пар-таймы, курс, схема', () => {
   render(<DrillPage id="bill-drill-carbine" data={data} />);
 
-  expect(screen.getByText('Билл Дрилл (карабин)')).toBeTruthy();
+  expect(screen.getByText('Bill Drill (carbine)')).toBeTruthy();
   expect(screen.getByText(/Bill Wilson/)).toBeTruthy();
 
   // шаги — нумерованным списком
@@ -46,7 +46,7 @@ test('карточка Bill Drill: имя, шаги, пар-таймы, курс
 
 test('карточка Стены: тип «холостая», не «сухая»', () => {
   render(<DrillPage id="wall-dry" data={data} />);
-  expect(screen.getByText('Стена (холостая)')).toBeTruthy();
+  expect(screen.getByText('Wall Drill (dry)')).toBeTruthy();
   const meta = document.querySelector('.drill-card__meta')?.textContent ?? '';
   expect(meta).toContain('холостая');
   expect(meta).not.toContain('сухая');

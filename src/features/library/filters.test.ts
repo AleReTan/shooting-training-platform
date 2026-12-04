@@ -47,7 +47,7 @@ test('AND: тег + fireMode', () => {
 });
 
 test('query по имени (без учёта регистра)', () => {
-  const res = run({ query: 'билл', tags: [] });
+  const res = run({ query: 'BILL drill', tags: [] });
   expect(res.map((d) => d.id)).toEqual(['bill-drill-carbine']);
 });
 

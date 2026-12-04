@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "move-retreat-multiple",
-  "name": { "ru": "Отход: три цели", "en": "Moving Back: Three Targets" },
+  "name": { "ru": "Moving Back: Three Targets", "en": "Moving Back: Three Targets" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["movement", "movement-retreat", "transitions", "recoil-control"],

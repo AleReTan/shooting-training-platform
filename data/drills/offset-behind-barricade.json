@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "offset-behind-barricade",
-  "name": { "ru": "Смещение за укрытием", "en": "Offset Behind Barricade" },
+  "name": { "ru": "Offset Behind Barricade", "en": "Offset Behind Barricade" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["barricade", "cover", "positions", "standing", "accuracy"],

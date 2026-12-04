@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "defoor-carbine-hat-qual",
-  "name": { "ru": "Хэт-квал Дифура (карабин)", "en": "Defoor Carbine Hat Qual" },
+  "name": { "ru": "Defoor Carbine Hat Qual", "en": "Defoor Carbine Hat Qual" },
   "discipline": ["carbine"],
   "source": {
     "origin": "Kyle Defoor / Defoor Proformance Shooting",

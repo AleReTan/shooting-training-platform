@@ -6,7 +6,7 @@ import type { Localized } from './types';
 test('loadData находит данные и строит индексы', async () => {
   const data = await loadData();
   expect(data.drills.length).toBeGreaterThanOrEqual(3);
-  expect(data.drillById.get('one-to-five')?.name.ru).toBe('От 1 до 5');
+  expect(data.drillById.get('one-to-five')?.name.ru).toBe('1-to-5');
   expect(data.courses.length).toBeGreaterThanOrEqual(1);
   expect(data.taxonomy.tags.length).toBeGreaterThan(10);
   expect(data.taxonomy.parLevels).toContain('master');

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "stress-partner-callout",
-  "name": { "ru": "Команда партнёра на пульсе", "en": "Partner Callout Under Stress" },
+  "name": { "ru": "Partner Callout Under Stress", "en": "Partner Callout Under Stress" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["stress", "transitions", "first-shot", "speed"],

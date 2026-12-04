@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "rapid-string-five",
-  "name": { "ru": "Быстрая пятёрка", "en": "Rapid Five" },
+  "name": { "ru": "Rapid Five", "en": "Rapid Five" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["recoil-control", "speed"],

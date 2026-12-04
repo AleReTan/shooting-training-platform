@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "stress-sprint-first-shot",
-  "name": { "ru": "Спринт и первый выстрел", "en": "Sprint Then First Shot" },
+  "name": { "ru": "Sprint Then First Shot", "en": "Sprint Then First Shot" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["stress", "first-shot", "accuracy", "speed"],

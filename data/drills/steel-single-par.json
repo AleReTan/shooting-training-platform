@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "steel-single-par",
-  "name": { "ru": "Одиночная сталь на пар", "en": "Single Steel on Par" },
+  "name": { "ru": "Single Steel on Par", "en": "Single Steel on Par" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["speed", "first-shot", "accuracy"],

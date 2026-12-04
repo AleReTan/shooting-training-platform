@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "reload-emergency-off-axis",
-  "name": { "ru": "Аварийная перезарядка с уходом с линии", "en": "Emergency Reload Off-Axis" },
+  "name": { "ru": "Emergency Reload Off-Axis", "en": "Emergency Reload Off-Axis" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["reload", "reload-emergency", "movement-lateral"],

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "position-standard-standing",
-  "name": { "ru": "Стандарт стоя: 5 в «А»", "en": "Standing Standard: 5 in A" },
+  "name": { "ru": "Standing Standard: 5 in A", "en": "Standing Standard: 5 in A" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["positions", "standing", "accuracy", "speed"],

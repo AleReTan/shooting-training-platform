@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "big-barricade-ii-uspsa",
-  "name": { "ru": "Большая баррикада II (USPSA 06-02)", "en": "Big Barricade II (USPSA 06-02)" },
+  "name": { "ru": "Big Barricade II (USPSA 06-02)", "en": "Big Barricade II (USPSA 06-02)" },
   "discipline": ["carbine", "pistol-traumatic"],
   "source": {
     "origin": "USPSA",

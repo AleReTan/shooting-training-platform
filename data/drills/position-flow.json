@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "position-flow",
-  "name": { "ru": "Поток позиций: стоя-колено-лёжа", "en": "Position Flow: Standing-Kneeling-Prone" },
+  "name": { "ru": "Position Flow: Standing-Kneeling-Prone", "en": "Position Flow: Standing-Kneeling-Prone" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["positions", "standing", "kneeling", "prone", "speed"],

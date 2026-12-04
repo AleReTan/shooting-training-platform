@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "move-lateral-single",
-  "name": { "ru": "Движение вбок: одна цель", "en": "Lateral Movement: Single Target" },
+  "name": { "ru": "Lateral Movement: Single Target", "en": "Lateral Movement: Single Target" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["movement", "movement-lateral", "bilateral", "recoil-control"],

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "move-forward-single",
-  "name": { "ru": "Движение вперёд: одна цель", "en": "Moving Forward: Single Target" },
+  "name": { "ru": "Moving Forward: Single Target", "en": "Moving Forward: Single Target" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["movement", "movement-forward", "recoil-control", "accuracy"],

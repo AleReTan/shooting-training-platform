@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "move-forward-then-static",
-  "name": { "ru": "Подход и точный выстрел", "en": "Advance, Then One Precise Shot" },
+  "name": { "ru": "Advance, Then One Precise Shot", "en": "Advance, Then One Precise Shot" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["movement", "movement-forward", "accuracy"],

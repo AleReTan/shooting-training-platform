@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "stress-run-400",
-  "name": { "ru": "Бег 400 м и серия", "en": "400 m Run Then String" },
+  "name": { "ru": "400 m Run Then String", "en": "400 m Run Then String" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["stress", "speed", "accuracy", "first-shot"],

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "transition-barricade-ports",
-  "name": { "ru": "Порты: верх — низ", "en": "Ports: High and Low" },
+  "name": { "ru": "Ports: High and Low", "en": "Ports: High and Low" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["transitions", "positions", "kneeling", "cover", "accuracy"],

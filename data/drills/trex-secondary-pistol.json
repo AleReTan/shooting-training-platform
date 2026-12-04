@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "trex-secondary-pistol",
-  "name": { "ru": "T-Rex: Secondary Pistol", "en": "T-Rex: Secondary Pistol Assessment" },
+  "name": { "ru": "T-Rex: Secondary Pistol Assessment", "en": "T-Rex: Secondary Pistol Assessment" },
   "discipline": ["carbine", "pistol-traumatic"],
   "source": {
     "origin": "T-Rex Arms",

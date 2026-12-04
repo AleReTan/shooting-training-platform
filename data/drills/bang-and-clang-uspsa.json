@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "bang-and-clang-uspsa",
-  "name": { "ru": "Bang and Clang (USPSA 99-62)", "en": "Bang and Clang" },
+  "name": { "ru": "Bang and Clang", "en": "Bang and Clang" },
   "discipline": ["carbine", "pistol-traumatic"],
   "source": {
     "origin": "USPSA",

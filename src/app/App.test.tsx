@@ -23,7 +23,7 @@ test('App: «Загрузка…» до готовности данных, за�
 test('App: #/d/<код> — короткая ссылка открывает упражнение; незнакомый код → «не найдено»', async () => {
   window.location.hash = `#/d/${shortId('bill-drill-carbine')}`;
   render(<App />);
-  await screen.findByRole('heading', { level: 2, name: 'Билл Дрилл (карабин)' }, { timeout: 5000 });
+  await screen.findByRole('heading', { level: 2, name: 'Bill Drill (carbine)' }, { timeout: 5000 });
   cleanup();
 
   window.location.hash = '#/d/zzzzzz';

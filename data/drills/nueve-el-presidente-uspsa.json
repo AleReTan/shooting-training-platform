@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "nueve-el-presidente-uspsa",
-  "name": { "ru": "Нуэво Эль Президенте (USPSA 99-22)", "en": "Nuevo El Presidente (USPSA 99-22)" },
+  "name": { "ru": "Nuevo El Presidente (USPSA 99-22)", "en": "Nuevo El Presidente (USPSA 99-22)" },
   "discipline": ["carbine", "pistol-traumatic"],
   "source": {
     "origin": "USPSA",

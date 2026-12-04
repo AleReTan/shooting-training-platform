@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "merles-standards-uspsa",
-  "name": { "ru": "Merle's Standards (USPSA 99-63)", "en": "Merle's Standards" },
+  "name": { "ru": "Merle's Standards", "en": "Merle's Standards" },
   "discipline": ["carbine", "pistol-traumatic"],
   "source": {
     "origin": "USPSA",

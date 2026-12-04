@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "moving-target-engage",
-  "name": { "ru": "Движущаяся цель", "en": "Moving Target Engagement" },
+  "name": { "ru": "Moving Target Engagement", "en": "Moving Target Engagement" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["accuracy", "speed", "movement-lateral"],

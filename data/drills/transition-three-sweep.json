@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "transition-three-sweep",
-  "name": { "ru": "Свип по трём: 2+2+2", "en": "Three-Target Sweep 2+2+2" },
+  "name": { "ru": "Three-Target Sweep 2+2+2", "en": "Three-Target Sweep 2+2+2" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["transitions", "speed", "accuracy", "recoil-control"],

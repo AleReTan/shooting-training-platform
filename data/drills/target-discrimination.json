@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "target-discrimination",
-  "name": { "ru": "Различение целей", "en": "Target Discrimination" },
+  "name": { "ru": "Target Discrimination", "en": "Target Discrimination" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["accuracy", "first-shot", "speed", "stress"],

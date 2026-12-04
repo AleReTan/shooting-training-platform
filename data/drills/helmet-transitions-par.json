@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "helmet-transitions-par",
-  "name": { "ru": "Шлем: переносы на пар", "en": "Helmet: Transitions on Par" },
+  "name": { "ru": "Helmet: Transitions on Par", "en": "Helmet: Transitions on Par" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["helmet", "transitions", "speed", "accuracy"],

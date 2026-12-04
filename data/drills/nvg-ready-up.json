@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "nvg-ready-up",
-  "name": { "ru": "ПНВ: вскидка и первый выстрел", "en": "NVG: Ready-Up and First Shot" },
+  "name": { "ru": "NVG: Ready-Up and First Shot", "en": "NVG: Ready-Up and First Shot" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["nvg", "first-shot", "speed", "accuracy"],

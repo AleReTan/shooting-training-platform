@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "move-shoot-move",
-  "name": { "ru": "Выстрел — сдвиг — выстрел", "en": "Shoot, Displace, Shoot" },
+  "name": { "ru": "Shoot, Displace, Shoot", "en": "Shoot, Displace, Shoot" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["movement", "movement-lateral", "speed", "accuracy"],

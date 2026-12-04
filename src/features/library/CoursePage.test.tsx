@@ -20,7 +20,7 @@ test('страница курса: фаза, элементы по order со с
   const links = Array.from(document.querySelectorAll('a[href^="#/drill/"]')) as HTMLAnchorElement[];
   expect(links.length).toBe(10);
   expect(links[0]?.getAttribute('href')).toBe('#/drill/bill-drill-carbine');
-  expect(links[0]?.textContent).toContain('Билл');
+  expect(links[0]?.textContent).toContain('Bill Drill');
   expect(links[1]?.getAttribute('href')).toBe('#/drill/trex-vice-pres');
 });
 

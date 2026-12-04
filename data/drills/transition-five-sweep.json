@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "transition-five-sweep",
-  "name": { "ru": "Пятерка: по одному", "en": "Five Targets, One Each" },
+  "name": { "ru": "Five Targets, One Each", "en": "Five Targets, One Each" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["transitions", "speed", "accuracy", "first-shot"],

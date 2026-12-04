@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "on-the-upper-pad-2-uspsa",
-  "name": { "ru": "On The Upper Pad II (USPSA 99-56)", "en": "On The Upper Pad II" },
+  "name": { "ru": "On The Upper Pad II", "en": "On The Upper Pad II" },
   "discipline": ["carbine", "pistol-traumatic"],
   "source": {
     "origin": "USPSA",

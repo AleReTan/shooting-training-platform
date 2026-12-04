@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "armor-position-flow",
-  "name": { "ru": "Броня: смена позиций", "en": "Armor: Position Flow" },
+  "name": { "ru": "Armor: Position Flow", "en": "Armor: Position Flow" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["armor", "positions", "accuracy"],

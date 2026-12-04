@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "stoeger-far-target-standards",
-  "name": { "ru": "Far Target Standards (Стоугер, холостая)", "en": "Far Target Standards" },
+  "name": { "ru": "Far Target Standards", "en": "Far Target Standards" },
   "discipline": ["pistol-traumatic"],
   "source": {
     "origin": "Ben Stoeger",

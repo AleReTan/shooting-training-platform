@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "weak-side-barrier",
-  "name": { "ru": "Слабая сторона баррикады", "en": "Weak Side of the Barricade" },
+  "name": { "ru": "Weak Side of the Barricade", "en": "Weak Side of the Barricade" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["bilateral", "cover", "accuracy", "positions", "kneeling"],

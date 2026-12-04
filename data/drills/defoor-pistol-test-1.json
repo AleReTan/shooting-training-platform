@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "defoor-pistol-test-1",
-  "name": { "ru": "Тест №1 Дифура — пистолет (23 м, скрытый выхват)", "en": "Defoor Pistol Test 1" },
+  "name": { "ru": "Defoor Pistol Test 1", "en": "Defoor Pistol Test 1" },
   "discipline": ["pistol-traumatic"],
   "source": {
     "origin": "Kyle Defoor / Defoor Proformance Shooting",

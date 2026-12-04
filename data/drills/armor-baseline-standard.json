@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "armor-baseline-standard",
-  "name": { "ru": "Броня: базовый стандарт", "en": "Armor: Baseline Standard" },
+  "name": { "ru": "Armor: Baseline Standard", "en": "Armor: Baseline Standard" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["armor", "first-shot", "reload-tactical", "accuracy"],

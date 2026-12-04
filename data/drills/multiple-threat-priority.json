@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "multiple-threat-priority",
-  "name": { "ru": "Три угрозы: приоритет целей", "en": "Three Threats: Priority" },
+  "name": { "ru": "Three Threats: Priority", "en": "Three Threats: Priority" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["transitions", "accuracy"],

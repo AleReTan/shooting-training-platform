@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "partial-targets",
-  "name": { "ru": "Частично закрытые цели", "en": "Partial Targets" },
+  "name": { "ru": "Partial Targets", "en": "Partial Targets" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["accuracy", "cover", "speed"],

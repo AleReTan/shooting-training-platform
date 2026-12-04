@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "stress-squat-transitions",
-  "name": { "ru": "Приседания и переносы", "en": "Squats Then Transitions" },
+  "name": { "ru": "Squats Then Transitions", "en": "Squats Then Transitions" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["stress", "transitions", "speed", "accuracy"],

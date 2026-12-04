@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "pair-bounding",
-  "name": { "ru": "Пара: перемещение перекатыванием", "en": "Pair: Bounding Overwatch" },
+  "name": { "ru": "Pair: Bounding Overwatch", "en": "Pair: Bounding Overwatch" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["movement", "movement-forward", "cover", "stress"],

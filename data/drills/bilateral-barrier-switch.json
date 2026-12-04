@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "bilateral-barrier-switch",
-  "name": { "ru": "Обход баррикады со сменой плеча", "en": "Barricade Switch" },
+  "name": { "ru": "Barricade Switch", "en": "Barricade Switch" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["bilateral", "cover", "barricade"],

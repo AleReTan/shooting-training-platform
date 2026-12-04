@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "transition-near-far-near",
-  "name": { "ru": "Ближняя — дальняя — ближняя", "en": "Near, Far, Near" },
+  "name": { "ru": "Near, Far, Near", "en": "Near, Far, Near" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["transitions", "accuracy", "precision-long"],

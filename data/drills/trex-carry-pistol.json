@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "trex-carry-pistol",
-  "name": { "ru": "T-Rex: Carry Pistol", "en": "T-Rex: Carry Pistol Assessment" },
+  "name": { "ru": "T-Rex: Carry Pistol Assessment", "en": "T-Rex: Carry Pistol Assessment" },
   "discipline": ["pistol-traumatic"],
   "source": {
     "origin": "T-Rex Arms",

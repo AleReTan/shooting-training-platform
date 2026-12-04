@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "tick-tock-uspsa",
-  "name": { "ru": "Тик-Ток (USPSA 13-05)", "en": "Tick-Tock (USPSA 13-05)" },
+  "name": { "ru": "Tick-Tock (USPSA 13-05)", "en": "Tick-Tock (USPSA 13-05)" },
   "discipline": ["carbine", "pistol-traumatic"],
   "source": {
     "origin": "USPSA",

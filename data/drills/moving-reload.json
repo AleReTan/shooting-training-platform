@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "moving-reload",
-  "name": { "ru": "Перезарядка в движении", "en": "Reload on the Move" },
+  "name": { "ru": "Reload on the Move", "en": "Reload on the Move" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["movement", "reload-emergency", "reload-tactical", "cover"],

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "transition-ladder",
-  "name": { "ru": "Лестница переносов", "en": "Transition Ladder" },
+  "name": { "ru": "Transition Ladder", "en": "Transition Ladder" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["transitions", "accuracy", "speed"],

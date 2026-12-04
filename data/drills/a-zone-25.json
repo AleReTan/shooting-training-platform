@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "a-zone-25",
-  "name": { "ru": "Десять в «А» с 25 м", "en": "Ten in A at 25 m" },
+  "name": { "ru": "Ten in A at 25 m", "en": "Ten in A at 25 m" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["accuracy", "speed", "recoil-control", "standing"],

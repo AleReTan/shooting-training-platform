@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "full-kit-stress-standard",
-  "name": { "ru": "Полный сет на пульсе", "en": "Full Kit Stress Standard" },
+  "name": { "ru": "Full Kit Stress Standard", "en": "Full Kit Stress Standard" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["stress", "armor", "helmet", "transitions", "speed", "accuracy"],

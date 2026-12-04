@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "stress-sprint-pairs",
-  "name": { "ru": "Спринт и двойки", "en": "Sprint Then Pairs" },
+  "name": { "ru": "Sprint Then Pairs", "en": "Sprint Then Pairs" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["stress", "speed", "accuracy", "first-shot"],

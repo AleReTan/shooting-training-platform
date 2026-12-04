@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "dot-torture-carbine",
-  "name": { "ru": "Пытка точками (карабин)", "en": "Dot Torture (carbine)" },
+  "name": { "ru": "Dot Torture (carbine)", "en": "Dot Torture (carbine)" },
   "discipline": ["carbine"],
   "source": { "origin": "Пистолетная классика", "kind": "adaptation" },
   "tags": ["accuracy"],

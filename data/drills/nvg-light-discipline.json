@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "nvg-light-discipline",
-  "name": { "ru": "ПНВ: дисциплина света", "en": "NVG: Light Discipline" },
+  "name": { "ru": "NVG: Light Discipline", "en": "NVG: Light Discipline" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["nvg", "transitions", "accuracy"],

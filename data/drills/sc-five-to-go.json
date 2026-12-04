@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "sc-five-to-go",
-  "name": { "ru": "Steel Challenge: Файв ту гоу", "en": "Steel Challenge: Five to Go" },
+  "name": { "ru": "Steel Challenge: Five to Go", "en": "Steel Challenge: Five to Go" },
   "discipline": ["carbine"],
   "source": {
     "origin": "Steel Challenge",

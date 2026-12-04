@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "transition-window-window",
-  "name": { "ru": "Окно — стена — окно", "en": "Window, Wall, Window" },
+  "name": { "ru": "Window, Wall, Window", "en": "Window, Wall, Window" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["transitions", "cover", "positions", "accuracy"],

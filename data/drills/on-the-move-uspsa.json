@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "on-the-move-uspsa",
-  "name": { "ru": "В движении (USPSA 03-09)", "en": "On the Move (USPSA 03-09)" },
+  "name": { "ru": "On the Move (USPSA 03-09)", "en": "On the Move (USPSA 03-09)" },
   "discipline": ["carbine", "pistol-traumatic"],
   "source": {
     "origin": "USPSA",

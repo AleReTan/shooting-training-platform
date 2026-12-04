@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "single-tap-standards-uspsa",
-  "name": { "ru": "Single Tap Standards (USPSA 99-51)", "en": "Single Tap Standards" },
+  "name": { "ru": "Single Tap Standards", "en": "Single Tap Standards" },
   "discipline": ["carbine", "pistol-traumatic"],
   "source": {
     "origin": "USPSA",

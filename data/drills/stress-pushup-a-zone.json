@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "stress-pushup-a-zone",
-  "name": { "ru": "Отжимания и точность", "en": "Push-ups Then Precision" },
+  "name": { "ru": "Push-ups Then Precision", "en": "Push-ups Then Precision" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["stress", "accuracy"],

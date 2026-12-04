@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "pairs-on-steel",
-  "name": { "ru": "Пары по стали", "en": "Pairs on Steel" },
+  "name": { "ru": "Pairs on Steel", "en": "Pairs on Steel" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["recoil-control", "speed"],

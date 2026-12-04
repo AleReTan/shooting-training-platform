@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "two-target-transitions",
-  "name": { "ru": "Две цели: 2+2", "en": "Two-Target Transitions 2+2" },
+  "name": { "ru": "Two-Target Transitions 2+2", "en": "Two-Target Transitions 2+2" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["transitions", "speed"],

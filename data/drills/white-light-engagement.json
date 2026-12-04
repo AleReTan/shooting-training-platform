@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "white-light-engagement",
-  "name": { "ru": "Белый свет: поиск и выстрел", "en": "White Light: Search and Engage" },
+  "name": { "ru": "White Light: Search and Engage", "en": "White Light: Search and Engage" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["first-shot", "accuracy"],

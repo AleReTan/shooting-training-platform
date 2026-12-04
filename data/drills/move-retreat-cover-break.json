@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "move-retreat-cover-break",
-  "name": { "ru": "Отход под прикрытие", "en": "Break Contact to Cover" },
+  "name": { "ru": "Break Contact to Cover", "en": "Break Contact to Cover" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["movement", "movement-retreat", "cover", "reload-tactical"],

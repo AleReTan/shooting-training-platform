@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "fluffys-revenge-2-uspsa",
-  "name": { "ru": "Месть Флаффи 2 (USPSA 06-05)", "en": "Fluffy's Revenge 2 (USPSA 06-05)" },
+  "name": { "ru": "Fluffy's Revenge 2 (USPSA 06-05)", "en": "Fluffy's Revenge 2 (USPSA 06-05)" },
   "discipline": ["carbine", "pistol-traumatic"],
   "source": {
     "origin": "USPSA",

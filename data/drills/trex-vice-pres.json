@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "trex-vice-pres",
-  "name": { "ru": "T-Rex: Вице-президент", "en": "T-Rex: Vice Pres Drill" },
+  "name": { "ru": "T-Rex: Vice Pres Drill", "en": "T-Rex: Vice Pres Drill" },
   "discipline": ["carbine"],
   "source": { "origin": "T-Rex Arms", "kind": "course", "url": "https://www.trex-arms.com/training/drills-assessments/vice-pres-drill-104" },
   "tags": ["first-shot", "transitions", "reload-emergency", "speed"],

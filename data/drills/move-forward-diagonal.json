@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "move-forward-diagonal",
-  "name": { "ru": "Диагональный подход", "en": "Diagonal Advance" },
+  "name": { "ru": "Diagonal Advance", "en": "Diagonal Advance" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["movement", "movement-forward", "bilateral", "accuracy"],

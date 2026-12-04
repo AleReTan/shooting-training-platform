@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "stoeger-close-90-close",
-  "name": { "ru": "Широкие перенос 90° (Стоугер, холостая)", "en": "90 Degree Transitions" },
+  "name": { "ru": "90 Degree Transitions", "en": "90 Degree Transitions" },
   "discipline": ["pistol-traumatic"],
   "source": {
     "origin": "Ben Stoeger",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "weak-shoulder-string",
-  "name": { "ru": "Серия со слабого плеча", "en": "Weak Shoulder String" },
+  "name": { "ru": "Weak Shoulder String", "en": "Weak Shoulder String" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["bilateral", "accuracy", "standing"],

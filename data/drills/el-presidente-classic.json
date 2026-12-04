@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "el-presidente-classic",
-  "name": { "ru": "Эль Президенте (классика, пистолет)", "en": "El Presidente (classic)" },
+  "name": { "ru": "El Presidente (classic)", "en": "El Presidente (classic)" },
   "discipline": ["pistol-traumatic"],
   "source": {
     "origin": "Jeff Cooper",

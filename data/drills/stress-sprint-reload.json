@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "stress-sprint-reload",
-  "name": { "ru": "Спринт — перезарядка — огонь", "en": "Sprint, Reload, Fire" },
+  "name": { "ru": "Sprint, Reload, Fire", "en": "Sprint, Reload, Fire" },
   "discipline": ["carbine"],
   "source": { "origin": "Общая практика карабинных курсов", "kind": "classic" },
   "tags": ["stress", "reload-emergency", "speed", "accuracy"],
