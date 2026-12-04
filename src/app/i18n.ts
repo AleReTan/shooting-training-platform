@@ -1,6 +1,6 @@
 // RU первичен, EN — fallback (спека §1, §8).
 
-import type { FireMode, Localized, LocalizedList, ParLevel } from '../data/types';
+import type { FireMode, Localized, LocalizedList, ParLevel, Posture } from '../data/types';
 
 /** Подписи уровней пар-таймов — одни на карточку упражнения и таймер. */
 export const PAR_LABELS: Record<ParLevel, string> = {
@@ -20,6 +20,14 @@ export const FIRE_LABELS: Record<FireMode, string> = {
 export const FIRE_LABELS_PLURAL: Record<FireMode, string> = {
   live: 'огневые',
   dry: 'холостые',
+};
+
+/** Положения стрелка на схеме: цепочка «стоя → с колена → лёжа» под позицией. */
+export const POSTURE_LABELS: Record<Posture, string> = {
+  standing: 'стоя',
+  kneeling: 'с колена',
+  sitting: 'сидя',
+  prone: 'лёжа',
 };
 
 /** Русская плюрализация: plural(2, 'фаза', 'фазы', 'фаз'). */

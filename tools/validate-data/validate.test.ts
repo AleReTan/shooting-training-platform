@@ -36,6 +36,15 @@ test('валидные данные проходят', () => {
   expect(res.ok).toBe(true);
 });
 
+test('posture на шаге стрельбы — известное положение стрелка', () => {
+  const withSeq = (sequence: unknown) =>
+    run([entry('x-drill.json', drill({ layout: { ...billDrill.layout, sequence } }))]);
+  expect(withSeq([{ action: 'engage', target: 'T1', shots: 1, posture: 'sitting' }]).errors).toEqual([]);
+  const bad = withSeq([{ action: 'engage', target: 'T1', shots: 1, posture: 'lying' }]);
+  expect(bad.errors.join('\n')).toContain('layout.sequence[0]: posture');
+  expect(bad.ok).toBe(false);
+});
+
 test('дублирующийся id отклоняется', () => {
   const res = run([entry('x-drill.json', drill()), entry('x-drill-2.json', drill())]);
   expect(res.errors.join('\n')).toContain('дублирующийся id');

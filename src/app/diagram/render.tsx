@@ -3,6 +3,8 @@
 
 import type { Layout, LayoutPosition, LayoutTargetRef } from '../../data/types';
 import type { PlaybackState } from './types';
+import type { PostureLink } from './sequence';
+import { POSTURE_LABELS } from '../i18n';
 
 const S = 20; // px на метр
 const M = 30; // поля схемы, px
@@ -22,12 +24,16 @@ export function LayoutDiagram(props: {
   layout: Layout;
   playback?: PlaybackState;
   focus?: ReadonlySet<string>;
+  /** Смена положений на месте: у позиции — цепочка положений, подсвечен шаг activeStep. */
+  postures?: Map<string, PostureLink[]>;
 }) {
-  const { layout, playback, focus } = props;
+  const { layout, playback, focus, postures } = props;
   const off = (...ids: string[]) => !!focus && ids.some((id) => !focus.has(id));
 
+  const chainText = (chain: PostureLink[]): string => chain.map((l) => POSTURE_LABELS[l.posture]).join(' → ');
+  const CHAIN = 16; // полоса под меткой позиции под цепочку положений
   const W = layout.width * S + 2 * M;
-  const H = layout.depth * S + 2 * M + CAP;
+  const H = layout.depth * S + 2 * M + CAP + (postures?.size ? CHAIN : 0);
   const px = (x: number) => x * S + M;
   const py = (y: number) => (layout.depth - y) * S + M + CAP;
 
@@ -66,7 +72,10 @@ export function LayoutDiagram(props: {
     obstacles.push({ x0: px(b.x) - half, y0: py(b.y) - 9, x1: px(b.x) + half, y1: py(b.y) + 25 });
   }
   for (const p of layout.positions) {
-    obstacles.push({ x0: px(p.x) - 9, y0: py(p.y) - 8, x1: px(p.x) + 9, y1: py(p.y) + 24 }); // кружок и метка «P1»
+    // кружок и метка «P1», а под ними — цепочка положений, когда она есть
+    const chain = postures?.get(p.id);
+    const half = chain?.length ? Math.max(9, textWidth(chainText(chain)) / 2) : 9;
+    obstacles.push({ x0: px(p.x) - half, y0: py(p.y) - 8, x1: px(p.x) + half, y1: py(p.y) + (chain?.length ? 38 : 24) });
   }
   const labelY = new Map<string, number>();
   const rowOf = (t: LayoutTargetRef): number => Math.round(t.y * 2) / 2;
@@ -245,15 +254,34 @@ export function LayoutDiagram(props: {
         );
       })}
 
-      {/* Позиции стрелка */}
-      {layout.positions.map((p) => (
-        <g key={p.id} data-position={p.id} class={off(p.id) ? 'diagram--dim' : undefined}>
-          <circle cx={px(p.x)} cy={py(p.y)} r="7" class="diagram-position" />
-          <text x={px(p.x)} y={py(p.y) + 20} class="diagram-position-label">
-            {p.id}
-          </text>
-        </g>
-      ))}
+      {/* Позиции стрелка; смена положений на месте — цепочкой под меткой,
+          текущий шаг (activeStep) подсвечен */}
+      {layout.positions.map((p) => {
+        const chain = postures?.get(p.id);
+        const half = chain?.length ? textWidth(chainText(chain)) / 2 : 0;
+        const step = playback?.activeStep;
+        return (
+          <g key={p.id} data-position={p.id} class={off(p.id) ? 'diagram--dim' : undefined}>
+            <circle cx={px(p.x)} cy={py(p.y)} r="7" class="diagram-position" />
+            <text x={px(p.x)} y={py(p.y) + 20} class="diagram-position-label">
+              {p.id}
+            </text>
+            {chain?.length ? (
+              <text x={Math.min(Math.max(px(p.x), 2 + half), W - 2 - half)} y={py(p.y) + 34} class="diagram-posture">
+                {chain.flatMap((l, i) => [
+                  ...(i > 0 ? [' → '] : []),
+                  <tspan
+                    key={i}
+                    class={step != null && l.from <= step && step <= l.to ? 'diagram-posture--active' : undefined}
+                  >
+                    {POSTURE_LABELS[l.posture]}
+                  </tspan>,
+                ])}
+              </text>
+            ) : null}
+          </g>
+        );
+      })}
 
       {/* Стрелок при движении */}
       {shooter && (

@@ -2,6 +2,7 @@
 // Чистая функция без побочных эффектов; используется тестами и CLI (CI).
 
 import type { Course, Discipline, Drill, FireMode, Layout, ParLevel, ScoringType, Taxonomy } from '../../src/data/types';
+import { POSTURE_LABELS } from '../../src/app/i18n';
 
 // Доступные дисциплины (спека §8: MVP был только карабин; расширение —
 // решение владельца, shotgun/pistol-traumatic разрешены с 2026-11-05)
@@ -268,6 +269,9 @@ function validateLayout(
     }
     if (s.at != null && !posIds.has(s.at)) {
       errors.push(`${file}: layout.sequence[${i}]: at ссылается на несуществующую позицию ${s.at}`);
+    }
+    if (s.action === 'engage' && s.posture != null && (typeof s.posture !== 'string' || !(s.posture in POSTURE_LABELS))) {
+      errors.push(`${file}: layout.sequence[${i}]: posture — неизвестное положение (${String(s.posture)})`);
     }
     if (s.action === 'engage' && !tgtIds.has(s.target)) {
       errors.push(`${file}: sequence ссылается на несуществующую мишень ${s.target}`);

@@ -94,21 +94,21 @@
       { "from": "P15", "to": "P5", "style": "advance", "distance": 10 }
     ],
     "sequence": [
-      { "action": "engage", "target": "T1", "shots": 4 },
-      { "action": "engage", "target": "T1", "shots": 4 },
-
-      { "action": "engage", "target": "T1", "shots": 4, "string": 2 },
-      { "action": "engage", "target": "T1", "shots": 4 },
+      { "action": "engage", "target": "T1", "shots": 4, "posture": "standing" },
       { "action": "engage", "target": "T1", "shots": 4 },
 
-      { "action": "engage", "target": "T1", "shots": 4, "string": 3 },
+      { "action": "engage", "target": "T1", "shots": 4, "string": 2, "posture": "standing" },
+      { "action": "engage", "target": "T1", "shots": 4 },
+      { "action": "engage", "target": "T1", "shots": 4, "posture": "standing" },
+
+      { "action": "engage", "target": "T1", "shots": 4, "string": 3, "posture": "standing" },
       { "action": "move", "from": "P50", "to": "P25" },
-      { "action": "engage", "target": "T1", "shots": 4 },
+      { "action": "engage", "target": "T1", "shots": 4, "posture": "standing" },
 
-      { "action": "engage", "target": "T1", "shots": 4, "string": 4 },
-      { "action": "engage", "target": "T1", "shots": 4 },
+      { "action": "engage", "target": "T1", "shots": 4, "string": 4, "posture": "standing" },
+      { "action": "engage", "target": "T1", "shots": 4, "posture": "standing" },
 
-      { "action": "engage", "target": "T1", "shots": 2, "string": 5, "at": "P15" },
+      { "action": "engage", "target": "T1", "shots": 2, "string": 5, "at": "P15", "posture": "standing" },
       { "action": "move", "from": "P15", "to": "P5" },
       { "action": "engage", "target": "T1", "shots": 2 },
 

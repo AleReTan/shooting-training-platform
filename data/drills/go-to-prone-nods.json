@@ -90,27 +90,27 @@
       { "from": "P50", "to": "P25", "style": "advance", "distance": 25 }
     ],
     "sequence": [
-      { "action": "engage", "target": "T1", "shots": 2 },
-      { "action": "engage", "target": "T1", "shots": 2 },
-      { "action": "engage", "target": "T1", "shots": 2 },
+      { "action": "engage", "target": "T1", "shots": 2, "posture": "standing" },
+      { "action": "engage", "target": "T1", "shots": 2, "posture": "kneeling" },
+      { "action": "engage", "target": "T1", "shots": 2, "posture": "prone" },
 
-      { "action": "engage", "target": "T1", "shots": 2, "string": 2 },
-      { "action": "engage", "target": "T1", "shots": 2 },
-      { "action": "engage", "target": "T1", "shots": 2 },
+      { "action": "engage", "target": "T1", "shots": 2, "string": 2, "posture": "prone" },
+      { "action": "engage", "target": "T1", "shots": 2, "posture": "kneeling" },
+      { "action": "engage", "target": "T1", "shots": 2, "posture": "standing" },
 
-      { "action": "engage", "target": "T1", "shots": 2, "string": 3 },
-      { "action": "engage", "target": "T1", "shots": 2 },
+      { "action": "engage", "target": "T1", "shots": 2, "string": 3, "posture": "standing" },
+      { "action": "engage", "target": "T1", "shots": 2, "posture": "kneeling" },
       { "action": "move", "from": "P50", "to": "P25" },
-      { "action": "engage", "target": "T1", "shots": 2 },
-      { "action": "engage", "target": "T1", "shots": 2 },
+      { "action": "engage", "target": "T1", "shots": 2, "posture": "standing" },
+      { "action": "engage", "target": "T1", "shots": 2, "posture": "kneeling" },
 
-      { "action": "engage", "target": "T1", "shots": 2, "string": 4 },
+      { "action": "engage", "target": "T1", "shots": 2, "string": 4, "posture": "standing" },
       { "action": "reload" },
-      { "action": "engage", "target": "T1", "shots": 2 },
+      { "action": "engage", "target": "T1", "shots": 2, "posture": "prone" },
 
-      { "action": "engage", "target": "T1", "shots": 2, "string": 5 },
+      { "action": "engage", "target": "T1", "shots": 2, "string": 5, "posture": "prone" },
       { "action": "reload" },
-      { "action": "engage", "target": "T1", "shots": 2 }
+      { "action": "engage", "target": "T1", "shots": 2, "posture": "standing" }
     ]
   },
   "media": {

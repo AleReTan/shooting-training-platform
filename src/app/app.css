@@ -351,6 +351,13 @@ body {
    контур вокруг зачётной — «ношот», приклеенный к ней вплотную */
 .diagram-noshoot, .diagram-target--noshoot .diagram-target-shape { fill: none; stroke: var(--accent); stroke-dasharray: 3 3; }
 .diagram-position { fill: #4a90d9; }
+/* смена положений на месте: цепочка под позицией, текущий шаг подсвечен;
+   обводка цветом фона прячет под буквами линию движения */
+.diagram-posture {
+  fill: var(--muted); font-size: 11px; text-anchor: middle;
+  paint-order: stroke; stroke: #181b20; stroke-width: 3px; stroke-linejoin: round;
+}
+.diagram-posture--active { fill: var(--accent); font-weight: 700; }
 .diagram-shooter { fill: #fff; }
 .diagram-reload { fill: var(--accent); font-size: 13px; text-anchor: end; font-weight: 700; }
 /* выбранная серия: позиции и линии движения, которых она не касается, бледнеют */

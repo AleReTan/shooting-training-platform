@@ -75,6 +75,9 @@ export interface LayoutBarrier {
 
 export type MovementStyle = 'advance' | 'retreat' | 'lateral';
 
+/** Положение стрелка на шаге стрельбы — смена положений на месте (стоя → с колена → лёжа). */
+export type Posture = 'standing' | 'kneeling' | 'sitting' | 'prone';
+
 export interface LayoutMovement {
   from: string;
   to: string;
@@ -88,7 +91,15 @@ export interface LayoutMovement {
  *  шага sequence, метки идут 2, 3, …). at — позиция, откуда серия стартует, если это
  *  не конец предыдущей серии: между сериями стрелок просто доходит до места старта. */
 export type SequenceStep =
-  | { action: 'engage'; target: string; shots: number; string?: number; at?: string }
+  | {
+      action: 'engage';
+      target: string;
+      shots: number;
+      string?: number;
+      at?: string;
+      /** Положение стрелка на этом шаге — когда оно названо в описании серии. */
+      posture?: Posture;
+    }
   | {
       action: 'move';
       from: string;

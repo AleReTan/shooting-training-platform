@@ -195,3 +195,40 @@ test('четыре мишени вплотную в ряд: подписи ра�
   // подписи не выходят за нижнюю кромку схемы (высота = глубина × 20 + поля)
   expect(y('T4')).toBeLessThanOrEqual(6.4 * 20 + 60 + 10);
 });
+
+// Смена положений на месте (серия «GO TO PRONE»: стоя → с колена → лёжа с одной точки)
+const postures = new Map([
+  [
+    'P1',
+    [
+      { posture: 'standing' as const, from: 0, to: 0 },
+      { posture: 'kneeling' as const, from: 1, to: 1 },
+      { posture: 'prone' as const, from: 2, to: 2 },
+    ],
+  ],
+]);
+
+test('положения стрелка: под позицией цепочка «стоя → с колена → лёжа», подсвечен шаг activeStep', () => {
+  const { container, rerender } = render(<LayoutDiagram layout={layout} postures={postures} />);
+  const chain = () => container.querySelector('[data-position="P1"] .diagram-posture');
+  expect(chain()?.textContent).toBe('стоя → с колена → лёжа');
+  expect(container.querySelector('.diagram-posture--active')).toBeNull(); // без проигрывания
+
+  rerender(
+    <LayoutDiagram
+      layout={layout}
+      postures={postures}
+      playback={{ phase: 'playing', reloading: false, shotsDone: {}, activeStep: 1 }}
+    />,
+  );
+  expect(chain()?.querySelector('.diagram-posture--active')?.textContent).toBe('с колена');
+});
+
+test('без положений цепочки нет, и схема не становится ниже', () => {
+  const plain = render(<LayoutDiagram layout={layout} />);
+  const box = plain.container.querySelector('svg')?.getAttribute('viewBox');
+  plain.unmount();
+  const none = render(<LayoutDiagram layout={layout} postures={new Map()} />);
+  expect(none.container.querySelector('.diagram-posture')).toBeNull();
+  expect(none.container.querySelector('svg')?.getAttribute('viewBox')).toBe(box);
+});

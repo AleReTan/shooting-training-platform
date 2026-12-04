@@ -227,3 +227,34 @@ test('после конца проигрывания над мишенью ос�
   expect(label()).toBe('T1 · 8 м · ×6');
   expect(document.querySelector('.diagram-target--active')).toBeNull();
 });
+
+// «GO TO PRONE», серии 1 и 5: положения меняются на месте, без переходов
+const postureLayout: Layout = {
+  ...tinyLayout,
+  sequence: [
+    { action: 'engage', target: 'T1', shots: 2, posture: 'standing' },
+    { action: 'engage', target: 'T1', shots: 2, posture: 'kneeling' },
+    { action: 'engage', target: 'T1', shots: 2, posture: 'prone' },
+    { action: 'engage', target: 'T1', shots: 2, posture: 'prone', string: 2 },
+    { action: 'engage', target: 'T1', shots: 2, posture: 'standing' },
+  ],
+};
+
+test('положения — цепочкой под позицией выбранной серии; «Шаг» подсвечивает текущее', () => {
+  const { container } = render(<SequencePlayer layout={postureLayout} reducedMotion />);
+  const chain = () => container.querySelector('[data-position="P1"] .diagram-posture');
+  const active = () => chain()?.querySelector('.diagram-posture--active')?.textContent ?? null;
+  expect(chain()?.textContent).toBe('стоя → с колена → лёжа');
+  expect(active()).toBeNull();
+
+  fireEvent.click(screen.getByText('Шаг вперёд'));
+  expect(active()).toBe('стоя');
+  fireEvent.click(screen.getByText('Шаг вперёд'));
+  expect(active()).toBe('с колена');
+
+  // другая серия — своя цепочка, подсветка снята
+  const series = within(screen.getByRole('radiogroup', { name: 'Серия' })).getAllByRole('radio');
+  fireEvent.click(series[1]!);
+  expect(chain()?.textContent).toBe('лёжа → стоя');
+  expect(active()).toBeNull();
+});

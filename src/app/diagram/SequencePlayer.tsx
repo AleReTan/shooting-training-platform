@@ -11,7 +11,7 @@ import type { PlaybackState } from './types';
 import { localized } from '../i18n';
 import { Segmented } from '../../ui/Segmented';
 import { LayoutDiagram } from './render';
-import { computeTimeline, stateAt, stepStates, splitStrings } from './sequence';
+import { computeTimeline, stateAt, stepStates, splitStrings, type PostureLink } from './sequence';
 
 // Планировщик кадра: rAF, а в средах без него (jsdom) — setTimeout.
 const nextFrame = (cb: FrameRequestCallback): number =>
@@ -26,7 +26,11 @@ const cancelFrame = (handle: number) => {
 
 export function SequencePlayer(props: { layout: Layout; reducedMotion?: boolean }) {
   const { layout } = props;
-  const strings = useMemo(() => splitStrings(layout.sequence ?? []), [layout.sequence]);
+  // без переходов и at стрелок стоит на единственной позиции схемы — у неё и цепочка положений
+  const strings = useMemo(
+    () => splitStrings(layout.sequence ?? [], layout.positions.length === 1 ? layout.positions[0]?.id : undefined),
+    [layout.sequence, layout.positions],
+  );
   const [picked, setPicked] = useState(0);
   const reducedMotion =
     props.reducedMotion ??
@@ -55,6 +59,7 @@ export function SequencePlayer(props: { layout: Layout; reducedMotion?: boolean 
         key={idx}
         layout={layout}
         steps={str?.steps ?? []}
+        postures={str?.postures}
         focus={multi && str?.positions.size ? str.positions : undefined}
         reducedMotion={reducedMotion}
       />
@@ -66,10 +71,11 @@ export function SequencePlayer(props: { layout: Layout; reducedMotion?: boolean 
 function StringPlayer(props: {
   layout: Layout;
   steps: SequenceStep[];
+  postures?: Map<string, PostureLink[]>;
   focus?: ReadonlySet<string>;
   reducedMotion: boolean;
 }) {
-  const { layout, steps, focus, reducedMotion } = props;
+  const { layout, steps, postures, focus, reducedMotion } = props;
   const timeline = useMemo(() => computeTimeline(steps), [steps]);
   const states = useMemo(() => stepStates(timeline), [timeline]);
 
@@ -129,7 +135,7 @@ function StringPlayer(props: {
 
   return (
     <>
-      <LayoutDiagram layout={layout} playback={playback} focus={focus} />
+      <LayoutDiagram layout={layout} playback={playback} focus={focus} postures={postures} />
       {/* Легенда позиций: на схеме только id, расшифровка — здесь */}
       {layout.positions.length > 1 && (
         <ul class="sequence-player__legend" role="list">

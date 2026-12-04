@@ -1,7 +1,7 @@
 // Проигрыватель упражнения: таймлайн по sequence и состояние на момент t (спека §7).
 // Чистые функции; анимация и reduced-motion — в компоненте SequencePlayer.tsx.
 
-import type { SequenceStep } from '../../data/types';
+import type { Posture, SequenceStep } from '../../data/types';
 import type { PlaybackState } from './types';
 
 export const STEP_DURATIONS = {
@@ -67,8 +67,9 @@ export function stateAt(timeline: Timeline, t: number, opts: StateAtOpts = {}): 
 
   const state = idleState();
 
-  for (const { step, start, duration } of timeline.steps) {
+  for (const [i, { step, start, duration }] of timeline.steps.entries()) {
     const done = Math.min(duration, Math.max(0, t - start)); // прогресс внутри шага
+    if (t >= start && t < start + duration) state.activeStep = i; // по номеру шага схема подсвечивает положение
     if (step.action === 'engage') {
       const progress = duration === 0 ? 1 : done / duration;
       const shotsFired = Math.floor(progress * step.shots + 1e-9);
@@ -127,9 +128,10 @@ export function stepStates(timeline: Timeline): PlaybackState[] {
   const out: PlaybackState[] = [];
   const carried: Record<string, number> = {};
 
-  for (const { step } of timeline.steps) {
+  for (const [i, { step }] of timeline.steps.entries()) {
     const state = idleState();
     state.phase = 'playing';
+    state.activeStep = i;
     if (step.action === 'engage') {
       state.activeTarget = step.target;
       carried[step.target] = (carried[step.target] ?? 0) + step.shots;
@@ -151,24 +153,34 @@ export function stepStates(timeline: Timeline): PlaybackState[] {
   return out;
 }
 
+/** Звено цепочки положений у позиции: что принимает стрелок и на каких шагах серии. */
+export interface PostureLink {
+  posture: Posture;
+  from: number;
+  to: number;
+}
+
 /** Серия многосерийного упражнения: её шаги и позиции, которых она касается. */
 export interface DrillString {
   steps: SequenceStep[];
   positions: Set<string>;
+  /** Смена положений на месте: у каждой позиции — цепочка положений по порядку. */
+  postures: Map<string, PostureLink[]>;
 }
 
 const isMove = (s: SequenceStep): s is Extract<SequenceStep, { action: 'move' }> =>
   s.action === 'move';
 
 /** Режет sequence на серии по меткам string. positions — путь стрелка серии:
- *  откуда стартует и куда переходит; остальное на схеме бледнеет. */
-export function splitStrings(sequence: SequenceStep[]): DrillString[] {
+ *  откуда стартует и куда переходит; остальное на схеме бледнеет. alone —
+ *  единственная позиция схемы: без переходов и at стрелок стоит на ней. */
+export function splitStrings(sequence: SequenceStep[], alone?: string): DrillString[] {
   const strings: DrillString[] = [];
   // до первого перехода стрелок стоит там, откуда тот начнётся
-  let at = sequence.find(isMove)?.from;
+  let at = sequence.find(isMove)?.from ?? alone;
   for (const step of sequence) {
     const first = strings.length === 0 || step.string != null;
-    if (first) strings.push({ steps: [], positions: new Set() });
+    if (first) strings.push({ steps: [], positions: new Set(), postures: new Map() });
     const cur = strings[strings.length - 1];
     if (!cur) continue;
     cur.steps.push(step);
@@ -176,6 +188,14 @@ export function splitStrings(sequence: SequenceStep[]): DrillString[] {
       // серия с перехода стартует от него; иначе — там, где стоит (at или конец предыдущей)
       at = step.at ?? (isMove(step) ? step.from : at);
       if (at) cur.positions.add(at);
+    }
+    if (step.action === 'engage' && step.posture && at) {
+      // подряд одно и то же положение — одно звено на все эти шаги
+      const chain = cur.postures.get(at) ?? [];
+      const last = chain[chain.length - 1];
+      if (last?.posture === step.posture) last.to = cur.steps.length - 1;
+      else chain.push({ posture: step.posture, from: cur.steps.length - 1, to: cur.steps.length - 1 });
+      cur.postures.set(at, chain);
     }
     if (isMove(step)) {
       at = step.to;

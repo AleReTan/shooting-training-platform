@@ -97,13 +97,13 @@
       { "from": "P25", "to": "P15", "style": "advance", "distance": 10 }
     ],
     "sequence": [
-      { "action": "engage", "target": "T1", "shots": 4 },
-      { "action": "engage", "target": "T1", "shots": 4 },
-      { "action": "engage", "target": "T1", "shots": 4 },
+      { "action": "engage", "target": "T1", "shots": 4, "posture": "standing" },
+      { "action": "engage", "target": "T1", "shots": 4, "posture": "kneeling" },
+      { "action": "engage", "target": "T1", "shots": 4, "posture": "prone" },
 
       { "action": "engage", "target": "T1", "shots": 4, "string": 2 },
       { "action": "move", "from": "P50", "to": "P25" },
-      { "action": "engage", "target": "T1", "shots": 4 },
+      { "action": "engage", "target": "T1", "shots": 4, "posture": "kneeling" },
 
       { "action": "engage", "target": "T1", "shots": 2, "string": 3 },
 

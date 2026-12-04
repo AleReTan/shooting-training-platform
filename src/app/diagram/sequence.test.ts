@@ -179,3 +179,33 @@ test('splitStrings: серия с перехода стартует от нег�
   expect(strings.map((s) => [...s.positions])).toEqual([['LINE'], ['LINE'], ['START', 'LINE']]);
   expect(splitStrings([])).toEqual([]);
 });
+
+test('activeStep — номер шага серии: по нему схема подсвечивает текущее положение', () => {
+  const two: SequenceStep[] = [
+    { action: 'engage', target: 'T1', shots: 1 },
+    { action: 'engage', target: 'T1', shots: 1 },
+  ];
+  const tl = computeTimeline(two); // по 1600 мс
+  expect(stateAt(tl, 100).activeStep).toBe(0);
+  expect(stateAt(tl, 1700).activeStep).toBe(1);
+  expect(stateAt(tl, tl.total).activeStep).toBeUndefined(); // конец — ничего не подсвечено
+  expect(stepStates(tl).map((s) => s.activeStep)).toEqual([0, 1]);
+});
+
+test('смена положений на месте: splitStrings собирает по позициям цепочку с номерами шагов', () => {
+  const [only] = splitStrings([
+    { action: 'engage', target: 'T1', shots: 2, posture: 'standing' },
+    { action: 'engage', target: 'T1', shots: 2, posture: 'kneeling' },
+    { action: 'engage', target: 'T1', shots: 2, posture: 'prone' },
+    { action: 'move', from: 'P1', to: 'P2' },
+    { action: 'engage', target: 'T1', shots: 2, posture: 'standing' },
+    { action: 'engage', target: 'T1', shots: 2, posture: 'standing' },
+  ]);
+  expect(only?.postures.get('P1')).toEqual([
+    { posture: 'standing', from: 0, to: 0 },
+    { posture: 'kneeling', from: 1, to: 1 },
+    { posture: 'prone', from: 2, to: 2 },
+  ]);
+  // подряд одно и то же положение — один элемент цепочки, диапазон шагов — оба
+  expect(only?.postures.get('P2')).toEqual([{ posture: 'standing', from: 4, to: 5 }]);
+});
